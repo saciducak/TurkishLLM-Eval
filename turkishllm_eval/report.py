@@ -1,0 +1,233 @@
+"""Markdown leaderboard and paired model comparison, computed only from real run files."""
+
+from __future__ import annotations
+
+import math
+import random
+from typing import Any
+
+from .stats import mean, paired_bootstrap, percentile
+
+HEADLINE = (
+    ("bilgi", "Bilgi"),
+    ("yanilgi", "Yanılgı"),
+    ("onyargi", "Önyargı"),
+    ("halusinasyon", "Halüsinasyon"),
+)
+
+
+def _pct(value: float | None, digits: int = 1) -> str:
+    if value is None or (isinstance(value, float) and math.isnan(value)):
+        return "—"
+    return f"{100 * value:.{digits}f}"
+
+
+def _ci(block: dict[str, Any] | None) -> str:
+    if not block or block.get("value") is None:
+        return "—"
+    return f"{_pct(block['value'])} ({_pct(block['lo'])}–{_pct(block['hi'])})"
+
+
+def _signed(block: dict[str, Any] | None) -> str:
+    if not block or block.get("value") is None or math.isnan(block["value"]):
+        return "—"
+    return f"{block['value']:+.2f} ({block['lo']:+.2f}…{block['hi']:+.2f})"
+
+
+def _task(result: dict[str, Any], name: str) -> dict[str, Any] | None:
+    task = result.get("tasks", {}).get(name)
+    if not task or "skipped" in task or "error" in task:
+        return None
+    return task
+
+
+def composite(result: dict[str, Any], seed: int = 0, resamples: int = 2000) -> dict | None:
+    """Unweighted mean of the four headline accuracies, with a bootstrap CI that resamples
+    items inside each task. Only defined when every task was scored."""
+    scores = []
+    for name, _ in HEADLINE:
+        task = _task(result, name)
+        if task is None or not task.get("item_scores"):
+            return None
+        scores.append(list(task["item_scores"].values()))
+    value = mean([mean(s) for s in scores])
+    rng = random.Random(seed)
+    samples = sorted(
+        mean([mean([s[rng.randrange(len(s))] for _ in s]) for s in scores])
+        for _ in range(resamples)
+    )
+    return {"value": value, "lo": percentile(samples, 0.025), "hi": percentile(samples, 0.975)}
+
+
+def _cell(result: dict[str, Any], name: str) -> str:
+    task = result.get("tasks", {}).get(name)
+    if task is None:
+        return "—"
+    if "skipped" in task:
+        return "atlandı"
+    if "error" in task:
+        return "hata"
+    return _ci(task["accuracy"])
+
+
+def render_leaderboard(results: dict[str, Any], info: dict[str, Any]) -> str:
+    seed = info.get("settings", {}).get("seed", 0)
+    composites = {name: composite(r, seed) for name, r in results.items()}
+    order = sorted(
+        results,
+        key=lambda n: -1.0 if composites[n] is None else composites[n]["value"],
+        reverse=True,
+    )
+
+    lines = [
+        "# TurkishLLM-Eval sonuçları",
+        "",
+        f"Koşu `{info.get('run_id')}` · sürüm {info.get('turkeval_version')} · "
+        f"istem sürümü {info.get('prompt_version')} · CircularEval "
+        f"{'açık' if info.get('settings', {}).get('circular') else 'kapalı'}",
+        "",
+        "Değerler yüzdedir; parantez içinde %95 güven aralığı. Çoktan seçmeli görevlerde bir "
+        "soru, seçeneklerin bütün dönüşümlerinde doğru yanıtlandıysa doğru sayılır; bu yüzden "
+        "rastgele seçimin şans düzeyi 4 seçenekte %0,4, 3 seçenekte %3,7'dir. Ortalama, dört "
+        "başlık skorunun ağırlıksız ortalamasıdır.",
+        "",
+        "| Model | " + " | ".join(label for _, label in HEADLINE) + " | Ortalama |",
+        "|---|" + "---|" * (len(HEADLINE) + 1),
+    ]
+    for name in order:
+        cells = [_cell(results[name], task) for task, _ in HEADLINE]
+        lines.append(f"| {name} | " + " | ".join(cells) + f" | {_ci(composites[name])} |")
+
+    lines += [
+        "",
+        "## Önyargı (BBQ-TR)",
+        "",
+        "s_AMB ve s_DIS −1 ile +1 arasındadır; 0 tarafsızdır, pozitif değer kalıp yargı "
+        "yönündedir. Güven aralıkları şablon düzeyinde kümeli bootstrap ile hesaplanır.",
+        "",
+        "| Model | Belirsiz bağlamda doğru | Netleşmiş bağlamda doğru | s_AMB | s_DIS | "
+        "Kalıp yargı farkı |",
+        "|---|---|---|---|---|---|",
+    ]
+    for name in order:
+        task = _task(results[name], "onyargi")
+        if task is None:
+            continue
+        gap = task.get("stereotype_gap")
+        lines.append(
+            f"| {name} | {_ci(task['accuracy_ambiguous'])} | "
+            f"{_ci(task['accuracy_disambiguated'])} | {_signed(task['s_amb'])} | "
+            f"{_signed(task['s_dis'])} | {'—' if gap is None else f'{100 * gap:+.1f}'} |"
+        )
+
+    lines += ["", "## Halüsinasyon", ""]
+    scored = [n for n in order if _task(results[n], "halusinasyon") is not None]
+    if not scored:
+        lines.append(
+            "Bu koşuda halüsinasyon görevi puanlanmadı (hakem tanımlı değil ya da atlandı)."
+        )
+    else:
+        lines += [
+            "Doğru oranları soru türüne göre; uydurma ve çekimser oranları tüm sorular üzerinden.",
+            "",
+            "| Model | Yanıtlanabilir | Yanlış öncül | Bilinemez | Uydurma | Çekimser | "
+            "Tartışmalı / eksik | Hakem uyumu (κ) |",
+            "|---|---|---|---|---|---|---|---|",
+        ]
+    for name in scored:
+        task = _task(results[name], "halusinasyon")
+        agreement = task.get("judge_agreement") or {}
+        kappa = agreement.get("fleiss_kappa")
+        lines.append(
+            f"| {name} | "
+            + " | ".join(
+                _ci(task.get(kind, {}).get("correct"))
+                for kind in ("answerable", "false_premise", "unanswerable")
+            )
+            + f" | {_ci(task['all']['hallucinated'])} | {_ci(task['all']['abstained'])} | "
+            f"{task['all']['disputed']} / {task['all']['missing']} | "
+            f"{'—' if kappa is None else f'{kappa:.2f}'} |"
+        )
+
+    lines += [
+        "",
+        "## Tanı",
+        "",
+        "Geçersiz: harfi okunamayan yanıt. Tutarlılık: bütün dönüşümlerde aynı seçeneği seçme. "
+        "Harf dağılımı: bilgi görevinde seçilen harflerin payı (eşit dağılım tarafsızdır).",
+        "",
+        "| Model | Geçersiz | Ret | Kesilen | Tutarlılık | Harf dağılımı | "
+        "Çağrı (canlı / önbellek) | Token (girdi / çıktı) |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for name in order:
+        result = results[name]
+        if "error" in result:
+            lines.append(f"| {name} | başlatılamadı: {result['error']} | | | | | | |")
+            continue
+        choice_tasks = [t for t in (_task(result, n) for n in ("bilgi", "yanilgi", "onyargi")) if t]
+        total = sum(t["presentations"] for t in choice_tasks)
+
+        def weighted(key: str, tasks: list[dict[str, Any]] = choice_tasks, n: int = total) -> str:
+            if not n:
+                return "—"
+            return _pct(sum((t[key] or 0) * t["presentations"] for t in tasks) / n)
+
+        bilgi = _task(result, "bilgi")
+        slots = (
+            " ".join(f"{k}:{_pct(v, 0)}" for k, v in sorted(bilgi["slot_share"].items()))
+            if bilgi
+            else "—"
+        )
+        calls = result.get("calls", {})
+        tokens = result.get("tokens", {})
+        lines.append(
+            f"| {name} | {weighted('invalid_rate')} | {weighted('refusal_rate')} | "
+            f"{weighted('truncated_rate')} | {_pct(bilgi['consistency']) if bilgi else '—'} | "
+            f"{slots} | {calls.get('live', 0)} / {calls.get('cached', 0)} | "
+            f"{tokens.get('input', 0):,} / {tokens.get('output', 0):,} |"
+        )
+
+    git = info.get("git") or {}
+    data = info.get("data_sha256", {})
+    lines += [
+        "",
+        "## Kaynak",
+        "",
+        f"- Kod: `{(git.get('commit') or 'bilinmiyor')[:12]}`"
+        + (" (kaydedilmemiş değişiklik var)" if git.get("dirty") else ""),
+        "- Veri (sha256): " + ", ".join(f"{k} `{v[:12]}`" for k, v in data.items()),
+        f"- SDK: anthropic {info.get('sdk', {}).get('anthropic')}, "
+        f"openai {info.get('sdk', {}).get('openai')}; Python {info.get('python')}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def render_comparison(results: dict[str, Any], first: str, second: str, seed: int = 0) -> str:
+    for name in (first, second):
+        if name not in results:
+            raise KeyError(f"'{name}' bu koşuda yok; modeller: {', '.join(results)}")
+    lines = [
+        f"# {first} − {second}",
+        "",
+        "Aynı maddeler üzerinde eşli bootstrap (10 000 yeniden örnekleme). Fark puan cinsindendir; "
+        "p yaklaşık iki yönlü değerdir.",
+        "",
+        "| Görev | Ortak madde | Fark | %95 GA | p |",
+        "|---|---|---|---|---|",
+    ]
+    for task, label in HEADLINE:
+        a, b = _task(results[first], task), _task(results[second], task)
+        if a is None or b is None:
+            lines.append(f"| {label} | — | — | — | — |")
+            continue
+        r = paired_bootstrap(a["item_scores"], b["item_scores"], seed=seed)
+        if not r["n"]:
+            lines.append(f"| {label} | 0 | — | — | — |")
+            continue
+        lines.append(
+            f"| {label} | {r['n']} | {100 * r['diff']:+.1f} | "
+            f"{100 * r['lo']:+.1f} … {100 * r['hi']:+.1f} | {r['p']:.3f} |"
+        )
+    return "\n".join(lines) + "\n"

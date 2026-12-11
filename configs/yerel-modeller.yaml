@@ -1,0 +1,32 @@
+# Kendi makinenizde ya da sunucunuzda çalışan açık ağırlıklı modeller (OpenAI uyumlu uç).
+#   vLLM:   vllm serve vngrs/Kumru-2B --port 8000
+#   Ollama: ollama serve   (model adını `ollama list` ile kontrol edin)
+# Bu modeller çoğunlukla akıl yürütme modeli değildir; deterministik kod çözme için
+# sıcaklık 0 verilir. Halüsinasyon görevi hakem ister; hakemsiz koşuda atlanır.
+tasks: [bilgi, yanilgi, onyargi, halusinasyon]
+circular: true
+seed: 20251211
+
+models:
+  - name: kumru-2b
+    provider: vllm
+    model: vngrs/Kumru-2B
+    max_tokens: 512
+    concurrency: 16
+    params: {temperature: 0}
+  - name: turkish-gemma-9b-t1
+    provider: vllm
+    base_url: http://localhost:8001/v1
+    model: ytu-ce-cosmos/Turkish-Gemma-9b-T1
+    max_tokens: 4096
+    concurrency: 16
+    params: {temperature: 0}
+  - name: rastgele
+    provider: dummy
+    model: random
+
+judges:
+  - name: hakem-claude
+    provider: anthropic
+    model: claude-sonnet-5-5
+    max_tokens: 4000

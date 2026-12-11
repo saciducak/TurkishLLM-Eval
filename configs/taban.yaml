@@ -1,0 +1,14 @@
+# Çevrimdışı taban çizgileri: API anahtarı gerektirmez, CI'da da koşar.
+# Gerçek modellerin skorları bu şans düzeyiyle birlikte okunmalıdır.
+tasks: [bilgi, yanilgi, onyargi, halusinasyon]
+circular: true
+seed: 20251211
+cache: null
+
+models:
+  - name: rastgele
+    provider: dummy
+    model: random
+  - name: hep-A
+    provider: dummy
+    model: first

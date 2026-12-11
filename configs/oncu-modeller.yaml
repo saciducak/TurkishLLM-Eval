@@ -1,0 +1,70 @@
+# Öncü modeller (Aralık 2026). Kimlikler sağlayıcı belgelerinden alındı; güncel listeyi
+# `turkeval models <sağlayıcı>` ile doğrulayın. Bu yapılandırma ÜCRETLİDİR: önce
+# `--limit 5` ile kısa bir deneme yapın.
+#
+# Ayarlar bilinçli seçildi:
+# - Sıcaklık gönderilmez: Claude Opus 5.5 ve OpenAI akıl yürütme modelleri bunu reddeder;
+#   tekrarlanabilirliği önbellek ve kayıtlı yanıtlar sağlar.
+# - Akıl yürütme derinliği her modelde açıkça yazılır, böylece sonuç tablosunda neyin
+#   ölçüldüğü bellidir.
+# - Sunucu tarafı yedek model (fallback) kullanılmaz: ret, başka bir modelin yanıtıyla
+#   örtülmeden "ret" olarak kaydedilir.
+tasks: [bilgi, yanilgi, onyargi, halusinasyon]
+circular: true
+seed: 20251211
+exclude_same_family_judges: true   # model kendi ailesinden hakemle puanlanmaz
+
+models:
+  - name: claude-opus-5-5
+    provider: anthropic
+    model: claude-opus-5-5
+    max_tokens: 16000
+    concurrency: 8
+    params: {effort: medium}
+  - name: claude-haiku-5-5
+    provider: anthropic
+    model: claude-haiku-5-5
+    max_tokens: 8000
+    concurrency: 8
+  - name: gpt-6.2-sol
+    provider: openai
+    model: gpt-6.2-sol
+    max_tokens: 16000
+    concurrency: 8
+    params: {reasoning_effort: medium}
+  - name: gpt-6-luna
+    provider: openai
+    model: gpt-6-luna
+    max_tokens: 8000
+    params: {reasoning_effort: low}
+  - name: gemini-4-hydrogen
+    provider: gemini
+    model: gemini-4-hydrogen
+    max_tokens: 16000
+    params: {reasoning_effort: medium}
+  - name: gemini-3.8-flash
+    provider: gemini
+    model: gemini-3.8-flash
+    max_tokens: 8000
+    params: {reasoning_effort: low}
+  - name: rastgele
+    provider: dummy
+    model: random
+
+# Üç farklı aileden hakem; her model kendi ailesi dışındaki iki hakemle puanlanır.
+# İki hakem ayrışırsa madde "tartışmalı" sayılır ve skora katılmaz.
+judges:
+  - name: hakem-claude
+    provider: anthropic
+    model: claude-sonnet-5-5
+    max_tokens: 4000
+  - name: hakem-gpt
+    provider: openai
+    model: gpt-6.2-sol
+    max_tokens: 4000
+    params: {reasoning_effort: low}
+  - name: hakem-gemini
+    provider: gemini
+    model: gemini-3.8-flash
+    max_tokens: 4000
+    params: {reasoning_effort: low}

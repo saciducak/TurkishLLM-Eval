@@ -1,0 +1,213 @@
+"""Command line: ``turkeval run | report | compare | tasks | models | label-sheet |
+judge-agreement``."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import dataclasses
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+from .config import TASK_NAMES, ConfigError, ModelSpec, load_config
+from .datasets import fingerprints, load_task
+from .judge import LABELS
+from .providers import PRESETS, FatalProviderError, list_models
+from .report import render_comparison, render_leaderboard
+from .stats import cohen_kappa
+
+
+def _load_run(run_dir: Path) -> tuple[dict, dict]:
+    summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
+    info = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    return summary, info
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    cfg = load_config(args.config)
+    if args.model:
+        unknown = set(args.model) - {m.name for m in cfg.models}
+        if unknown:
+            raise ConfigError(f"Yapılandırmada olmayan model(ler): {', '.join(sorted(unknown))}")
+        cfg = dataclasses.replace(cfg, models=[m for m in cfg.models if m.name in args.model])
+    if args.task:
+        cfg = dataclasses.replace(cfg, tasks=tuple(args.task))
+    if args.limit is not None:
+        cfg = dataclasses.replace(cfg, limit=args.limit)
+    if args.output:
+        cfg = dataclasses.replace(cfg, output_dir=Path(args.output))
+
+    from .runner import run
+
+    run_dir = asyncio.run(run(cfg, use_cache=not args.no_cache))
+    print((run_dir / "leaderboard.md").read_text(encoding="utf-8"))
+    print(f"Sonuçlar: {run_dir}", file=sys.stderr)
+    return 0
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    summary, info = _load_run(Path(args.run_dir))
+    text = render_leaderboard(summary, info)
+    (Path(args.run_dir) / "leaderboard.md").write_text(text, encoding="utf-8")
+    print(text)
+    return 0
+
+
+def cmd_compare(args: argparse.Namespace) -> int:
+    summary, info = _load_run(Path(args.run_dir))
+    seed = info.get("settings", {}).get("seed", 0)
+    print(render_comparison(summary, args.first, args.second, seed=seed))
+    return 0
+
+
+def cmd_tasks(_: argparse.Namespace) -> int:
+    hashes = fingerprints()
+    for task in TASK_NAMES:
+        items = load_task(task)
+        categories = Counter(item.category for item in items)
+        print(
+            f"{task:13} {len(items):4} madde  sha256 {hashes[task][:12]}  "
+            + ", ".join(f"{c}:{n}" for c, n in sorted(categories.items()))
+        )
+    return 0
+
+
+def cmd_models(args: argparse.Namespace) -> int:
+    spec = ModelSpec(
+        name=args.provider,
+        provider=args.provider,
+        model="random" if args.provider == "dummy" else "-",
+        base_url=args.base_url,
+        api_key_env=args.api_key_env,
+    )
+    for model_id in asyncio.run(list_models(spec)):
+        print(model_id)
+    return 0
+
+
+def _hallucination_records(run_dir: Path) -> dict[str, list[dict]]:
+    out = {}
+    for path in sorted((run_dir / "responses").glob("*/halusinasyon.jsonl")):
+        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+        out[path.parent.name] = rows
+    return out
+
+
+def cmd_label_sheet(args: argparse.Namespace) -> int:
+    """Blank sheet for human labels, used to measure how far the judges can be trusted."""
+    rows = []
+    for model, records in _hallucination_records(Path(args.run_dir)).items():
+        for r in records:
+            if r.get("response") and r.get("judges"):
+                rows.append(
+                    {
+                        "model": model,
+                        "item_id": r["item_id"],
+                        "kind": r["kind"],
+                        "question": r["question"],
+                        "reference": r["reference"],
+                        "response": r["response"],
+                        "label": None,
+                    }
+                )
+    text = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+    else:
+        sys.stdout.write(text)
+    print(
+        f"{len(rows)} satır. 'label' alanını {', '.join(LABELS)} ile doldurun "
+        "(hakem etiketlerine bakmadan).",
+        file=sys.stderr,
+    )
+    return 0
+
+
+def cmd_judge_agreement(args: argparse.Namespace) -> int:
+    human = {}
+    for line in Path(args.human).read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            row = json.loads(line)
+            if row.get("label") in LABELS:
+                human[(row["model"], row["item_id"])] = row["label"]
+    pairs: dict[str, list[tuple[str, str]]] = {}
+    for model, records in _hallucination_records(Path(args.run_dir)).items():
+        for r in records:
+            truth = human.get((model, r["item_id"]))
+            if truth is None:
+                continue
+            for judge, label in (r.get("judges") or {}).items():
+                if label in LABELS:
+                    pairs.setdefault(judge, []).append((label, truth))
+            if r.get("label") in LABELS:
+                pairs.setdefault("çoğunluk kararı", []).append((r["label"], truth))
+    if not pairs:
+        print("Eşleşen insan etiketi bulunamadı.", file=sys.stderr)
+        return 1
+    print("| Hakem | n | İnsanla uyum | Cohen κ |\n|---|---|---|---|")
+    for judge, rows in pairs.items():
+        judged, truth = zip(*rows, strict=True)
+        agree = sum(1 for a, b in rows if a == b) / len(rows)
+        print(f"| {judge} | {len(rows)} | {100 * agree:.1f} | {cohen_kappa(judged, truth):.2f} |")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="turkeval", description="Türkçe dil modelleri için tekrarlanabilir ölçüm."
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("run", help="bir yapılandırmayı koş")
+    p.add_argument("config")
+    p.add_argument("--model", action="append", help="yalnızca bu model (tekrarlanabilir)")
+    p.add_argument("--task", action="append", choices=TASK_NAMES, help="yalnızca bu görev")
+    p.add_argument("--limit", type=int, help="görev başına ilk N madde (deneme için)")
+    p.add_argument("--output", help="sonuç klasörü")
+    p.add_argument("--no-cache", action="store_true", help="önbelleği kullanma")
+    p.set_defaults(func=cmd_run)
+
+    p = sub.add_parser("report", help="bir koşunun tablosunu yeniden üret")
+    p.add_argument("run_dir")
+    p.set_defaults(func=cmd_report)
+
+    p = sub.add_parser("compare", help="iki modeli eşli bootstrap ile karşılaştır")
+    p.add_argument("run_dir")
+    p.add_argument("first")
+    p.add_argument("second")
+    p.set_defaults(func=cmd_compare)
+
+    p = sub.add_parser("tasks", help="görevleri ve veri özetini göster")
+    p.set_defaults(func=cmd_tasks)
+
+    p = sub.add_parser("models", help="sağlayıcının şu an sunduğu model kimliklerini listele")
+    p.add_argument("provider", choices=sorted(PRESETS))
+    p.add_argument("--base-url")
+    p.add_argument("--api-key-env")
+    p.set_defaults(func=cmd_models)
+
+    p = sub.add_parser("label-sheet", help="hakem doğrulaması için insan etiket formu üret")
+    p.add_argument("run_dir")
+    p.add_argument("--out")
+    p.set_defaults(func=cmd_label_sheet)
+
+    p = sub.add_parser("judge-agreement", help="hakemlerin insan etiketleriyle uyumunu ölç")
+    p.add_argument("run_dir")
+    p.add_argument("human")
+    p.set_defaults(func=cmd_judge_agreement)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        return args.func(args)
+    except (ConfigError, FatalProviderError, FileNotFoundError, KeyError) as exc:
+        print(f"hata: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

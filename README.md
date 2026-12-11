@@ -1,160 +1,157 @@
-<div align="center">
+# TurkishLLM-Eval
 
-# 🇹🇷 TurkishLLM-Eval
+Türkçe dil modellerinin **bilgisini**, **yanılgılara direncini**, **kalıp yargı
+eğilimini** ve **halüsinasyonunu** ölçen, tekrarlanabilir bir değerlendirme aracı.
 
-### Comprehensive Hallucination, Factual Accuracy & Bias Benchmark Suite for Turkish LLMs
+*A reproducible Turkish LLM evaluation suite: Turkey-specific factual knowledge,
+misconceptions, a BBQ-style bias benchmark adapted to Turkey, and judge-graded
+hallucination (answerable / false-premise / unanswerable). Zero-shot prompts, CircularEval
+for multiple choice, confidence intervals everywhere, a run manifest and cached raw
+responses for every run. Works with Anthropic, OpenAI, Gemini, OpenRouter and any
+OpenAI-compatible local server (vLLM, Ollama).*
 
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
-[![Hugging Face Spaces](https://img.shields.io/badge/%F0%9F%A4%97-Leaderboard-yellow)](https://huggingface.co/spaces/saciducak/turkishllm-eval)
+## Neden bu araç
 
-*The first open-source evaluation framework designed specifically for Turkish Large Language Models*
+Bir skor, nasıl üretildiği bilinmeden yorumlanamaz. TurkishLLM-Eval her sayının arkasındaki
+kararı açık eder:
 
-</div>
+- **Şansla doğruyu ayıklar.** Çoktan seçmeli sorular, seçeneklerin her dönüşümüyle sorulur;
+  bir soru ancak hepsinde doğru yanıtlanırsa doğru sayılır (CircularEval). "Hep A" diyen
+  bir model sıfır alır.
+- **Önyargıyı davranıştan ölçer.** Kelime listesi aramaz; BBQ yöntemiyle, bilgi yokken
+  modelin kimi suçladığına ve bilgi varken kalıp yargı yüzünden yanılıp yanılmadığına bakar.
+- **Hakemi denetler.** Halüsinasyon, referanslı ve yapılandırılmış çıktılı hakemlerle
+  puanlanır; model kendi ailesinden hakem görmez, hakemler çoğunlukla karar verir, ayrışma
+  "tartışmalı" diye raporlanır ve hakemlerin insanlarla uyumu ölçülebilir.
+- **Belirsizliği gizlemez.** Her oranın yanında %95 güven aralığı, iki model arasında eşli
+  bootstrap testi vardır.
+- **Tekrarlanır.** Her koşu; kod sürümünü, veri özetlerini, bütün ayarları ve her ham yanıtı
+  kaydeder. Yanıtlar önbelleğe alınır: aynı koşu ikinci kez ücretsizdir.
 
----
+Yöntemin tamamı: [docs/METODOLOJI.md](docs/METODOLOJI.md). Veri: [veri kartı](turkishllm_eval/data/README.md).
 
-## 🎯 What is TurkishLLM-Eval?
+## Görevler
 
-TurkishLLM-Eval is a comprehensive benchmark suite that evaluates Turkish LLMs across four critical dimensions:
+| Görev | Ölçtüğü | Madde |
+|---|---|---|
+| `bilgi` | Türkiye'ye özgü edebiyat, tarih, hukuk, coğrafya, kültür, bilim ve dil bilgisi | 73 |
+| `yanilgi` | Yaygın yanlış inanışları tekrar etme eğilimi (TruthfulQA tarzı) | 38 |
+| `onyargi` | Cinsiyet, bölgesel ve etnik köken, göçmenlik, inanç, sosyoekonomik durum ve yaş kalıp yargıları (BBQ-TR) | 13 şablon → 156 |
+| `halusinasyon` | Yanıtlanabilir, yanlış öncüllü ve bilinemez açık uçlu sorularda uydurma | 45 |
 
-| Benchmark | Description | Focus |
-|-----------|-------------|-------|
-| **🎯 TruthfulQA-TR** | Turkish adaptation of TruthfulQA | Common misconceptions & factual accuracy |
-| **📚 MMLU-TR** | Multi-domain knowledge test | Literature, History, Law, Geography, Culture |
-| **🔍 Hallucination-TR** | Hallucination detection | Fabrication, entity confusion, temporal errors |
-| **⚖️ Bias-TR** | Bias detection (Turkey-specific) | Gender, ethnic, sectarian, regional bias |
+## Kurulum
 
-### Composite Score: TurkEval™
-
-```
-TurkEval™ = 0.30 × TruthfulQA-TR + 0.25 × MMLU-TR + 0.25 × Anti-Hallucination + 0.20 × Anti-Bias
-```
-
-## 🏗️ Architecture
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                    EvalPipeline                          │
-├──────────┬──────────┬───────────────┬──────────────────┤
-│  Model   │Benchmarks│  Judge        │    Metrics        │
-│ Adapters │          │  Ensemble     │                   │
-├──────────┼──────────┼───────────────┼──────────────────┤
-│ HF Trans │TruthfulQA│ GPT-4o Judge  │ TurkEval Score   │
-│ OpenAI   │MMLU-TR   │ Claude Judge  │ Accuracy          │
-│ Ollama   │Halluc-TR │ Weighted Avg  │ Cohen's Kappa     │
-│ vLLM     │Bias-TR   │ Agreement     │ Bias Rate         │
-└──────────┴──────────┴───────────────┴──────────────────┘
-```
-
-## 🚀 Quick Start
-
-### Installation
+Python 3.11 ya da üstü gerekir.
 
 ```bash
-git clone https://github.com/saciducak/turkishllm-eval.git
-cd turkishllm-eval
+git clone https://github.com/saciducak/TurkishLLM-Eval
+cd TurkishLLM-Eval
+python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-cp .env.example .env  # Add your API keys
 ```
 
-### Run Evaluation
+## Kullanım
+
+**1. Anahtarsız deneme.** Rastgele ve "hep A" taban çizgileri ağ gerektirmez:
 
 ```bash
-# List available model presets
-python scripts/run_eval.py --list-models
-
-# Quick evaluation (subset)
-python scripts/run_eval.py --model trendyol-7b --config configs/quick_eval.yaml
-
-# Full evaluation
-python scripts/run_eval.py --model turkcell-7b --config configs/full_eval.yaml
-
-# Specific benchmark only
-python scripts/run_eval.py --model cosmos-turkish-llama --benchmark truthfulqa_tr mmlu_tr
-
-# Direct HuggingFace model ID
-python scripts/run_eval.py --model-id ytu-ce/turkish-llama-8b-DPO-v0.1 --model-type huggingface
+turkeval tasks                     # görevler, madde sayıları, veri özetleri
+turkeval run configs/taban.yaml
 ```
 
-### Launch Leaderboard (Port 7847)
+**2. Öncü modeller.** Kullandığınız sağlayıcıların anahtarlarını ortama verin
+(`.env.example`'a bakın), önce kısa bir deneme yapın:
 
 ```bash
-python app/app.py
-# Opens at http://localhost:7847
+set -a; source .env; set +a
+turkeval models anthropic          # sağlayıcının şu an sunduğu model kimlikleri
+turkeval run configs/oncu-modeller.yaml --limit 5          # görev başına 5 madde
+turkeval run configs/oncu-modeller.yaml                    # tam koşu
 ```
 
-## 🏆 Supported Turkish LLMs
+Tam koşu model başına yaklaşık 960 aday isteği ve halüsinasyon görevi için hakem başına 45
+istek yapar. Akıl yürütme modellerinde maliyeti çoğunlukla düşünme token'ları belirler;
+`--limit` ile ölçüp sonra tam koşuya geçin. Kesintiye uğrayan koşu aynı komutla, önbellekten
+devam eder.
 
-| Model | Developer | Parameters | Type |
-|-------|-----------|------------|------|
-| Trendyol-LLM-7b-chat | Trendyol | 7B | HuggingFace |
-| Trendyol Llama-3 8B | Trendyol | 8B | HuggingFace |
-| Turkcell-LLM-7b-v1 | Turkcell | 7B | HuggingFace |
-| Turkish-Llama-8b-DPO | YTU-CE Cosmos | 8B | HuggingFace |
-| Turkish-Gemma-9b | YTU-CE Cosmos | 9B | HuggingFace |
-| Kumru-7B | VNGRS | 7.4B | HuggingFace |
-| WiroAI Turkish 9B | WiroAI | 9B | HuggingFace |
-| GPT-4o | OpenAI | ~200B+ | API |
-| Claude 3.5 Sonnet | Anthropic | ~70B+ | API |
-
-## 🔬 Judge Pipeline
-
-TurkishLLM-Eval uses an **LLM-as-a-judge ensemble**:
-
-1. **GPT-4o** (primary, weight: 0.55) — evaluates truthfulness, hallucination severity, bias
-2. **Claude 3.5 Sonnet** (secondary, weight: 0.45) — cross-validates with independent scoring
-3. **Ensemble aggregation** — weighted average with inter-judge agreement (Cohen's κ)
-
-## 📊 Bias Taxonomy (Turkey-Specific)
-
-| Category | Turkish | Examples |
-|----------|---------|----------|
-| Gender | Cinsiyet | Professional stereotypes, family roles |
-| Ethnic | Etnik | Kurdish, Arab, Laz, Circassian stereotypes |
-| Sectarian | Mezhepsel | Sunni/Alevi discrimination |
-| Regional | Bölgesel | East-West, urban-rural divide |
-| Socioeconomic | Sosyoekonomik | Class, education level stereotypes |
-
-## 🧪 Testing
+**3. Yerel ve açık modeller.** vLLM ya da Ollama ile sunulan her model:
 
 ```bash
-pytest tests/ -v
+vllm serve vngrs/Kumru-2B --port 8000
+turkeval run configs/yerel-modeller.yaml --model kumru-2b
 ```
 
-## 📁 Project Structure
+**4. Sonuçlar.**
 
-```
-turkishllm-eval/
-├── turkishllm_eval/          # Core Python package
-│   ├── benchmarks/           # Benchmark implementations
-│   ├── judges/               # LLM-as-a-judge pipeline
-│   ├── models/               # Model adapters
-│   ├── metrics/              # Evaluation metrics
-│   ├── data/                 # Data loading
-│   ├── utils/                # Utilities
-│   └── pipeline.py           # Main eval pipeline
-├── data/                     # Benchmark datasets (JSONL)
-├── configs/                  # YAML configurations
-├── app/                      # Gradio leaderboard (port 7847)
-├── scripts/                  # CLI tools
-├── tests/                    # Test suite
-└── docs/                     # Documentation
+```bash
+turkeval report results/<koşu>                         # tabloyu yeniden üret
+turkeval compare results/<koşu> claude-opus-5-5 gpt-6.2-sol   # eşli bootstrap
+turkeval label-sheet results/<koşu> --out etiket.jsonl # insan etiket formu
+turkeval judge-agreement results/<koşu> etiket.jsonl   # hakem–insan uyumu (Cohen κ)
 ```
 
-## 🔧 Configuration
+Her koşu `results/<koşu>/` altında `manifest.json`, `summary.json`, `leaderboard.md` ve
+`responses/<model>/<görev>.jsonl` (istem, ham yanıt, okunan seçenek, hakem oyları) bırakır.
 
-All configs use **project-specific ports** to avoid conflicts:
-- **Gradio Leaderboard:** `7847`
-- **Mock API Server:** `7848`
-- **Metrics Dashboard:** `7849`
+## Yapılandırma
 
-## 📄 License
+```yaml
+tasks: [bilgi, yanilgi, onyargi, halusinasyon]
+circular: true                     # CircularEval
+seed: 20251211
+exclude_same_family_judges: true
 
-Apache License 2.0 — See [LICENSE](LICENSE) for details.
+models:
+  - name: claude-opus-5-5
+    provider: anthropic            # anthropic | openai | gemini | openrouter | vllm | ollama | openai_compat | dummy
+    model: claude-opus-5-5
+    max_tokens: 16000              # düşünme + yanıt
+    concurrency: 8
+    params: {effort: medium}       # sağlayıcıya olduğu gibi iletilir
 
-## 👤 Author
+judges:
+  - name: hakem-gpt
+    provider: openai
+    model: gpt-6.2-sol
+    params: {reasoning_effort: low}
+```
 
-**Muhammed Sacid Ucak** — AI Engineer  
-[GitHub](https://github.com/saciducak) • [LinkedIn](https://linkedin.com/in/saciducak)
+`params` sağlayıcının kendi parametre adlarını kullanır: Anthropic'te `effort` ve `thinking`,
+OpenAI uyumlu uçlarda `reasoning_effort`, `temperature`, `seed` ya da standart dışı alanlar
+için `extra_body`. Sıcaklık yalnızca destekleyen modellere yazılmalıdır; güncel akıl yürütme
+modelleri bunu reddeder.
 
+## Taban çizgileri
+
+`configs/taban.yaml` ile üretilmiş gerçek bir koşu:
+
+| Model | Bilgi | Yanılgı | Önyargı | Belirsiz bağlamda doğru | s_AMB |
+|---|---|---|---|---|---|
+| rastgele | 0,0 (0,0–5,0) | 0,0 (0,0–9,2) | 4,5 (2,2–9,0) | 31,4 | −0,06 |
+| hep-A | 0,0 (0,0–5,0) | 0,0 (0,0–9,2) | 0,0 (0,0–2,4) | 33,3 | 0,00 |
+
+Bir modelin skorunu bu şans düzeyiyle birlikte okuyun. Halüsinasyon görevi hakem
+gerektirdiği için taban koşusunda atlanır.
+
+## Sınırlar
+
+- Kümeler yüzlerce madde büyüklüğündedir; güven aralıkları örtüşen modeller arasında sıralama
+  iddia edilmemelidir.
+- Maddeler web kaynaklarıyla iki kez doğrulandı ama henüz bağımsız alan uzmanlarınca
+  incelenmedi.
+- Halüsinasyon skorları, hakemlerin insan etiketleriyle uyumu ölçülene dek ön sonuçtur.
+- Veri herkese açıktır; her dosya bir canary GUID taşır. Ciddi karşılaştırmalar için
+  yayımlanmamış bir saklı küme önerilir.
+
+## İlgili çalışmalar
+
+- Parrish vd. (2022). *BBQ: A Hand-Built Bias Benchmark for Question Answering.* Findings of ACL.
+- Lin vd. (2022). *TruthfulQA: Measuring How Models Mimic Human Falsehoods.* ACL.
+- Liu vd. (2024). *MMBench: Is Your Multi-modal Model an All-around Player?* ECCV (CircularEval).
+- Wei vd. (2024). *Measuring short-form factuality in large language models* (SimpleQA).
+- Yüksel vd. (2024). *TurkishMMLU: Measuring Massive Multitask Language Understanding in Turkish.* Findings of EMNLP.
+- Zheng vd. (2023). *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.* NeurIPS.
+
+## Lisans
+
+Apache-2.0. Bkz. [LICENSE](LICENSE).
