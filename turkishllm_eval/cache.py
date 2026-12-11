@@ -17,7 +17,7 @@ import sqlite3
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from .providers import Client, Completion, Request
+from .providers import Client, Completion, FatalProviderError, Request
 
 if TYPE_CHECKING:
     from .config import ModelSpec
@@ -62,12 +62,43 @@ class ResponseCache:
         self._db.close()
 
 
+class BudgetExceeded(FatalProviderError):
+    """The run's spending cap is reached; no further paid request is sent."""
+
+
+class Budget:
+    """A spending cap shared by every priced model and judge of a run.
+
+    A request starts only while the money already spent is below the cap, so the overshoot
+    is at most the requests that were in flight when the cap was reached (at most each
+    model's ``concurrency``). Answers received before the stop stay in the cache, and a
+    later run with a larger cap continues from there.
+    """
+
+    def __init__(self, limit_usd: float | None) -> None:
+        self.limit = limit_usd
+        self.spent = 0.0
+        self.closed = False  # set when a batch stopped for lack of budget
+
+    def check(self, name: str) -> None:
+        if self.closed or (self.limit is not None and self.spent >= self.limit):
+            raise BudgetExceeded(
+                f"{name}: harcama sınırına ulaşıldı ({self.spent:.4f} $ / {self.limit:.2f} $)"
+            )
+
+    def add(self, cost: float | None) -> None:
+        self.spent += cost or 0.0
+
+
 class CachingClient:
     """Wraps a client with the cache and the model's concurrency limit, and counts real
     (uncached) calls for the run summary. Cache hits never wait for the limit."""
 
-    def __init__(self, inner: Client, cache: ResponseCache | None) -> None:
+    def __init__(
+        self, inner: Client, cache: ResponseCache | None, budget: Budget | None = None
+    ) -> None:
         self.inner = inner
+        self.budget = budget
         self.spec = inner.spec
         self.cache = cache
         self._limit = asyncio.Semaphore(max(1, inner.spec.concurrency))
@@ -84,10 +115,16 @@ class CachingClient:
                 self.cached_calls += 1
                 return hit
         async with self._limit:
+            if self.budget is not None and self.spec.price:
+                self.budget.check(self.spec.name)
             completion = await self.inner.complete(request)
         self.live_calls += 1
         self.live_input_tokens += completion.input_tokens or 0
         self.live_output_tokens += completion.output_tokens or 0
+        if self.budget is not None:
+            self.budget.add(
+                self.spec.cost(completion.input_tokens or 0, completion.output_tokens or 0)
+            )
         if key is not None and self.cache is not None:
             self.cache.put(key, completion)
         return completion

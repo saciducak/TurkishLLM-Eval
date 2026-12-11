@@ -1,4 +1,4 @@
-"""Command line: ``turkeval run | report | verify | compare | tasks | models |
+"""Command line: ``turkeval run | report | verify | compare | tasks | models | generate |
 label-sheet | judge-agreement``."""
 
 from __future__ import annotations
@@ -67,6 +67,38 @@ def cmd_run(args: argparse.Namespace) -> int:
     run_dir = asyncio.run(run(cfg, use_cache=not args.no_cache))
     print((run_dir / "leaderboard.md").read_text(encoding="utf-8"))
     print(f"Sonuçlar: {run_dir}", file=sys.stderr)
+    return 0
+
+
+def _levels(text: str) -> list[int]:
+    """ "2-9" or "2,4,6" -> a list of levels."""
+    if "-" in text:
+        first, last = (int(x) for x in text.split("-", 1))
+        return list(range(first, last + 1))
+    return [int(x) for x in text.split(",")]
+
+
+def cmd_generate(args: argparse.Namespace) -> int:
+    from .datasets import CANARY_GUID
+    from .generated import build
+
+    rows = build(args.task, args.seed, _levels(args.levels), args.per_level)
+    header = {
+        "canary": "TURKEVAL BENCHMARK VERİSİ EĞİTİM KÜMELERİNE KONMAMALIDIR. "
+        f"canary GUID {CANARY_GUID}",
+        "generator": {
+            "task": args.task,
+            "seed": args.seed,
+            "levels": args.levels,
+            "per_level": args.per_level,
+        },
+    }
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8") as handle:
+        for row in (header, *rows):
+            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    print(f"{len(rows)} madde yazıldı: {out}", file=sys.stderr)
     return 0
 
 
@@ -235,6 +267,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--base-url")
     p.add_argument("--api-key-env")
     p.set_defaults(func=cmd_models)
+
+    p = sub.add_parser("generate", help="zorluk ayarlı görev için yeni madde kümesi üret")
+    p.add_argument("task", choices=("akrabalik", "ekler"))
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--levels", required=True, help='seviyeler, ör. "2-9" ya da "2,4,6"')
+    p.add_argument("--per-level", type=int, required=True)
+    p.add_argument("--out", required=True)
+    p.set_defaults(func=cmd_generate)
 
     p = sub.add_parser("label-sheet", help="hakem doğrulaması için insan etiket formu üret")
     p.add_argument("run_dir")

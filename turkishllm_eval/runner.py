@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import platform
+import random
 import re
 import subprocess
 import sys
@@ -16,12 +17,19 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .cache import CachingClient, ResponseCache, request_key
+from .cache import Budget, CachingClient, ResponseCache, request_key
 from .choice import PROMPT_VERSION, format_prompt, presentations, score_bias, score_choice
-from .config import RunConfig
+from .config import ModelSpec, RunConfig
 from .datasets import ChoiceItem, OpenItem, fingerprints, load_task
+from .generated import GENERATED_TASKS, GenItem, read_answer, score_generated
 from .judge import aggregate, answer_request, judge_request, parse_verdict, score_hallucination
-from .providers import Client, FatalProviderError, Request, make_client, model_family
+from .providers import (
+    Client,
+    FatalProviderError,
+    Request,
+    make_client,
+    model_family,
+)
 from .text import extract_choice
 
 Log = Callable[[str], None]
@@ -112,6 +120,33 @@ async def run_choice_task(
     return await gather_or_cancel(jobs)
 
 
+async def run_generated_task(
+    client: Client, breaker: Breaker, items: list[GenItem]
+) -> list[dict[str, Any]]:
+    async def one(item: GenItem) -> dict[str, Any]:
+        record: dict[str, Any] = {"item_id": item.id, "level": item.level, "prompt": item.prompt}
+        record |= await _ask(client, breaker, Request(prompt=item.prompt))
+        read = read_answer(item.task, record["response"]) if "response" in record else None
+        record["read"] = read
+        record["correct"] = read == item.answer
+        return record
+
+    return await gather_or_cancel([one(item) for item in items])
+
+
+def requests_for(task: str, items: list[Any], cfg: RunConfig) -> list[Request]:
+    """Every request a model receives for ``task`` (hallucination: the answers only)."""
+    if task == "halusinasyon":
+        return [answer_request(item) for item in items]
+    if task in GENERATED_TASKS:
+        return [Request(prompt=item.prompt) for item in items]
+    return [
+        Request(prompt=format_prompt(item, order))
+        for item in items
+        for order in presentations(item, cfg.circular, cfg.seed)
+    ]
+
+
 async def run_hallucination_task(
     client: Client,
     breaker: Breaker,
@@ -165,9 +200,9 @@ def plan(cfg: RunConfig, *, use_cache: bool = True) -> str:
         for spec in cfg.models:
             total = cached = 0
             for task in cfg.tasks:
-                items = load_task(task)
-                if cfg.limit:
-                    items = items[: cfg.limit]
+                if spec.tasks and task not in spec.tasks:
+                    continue
+                items = task_items(cfg, spec, task)
                 if task == "halusinasyon":
                     family = model_family(spec)
                     usable = [
@@ -177,15 +212,9 @@ def plan(cfg: RunConfig, *, use_cache: bool = True) -> str:
                     ]
                     if not usable:
                         continue
-                    requests = [answer_request(item) for item in items]
                     for judge in usable:
                         judge_new[judge.name] += len(items)
-                else:
-                    requests = [
-                        Request(prompt=format_prompt(item, order))
-                        for item in items
-                        for order in presentations(item, cfg.circular, cfg.seed)
-                    ]
+                requests = requests_for(task, items, cfg)
                 total += len(requests)
                 if cache is not None:
                     cached += sum(1 for r in requests if cache.get(request_key(spec, r)))
@@ -195,7 +224,7 @@ def plan(cfg: RunConfig, *, use_cache: bool = True) -> str:
     finally:
         if cache is not None:
             cache.close()
-    if judge_new:
+    if any(judge_new.values()):
         lines += ["", "| Hakem | Sağlayıcı | En fazla yeni istek |", "|---|---|---|"]
         for judge in cfg.judges:
             lines.append(f"| {judge.name} | {judge.provider} | {judge_new[judge.name]} |")
@@ -205,6 +234,91 @@ def plan(cfg: RunConfig, *, use_cache: bool = True) -> str:
         "yapılandırmada `price` verilen modellerin gerçek harcaması koşu sonunda raporlanır.",
     ]
     return "\n".join(lines)
+
+
+BATCH_DISCOUNT = 0.5
+
+
+def task_items(cfg: RunConfig, spec: ModelSpec, task: str) -> list[Any]:
+    """The items of ``task`` that ``spec`` is asked: its level selection, then the limit."""
+    items = load_task(task)
+    wanted = (spec.levels or {}).get(task)
+    if wanted:
+        items = [i for i in items if i.level in wanted]
+    if cfg.limit:
+        items = items[: cfg.limit]
+    return items
+
+
+async def prefetch_batches(
+    cfg: RunConfig, cache: ResponseCache, budget: Budget, log: Log
+) -> dict[str, dict[str, Any]]:
+    """Answer every uncached request of each Anthropic model through the Batches API and
+    store the answers in the cache, so that the run itself then reads them for free.
+
+    Requests go in chunks. The first chunk is small; its real cost per request (at the
+    batch price) sizes the next one so that, with a 50% margin, it fits in what is left of
+    the budget. Nothing more is sent once the next request would not fit.
+    """
+    usage: dict[str, dict[str, Any]] = {}
+    for spec in cfg.models:
+        if spec.provider != "anthropic":
+            continue
+        pending: list[Request] = []
+        for task in cfg.tasks:
+            if task == "halusinasyon" or (spec.tasks and task not in spec.tasks):
+                continue  # hallucination answers and judging are interleaved; those run live
+            items = task_items(cfg, spec, task)
+            pending += [
+                r for r in requests_for(task, items, cfg) if cache.get(request_key(spec, r)) is None
+            ]
+        unique = {request_key(spec, r): r for r in pending}  # identical prompts asked once
+        pending = list(unique.values())
+        # Items are stored easy to hard; a shuffled order makes the first, measuring chunk
+        # representative of the rest.
+        random.Random(cfg.seed).shuffle(pending)
+        if not pending:
+            continue
+        client = make_client(spec)
+        if not hasattr(client, "complete_batch"):
+            continue
+        stats = {"requests": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0}
+        per_request: float | None = None
+        while pending:
+            if per_request is None:
+                size = min(len(pending), max(4, len(pending) // 10))
+            elif budget.limit is None or per_request == 0:
+                size = len(pending)
+            else:
+                size = min(len(pending), int((budget.limit - budget.spent) / (per_request * 1.5)))
+            if size <= 0 or (budget.limit is not None and budget.spent >= budget.limit):
+                # Nothing paid is sent after this, not even live at full price.
+                budget.closed = True
+                log(f"[{spec.name}] toplu iş: bütçe doldu, {len(pending)} istek gönderilmedi")
+                break
+            chunk, pending = pending[:size], pending[size:]
+            log(f"[{spec.name}] toplu iş: {len(chunk)} istek gönderildi, sonuç bekleniyor")
+            answers = await client.complete_batch(chunk)
+            spent_before = stats["cost_usd"]
+            for request, completion in zip(chunk, answers, strict=True):
+                if completion is None:
+                    continue
+                cache.put(request_key(spec, request), completion)
+                stats["requests"] += 1
+                stats["input_tokens"] += completion.input_tokens or 0
+                stats["output_tokens"] += completion.output_tokens or 0
+                cost = spec.cost(completion.input_tokens or 0, completion.output_tokens or 0) or 0
+                stats["cost_usd"] += cost * BATCH_DISCOUNT
+            budget.add(stats["cost_usd"] - spent_before)
+            done = sum(1 for a in answers if a is not None)
+            if done:
+                per_request = max(per_request or 0.0, (stats["cost_usd"] - spent_before) / done)
+            log(
+                f"[{spec.name}] toplu iş: {done}/{len(chunk)} yanıt, "
+                f"toplam {stats['cost_usd']:.4f} $"
+            )
+        usage[spec.name] = stats
+    return usage
 
 
 def _slug(name: str) -> str:
@@ -230,9 +344,10 @@ async def evaluate_model(
     breaker = Breaker(spec.name)
     tasks: dict[str, Any] = {}
     for task in cfg.tasks:
-        items = load_task(task)
-        if cfg.limit:
-            items = items[: cfg.limit]
+        if spec.tasks and task not in spec.tasks:
+            tasks[task] = {"skipped": "bu model için seçilmedi"}
+            continue
+        items = task_items(cfg, spec, task)
         try:
             if task == "halusinasyon":
                 family = model_family(spec)
@@ -254,6 +369,10 @@ async def evaluate_model(
                     client, breaker, [(j, judge_breakers[j.spec.name]) for j in usable], items
                 )
                 tasks[task] = score_hallucination(items, records)
+            elif task in GENERATED_TASKS:
+                log(f"[{spec.name}] {task}: {len(items)} madde")
+                records = await run_generated_task(client, breaker, items)
+                tasks[task] = score_generated(items, records, cfg.seed)
             else:
                 log(f"[{spec.name}] {task}: {len(items)} madde")
                 records = await run_choice_task(client, breaker, items, cfg.circular, cfg.seed)
@@ -330,9 +449,10 @@ def manifest(cfg: RunConfig, run_id: str, started: datetime) -> dict[str, Any]:
 
 async def run(cfg: RunConfig, *, use_cache: bool = True, log: Log = _stderr) -> Path:
     cache = ResponseCache(cfg.cache_path) if (use_cache and cfg.cache_path) else None
+    budget = Budget(cfg.budget_usd)
     try:
         # A judge without credentials makes the whole run meaningless: fail before writing.
-        judges = [CachingClient(make_client(j), cache) for j in cfg.judges]
+        judges = [CachingClient(make_client(j), cache, budget) for j in cfg.judges]
     except FatalProviderError:
         if cache is not None:
             cache.close()
@@ -348,12 +468,14 @@ async def run(cfg: RunConfig, *, use_cache: bool = True, log: Log = _stderr) -> 
     )
 
     try:
+        if cfg.batch and cache is not None:
+            info["batch_usage"] = await prefetch_batches(cfg, cache, budget, log)
         judge_breakers = {j.spec.name: Breaker(j.spec.name) for j in judges}
 
         async def model_job(spec_index: int) -> tuple[str, dict[str, Any]]:
             spec = cfg.models[spec_index]
             try:
-                client = CachingClient(make_client(spec), cache)
+                client = CachingClient(make_client(spec), cache, budget)
             except FatalProviderError as exc:
                 log(f"[{spec.name}] başlatılamadı — {exc}")
                 return spec.name, {"model": spec.public(), "error": str(exc), "tasks": {}}
@@ -366,6 +488,7 @@ async def run(cfg: RunConfig, *, use_cache: bool = True, log: Log = _stderr) -> 
             cache.close()
 
     info["finished_at"] = datetime.now(UTC).isoformat()
+    info["spent_usd"] = round(budget.spent, 6)
     info["judge_usage"] = {j.spec.name: j.usage() for j in judges}
     (run_dir / "manifest.json").write_text(
         json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8"

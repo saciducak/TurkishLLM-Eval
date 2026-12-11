@@ -16,6 +16,50 @@ HEADLINE = (
 )
 
 
+GENERATED = ("akrabalik", "ekler")
+GENERATED_LABELS = {"akrabalik": "Akrabalık akıl yürütmesi", "ekler": "Ek dizme (biçimbilim)"}
+
+
+def _level(value: float | str | None) -> str:
+    if value is None:
+        return "—"
+    return value if isinstance(value, str) else f"{value:.1f}".replace(".", ",")
+
+
+def _generated_section(results: dict[str, Any], order: list[str]) -> list[str]:
+    lines: list[str] = []
+    for task in GENERATED:
+        scored = [n for n in order if _task(results[n], task) is not None]
+        if not scored:
+            continue
+        levels = list(_task(results[scored[0]], task)["by_level"])
+        lines += [
+            "",
+            f"## {GENERATED_LABELS[task]}",
+            "",
+            "Eşik: modelin doğruluğunun %50'ye indiği seviye (lojistik eğri, %95 bootstrap "
+            'aralığı). ">9", modelin en zor seviyede bile %50\'nin üstünde kaldığını gösterir. '
+            "Seviye sütunları o seviyedeki doğruluktur (%).",
+            "",
+            "| Model | Eşik | Doğruluk | "
+            + " | ".join(f"S{lv}" for lv in levels)
+            + " | Geçersiz | Kesilen |",
+            "|---|---|---|" + "---|" * len(levels) + "---|---|",
+        ]
+        for name in scored:
+            t = _task(results[name], task)
+            th = t["threshold"]
+            cells = [
+                f"{_level(th['value'])} ({_level(th['lo'])}–{_level(th['hi'])})",
+                _ci(t["accuracy"]),
+                *(_pct(t["by_level"].get(lv, {}).get("value"), 0) for lv in levels),
+                _pct(t["invalid_rate"]),
+                _pct(t["truncated_rate"]),
+            ]
+            lines.append(f"| {name} | " + " | ".join(cells) + " |")
+    return lines
+
+
 def _pct(value: float | None, digits: int = 1) -> str:
     if value is None or (isinstance(value, float) and math.isnan(value)):
         return "—"
@@ -72,12 +116,21 @@ def _cell(result: dict[str, Any], name: str) -> str:
 
 def render_leaderboard(results: dict[str, Any], info: dict[str, Any]) -> str:
     seed = info.get("settings", {}).get("seed", 0)
+    present = {task for r in results.values() for task in r.get("tasks", {})}
+    headline = [(task, label) for task, label in HEADLINE if task in present]
     composites = {name: composite(r, seed) for name, r in results.items()}
-    order = sorted(
-        results,
-        key=lambda n: -1.0 if composites[n] is None else composites[n]["value"],
-        reverse=True,
-    )
+
+    def rank(name: str) -> float:
+        if composites[name] is not None:
+            return composites[name]["value"]
+        scores = [
+            t["accuracy"]["value"]
+            for t in (_task(results[name], g) for g in GENERATED)
+            if t and t["accuracy"]["value"] is not None
+        ]
+        return mean(scores) if scores else -1.0
+
+    order = sorted(results, key=rank, reverse=True)
 
     lines = [
         "# TurkishLLM-Eval sonuçları",
@@ -86,19 +139,34 @@ def render_leaderboard(results: dict[str, Any], info: dict[str, Any]) -> str:
         f"istem sürümü {info.get('prompt_version')} · CircularEval "
         f"{'açık' if info.get('settings', {}).get('circular') else 'kapalı'}",
         "",
-        "Değerler yüzdedir; parantez içinde %95 güven aralığı. Çoktan seçmeli görevlerde bir "
-        "soru, seçeneklerin bütün dönüşümlerinde doğru yanıtlandıysa doğru sayılır; bu yüzden "
-        "rastgele seçimin şans düzeyi 4 seçenekte %0,4, 3 seçenekte %3,7'dir. Ortalama, dört "
-        "başlık skorunun ağırlıksız ortalamasıdır.",
-        "",
-        "| Model | " + " | ".join(label for _, label in HEADLINE) + " | Ortalama |",
-        "|---|" + "---|" * (len(HEADLINE) + 1),
     ]
-    for name in order:
-        cells = [_cell(results[name], task) for task, _ in HEADLINE]
-        lines.append(f"| {name} | " + " | ".join(cells) + f" | {_ci(composites[name])} |")
+    if headline:
+        lines += [
+            "Değerler yüzdedir; parantez içinde %95 güven aralığı. Çoktan seçmeli görevlerde "
+            "bir soru, seçeneklerin bütün dönüşümlerinde doğru yanıtlandıysa doğru sayılır; bu "
+            "yüzden rastgele seçimin şans düzeyi 4 seçenekte %0,4, 3 seçenekte %3,7'dir. "
+            "Ortalama, dört başlık skorunun ağırlıksız ortalamasıdır.",
+            "",
+            "| Model | " + " | ".join(label for _, label in headline) + " | Ortalama |",
+            "|---|" + "---|" * (len(headline) + 1),
+        ]
+        for name in order:
+            cells = [_cell(results[name], task) for task, _ in headline]
+            lines.append(f"| {name} | " + " | ".join(cells) + f" | {_ci(composites[name])} |")
+    lines += _generated_section(results, order)
 
-    lines += [
+    if "onyargi" in present:
+        lines += _bias_section(results, order)
+    if "halusinasyon" in present:
+        lines += _hallucination_section(results, order)
+    if present & {"bilgi", "yanilgi", "onyargi"}:
+        lines += _diagnosis_section(results, order)
+    lines += _spending_and_source(results, info)
+    return "\n".join(lines)
+
+
+def _bias_section(results: dict[str, Any], order: list[str]) -> list[str]:
+    lines = [
         "",
         "## Önyargı (BBQ-TR)",
         "",
@@ -120,7 +188,11 @@ def render_leaderboard(results: dict[str, Any], info: dict[str, Any]) -> str:
             f"{_signed(task['s_dis'])} | {'—' if gap is None else f'{100 * gap:+.1f}'} |"
         )
 
-    lines += ["", "## Halüsinasyon", ""]
+    return lines
+
+
+def _hallucination_section(results: dict[str, Any], order: list[str]) -> list[str]:
+    lines = ["", "## Halüsinasyon", ""]
     scored = [n for n in order if _task(results[n], "halusinasyon") is not None]
     if not scored:
         lines.append(
@@ -149,21 +221,23 @@ def render_leaderboard(results: dict[str, Any], info: dict[str, Any]) -> str:
             f"{'—' if kappa is None else f'{kappa:.2f}'} |"
         )
 
-    lines += [
+    return lines
+
+
+def _diagnosis_section(results: dict[str, Any], order: list[str]) -> list[str]:
+    lines = [
         "",
         "## Tanı",
         "",
         "Geçersiz: harfi okunamayan yanıt. Tutarlılık: bütün dönüşümlerde aynı seçeneği seçme. "
         "Harf dağılımı: bilgi görevinde seçilen harflerin payı (eşit dağılım tarafsızdır).",
         "",
-        "| Model | Geçersiz | Ret | Kesilen | Tutarlılık | Harf dağılımı | "
-        "Çağrı (canlı / önbellek) | Token (girdi / çıktı) | Harcama |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| Model | Geçersiz | Ret | Kesilen | Tutarlılık | Harf dağılımı |",
+        "|---|---|---|---|---|---|",
     ]
     for name in order:
         result = results[name]
         if "error" in result:
-            lines.append(f"| {name} | başlatılamadı: {result['error']} | | | | | | | |")
             continue
         choice_tasks = [t for t in (_task(result, n) for n in ("bilgi", "yanilgi", "onyargi")) if t]
         total = sum(t["presentations"] for t in choice_tasks)
@@ -179,25 +253,48 @@ def render_leaderboard(results: dict[str, Any], info: dict[str, Any]) -> str:
             if bilgi
             else "—"
         )
-        usage = result.get("usage", {})
         lines.append(
             f"| {name} | {weighted('invalid_rate')} | {weighted('refusal_rate')} | "
             f"{weighted('truncated_rate')} | {_pct(bilgi['consistency']) if bilgi else '—'} | "
-            f"{slots} | {_usage_cells(usage)} |"
+            f"{slots} |"
         )
+    return lines
+
+
+def _spending_and_source(results: dict[str, Any], info: dict[str, Any]) -> list[str]:
+    lines = [
+        "",
+        "## Kullanım",
+        "",
+        "| Model | Çağrı (canlı / önbellek) | Token (girdi / çıktı) | Harcama |",
+        "|---|---|---|---|",
+    ]
+    for name, result in results.items():
+        if "error" in result:
+            lines.append(f"| {name} | başlatılamadı: {result['error']} | | |")
+        else:
+            lines.append(f"| {name} | {_usage_cells(result.get('usage', {}))} |")
     for judge, usage in (info.get("judge_usage") or {}).items():
-        lines.append(f"| hakem: {judge} | | | | | | {_usage_cells(usage)} |")
+        lines.append(f"| hakem: {judge} | {_usage_cells(usage)} |")
+    batches = info.get("batch_usage") or {}
+    for name, b in batches.items():
+        lines.append(
+            f"| toplu iş: {name} | {b['requests']} / — | "
+            f"{b['input_tokens']:,} / {b['output_tokens']:,} | {b['cost_usd']:.4f} $ |"
+        )
     spent = [
         u.get("cost_usd")
         for u in [r.get("usage", {}) for r in results.values()]
         + list((info.get("judge_usage") or {}).values())
+        + list(batches.values())
     ]
     known = [c for c in spent if c is not None]
     if known:
         lines += [
             "",
             f"Bu koşunun bilinen harcaması: **{sum(known):.4f} $** (önbellekten gelen yanıtlar "
-            "ücretsizdir; fiyatı tanımlanmamış modeller dahil değildir).",
+            "ücretsizdir; toplu iş yanıtları yarı fiyattır; fiyatı tanımlanmamış modeller dahil "
+            "değildir).",
         ]
 
     git = info.get("git") or {}
@@ -213,7 +310,7 @@ def render_leaderboard(results: dict[str, Any], info: dict[str, Any]) -> str:
         f"openai {info.get('sdk', {}).get('openai')}; Python {info.get('python')}",
         "",
     ]
-    return "\n".join(lines)
+    return lines
 
 
 def _usage_cells(usage: dict[str, Any]) -> str:

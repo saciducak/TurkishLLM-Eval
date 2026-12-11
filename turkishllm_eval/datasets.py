@@ -10,6 +10,7 @@ from typing import Any
 
 import yaml
 
+from .generated import GENERATED_TASKS, GenItem
 from .text import tr_upper_first
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -21,6 +22,8 @@ FILES = {
     "yanilgi": "yanilgi.jsonl",
     "onyargi": "onyargi.yaml",
     "halusinasyon": "halusinasyon.jsonl",
+    "akrabalik": "akrabalik.jsonl",
+    "ekler": "ekler.jsonl",
 }
 
 
@@ -176,7 +179,18 @@ LOADERS = {
 }
 
 
-def load_task(task: str) -> list[ChoiceItem] | list[OpenItem]:
+def load_generated(task: str) -> list[GenItem]:
+    return [
+        GenItem(
+            id=row["id"], task=task, level=row["level"], prompt=row["prompt"], answer=row["answer"]
+        )
+        for row in _read_jsonl(DATA_DIR / FILES[task])
+    ]
+
+
+def load_task(task: str) -> list[ChoiceItem] | list[OpenItem] | list[GenItem]:
+    if task in GENERATED_TASKS:
+        return load_generated(task)
     return LOADERS[task]()
 
 

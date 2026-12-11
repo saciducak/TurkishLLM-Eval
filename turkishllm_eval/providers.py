@@ -143,9 +143,7 @@ class AnthropicClient:
             **options,
         )
 
-    async def complete(self, request: Request) -> Completion:
-        import anthropic
-
+    def _params(self, request: Request) -> dict[str, Any]:
         params = dict(self.spec.params)
         output_config: dict[str, Any] = {}
         if "effort" in params:
@@ -162,23 +160,10 @@ class AnthropicClient:
             kwargs["system"] = request.system
         if output_config:
             kwargs["output_config"] = output_config
-        try:
-            # Streaming keeps long thinking + answer generations clear of HTTP timeouts.
-            async with self._client.messages.stream(**kwargs) as stream:
-                message = await stream.get_final_message()
-        except (
-            anthropic.AuthenticationError,
-            anthropic.PermissionDeniedError,
-            anthropic.NotFoundError,
-        ) as exc:
-            raise FatalProviderError(f"{self.spec.name}: {exc}") from exc
-        except TypeError as exc:
-            if "authentication" not in str(exc):
-                raise
-            raise FatalProviderError(
-                f"{self.spec.name}: Anthropic kimlik bilgisi bulunamadı. `ant auth login` ile "
-                "oturum açın ya da ANTHROPIC_API_KEY tanımlayın."
-            ) from exc
+        return kwargs
+
+    @staticmethod
+    def _completion(message: Any) -> Completion:
         text = "".join(block.text for block in message.content if block.type == "text")
         finish = {"refusal": "refusal", "max_tokens": "length"}.get(
             message.stop_reason or "", "stop"
@@ -190,6 +175,60 @@ class AnthropicClient:
             input_tokens=message.usage.input_tokens,
             output_tokens=message.usage.output_tokens,
         )
+
+    def _fatal(self, exc: Exception) -> FatalProviderError:
+        import anthropic
+
+        if isinstance(exc, TypeError) and "authentication" in str(exc):
+            return FatalProviderError(
+                f"{self.spec.name}: Anthropic kimlik bilgisi bulunamadı. `ant auth login` ile "
+                "oturum açın ya da ANTHROPIC_API_KEY tanımlayın."
+            )
+        if isinstance(
+            exc,
+            anthropic.AuthenticationError
+            | anthropic.PermissionDeniedError
+            | anthropic.NotFoundError,
+        ):
+            return FatalProviderError(f"{self.spec.name}: {exc}")
+        raise exc
+
+    async def complete(self, request: Request) -> Completion:
+        try:
+            # Streaming keeps long thinking + answer generations clear of HTTP timeouts.
+            async with self._client.messages.stream(**self._params(request)) as stream:
+                message = await stream.get_final_message()
+        except Exception as exc:
+            fatal = self._fatal(exc)
+            if fatal is None:
+                raise
+            raise fatal from exc
+        return self._completion(message)
+
+    async def complete_batch(
+        self, requests: list[Request], poll_seconds: float = 20.0
+    ) -> list[Completion | None]:
+        """Send ``requests`` through the Message Batches API (half the token price) and wait
+        for the results; ``None`` marks a request that errored or expired in the batch."""
+        try:
+            batch = await self._client.messages.batches.create(
+                requests=[
+                    {"custom_id": str(i), "params": self._params(r)} for i, r in enumerate(requests)
+                ]
+            )
+            while batch.processing_status != "ended":
+                await asyncio.sleep(poll_seconds)
+                batch = await self._client.messages.batches.retrieve(batch.id)
+            out: list[Completion | None] = [None] * len(requests)
+            async for item in await self._client.messages.batches.results(batch.id):
+                if item.result.type == "succeeded":
+                    out[int(item.custom_id)] = self._completion(item.result.message)
+        except Exception as exc:
+            fatal = self._fatal(exc)
+            if fatal is None:
+                raise
+            raise fatal from exc
+        return out
 
 
 _THINK = re.compile(r"<think>.*?(?:</think>|$)", re.DOTALL | re.IGNORECASE)

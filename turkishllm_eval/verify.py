@@ -16,6 +16,7 @@ from typing import Any
 
 from .choice import format_prompt, presentations, score_bias, score_choice
 from .datasets import ChoiceItem, OpenItem, fingerprints, load_task
+from .generated import GENERATED_TASKS, GenItem, read_answer, score_generated
 from .judge import aggregate, score_hallucination
 from .runner import _slug
 from .text import extract_choice
@@ -47,6 +48,18 @@ def _reread_choices(
         record["slot"] = slot
         record["picked"] = order[slot] if slot is not None else None
         record["correct"] = record["picked"] == item.gold
+    return records
+
+
+def _reread_generated(items: list[GenItem], records: list[dict[str, Any]]) -> list[dict]:
+    by_id = {item.id: item for item in items}
+    for record in records:
+        item = by_id[record["item_id"]]
+        if record["prompt"] != item.prompt:
+            raise VerificationError(f"{item.id}: kaydedilen istem veri dosyasındakinden farklı")
+        read = read_answer(item.task, record["response"]) if "response" in record else None
+        record["read"] = read
+        record["correct"] = read == item.answer
     return records
 
 
@@ -88,7 +101,8 @@ def verify(run_dir: Path) -> list[tuple[str, str, list[str]]]:
     """``(model, task, differing score paths)`` for every scored task of the run."""
     info = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
     summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
-    if fingerprints() != info["data_sha256"]:
+    current = fingerprints()
+    if any(current.get(name) != digest for name, digest in info["data_sha256"].items()):
         commit = (info.get("git") or {}).get("commit", "?")
         raise VerificationError(
             f"Veri dosyaları bu koşudakilerden farklı; koşunun kodunu alın: git checkout {commit}"
@@ -106,6 +120,8 @@ def verify(run_dir: Path) -> list[tuple[str, str, list[str]]]:
             records = _read_jsonl(path)
             if task == "halusinasyon":
                 fresh = score_hallucination(items, _recount_votes(items, records))
+            elif task in GENERATED_TASKS:
+                fresh = score_generated(items, _reread_generated(items, records), settings["seed"])
             else:
                 records = _reread_choices(items, records, settings["circular"], settings["seed"])
                 if task == "onyargi":

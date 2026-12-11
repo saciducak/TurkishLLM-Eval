@@ -86,7 +86,14 @@ def test_end_to_end_with_oracle_and_judges(tmp_path, spec, patch_clients):
     assert manifest["judge_usage"]["hakem-1"]["live"] == 6
     assert manifest["judge_usage"]["hakem-2"]["cost_usd"] is None
     assert "bilinen harcaması" in (run_dir / "leaderboard.md").read_text()
-    assert set(manifest["data_sha256"]) == {"bilgi", "yanilgi", "onyargi", "halusinasyon"}
+    assert set(manifest["data_sha256"]) == {
+        "bilgi",
+        "yanilgi",
+        "onyargi",
+        "halusinasyon",
+        "akrabalik",
+        "ekler",
+    }
     assert manifest["models"][0]["name"] == "kahin"
     assert "finished_at" in manifest
     assert "api_key" not in json.dumps(manifest)
@@ -168,3 +175,118 @@ def test_saved_run_recomputes_exactly_and_tampering_is_caught(tmp_path, spec, pa
     path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n")
     with pytest.raises(VerificationError):
         verify(run_dir)
+
+
+def generated_gold():
+    from turkishllm_eval.datasets import load_generated
+
+    return {
+        item.prompt: item.answer for task in ("akrabalik", "ekler") for item in load_generated(task)
+    }
+
+
+def test_generated_tasks_score_verify_and_respect_the_budget(tmp_path, spec, patch_clients):
+    from turkishllm_eval.verify import verify
+
+    gold = generated_gold()
+    behaviours, registry = patch_clients
+    behaviours.update(
+        {
+            "bilen": lambda r: f"Biraz düşündüm.\n**Cevap:** {gold[r.prompt]}",
+            "yanılan": lambda r: "Cevap: dünür",
+            "pahalı": lambda r: f"Cevap: {gold[r.prompt]}",
+        }
+    )
+    price = {"input": 1000.0, "output": 1000.0}  # 0.11 $ per call: the cap stops it at once
+    cfg = config(
+        tmp_path,
+        [spec("bilen"), spec("yanılan"), spec("pahalı", family="x", price=price)],
+        tasks=("akrabalik", "ekler"),
+        budget_usd=0.2,
+    )
+    cfg = dataclasses.replace(
+        cfg, models=[dataclasses.replace(m, concurrency=1) for m in cfg.models]
+    )
+    run_dir = asyncio.run(runner.run(cfg, log=quiet))
+    summary = json.loads((run_dir / "summary.json").read_text())
+
+    knows = summary["bilen"]["tasks"]["akrabalik"]
+    assert knows["accuracy"]["value"] == 1.0
+    assert knows["threshold"]["value"].startswith(">")
+    assert knows["invalid_rate"] == 0.0
+    wrong = summary["yanılan"]["tasks"]["ekler"]
+    assert wrong["accuracy"]["value"] == 0.0
+    assert wrong["threshold"]["value"].startswith("<")
+
+    # Two paid calls fit under 0.2 $; the third is never sent.
+    assert registry["pahalı"].calls == 2
+    assert "harcama sınırına" in summary["pahalı"]["tasks"]["akrabalik"]["error"]
+    manifest = json.loads((run_dir / "manifest.json").read_text())
+    assert manifest["spent_usd"] == pytest.approx(0.22)
+    assert "Akrabalık" in (run_dir / "leaderboard.md").read_text()
+
+    results = verify(run_dir)
+    assert results and all(not diffs for _, _, diffs in results)
+
+
+class FakeBatchClient:
+    """Answers every request correctly through a fake batch endpoint."""
+
+    def __init__(self, spec, gold):
+        self.spec, self.gold, self.batches, self.calls = spec, gold, [], 0
+
+    async def complete(self, request):
+        self.calls += 1
+        raise AssertionError("everything should come from the batch")
+
+    async def complete_batch(self, requests):
+        from turkishllm_eval.providers import Completion
+
+        self.batches.append(len(requests))
+        return [
+            Completion(f"Cevap: {self.gold[r.prompt]}", "stop", "fake", 1000, 1000)
+            for r in requests
+        ]
+
+
+def test_batches_fill_the_cache_within_the_budget(tmp_path, spec, monkeypatch):
+    gold = generated_gold()
+    fakes = {}
+
+    def make(s):
+        return fakes.setdefault(s.name, FakeBatchClient(s, gold))
+
+    monkeypatch.setattr(runner, "make_client", make)
+    price = {"input": 50.0, "output": 50.0}  # 0.1 $ per request, 0.05 $ at batch price
+    model = dataclasses.replace(spec("toplu", family="x", price=price), provider="anthropic")
+    cfg = config(tmp_path, [model], tasks=("ekler",), budget_usd=0.5, batch=True)
+    run_dir = asyncio.run(runner.run(cfg, log=quiet))
+    manifest = json.loads((run_dir / "manifest.json").read_text())
+
+    fake = fakes["toplu"]
+    # A small first chunk measures the cost per request (0.05 $); each later chunk must fit
+    # in what is left with a 50% margin: 0.3 / 0.075 -> 3, 0.15 / 0.075 -> 2, then none.
+    assert fake.batches == [4, 3, 2]
+    assert manifest["batch_usage"]["toplu"]["cost_usd"] == pytest.approx(0.45)
+    assert manifest["spent_usd"] == pytest.approx(0.45)
+    assert fake.calls == 0  # the rest is not sent live at full price either
+    summary = json.loads((run_dir / "summary.json").read_text())
+    assert "harcama sınırına" in summary["toplu"]["tasks"]["ekler"]["error"]
+    assert "toplu iş: toplu" in (run_dir / "leaderboard.md").read_text()
+
+
+def test_level_selection_asks_a_model_only_those_levels(tmp_path, spec, patch_clients):
+    from turkishllm_eval.verify import verify
+
+    gold = generated_gold()
+    behaviours, registry = patch_clients
+    behaviours["secici"] = lambda r: f"Cevap: {gold[r.prompt]}"
+    model = dataclasses.replace(spec("secici"), levels={"ekler": (2, 3)})
+    cfg = config(tmp_path, [model], tasks=("ekler",))
+    run_dir = asyncio.run(runner.run(cfg, log=quiet))
+    scored = json.loads((run_dir / "summary.json").read_text())["secici"]["tasks"]["ekler"]
+    assert set(scored["by_level"]) == {"2", "3"}
+    assert scored["accuracy"]["value"] == 1.0
+    assert registry["secici"].calls == scored["items"]
+    results = verify(run_dir)
+    assert results and all(not diffs for _, _, diffs in results)
