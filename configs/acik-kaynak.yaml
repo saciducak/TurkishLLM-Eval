@@ -45,7 +45,9 @@ models:
     family: qwen
     max_tokens: 4096
     concurrency: 4
-    params: {temperature: 0}
+    # Ollama bu mimaride paralel istek desteklemiyor; düşünme açıkken tam koşu ~4 saat
+    # sürdüğü için düşünme kapalı koşulur. Gemma 4 ve Turkish-Gemma düşünerek yanıt verir.
+    params: {temperature: 0, reasoning_effort: none}
   - name: claude-haiku-5-5
     provider: anthropic
     model: claude-haiku-5-5
