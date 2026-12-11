@@ -259,7 +259,8 @@ def test_batches_fill_the_cache_within_the_budget(tmp_path, spec, monkeypatch):
     monkeypatch.setattr(runner, "make_client", make)
     price = {"input": 50.0, "output": 50.0}  # 0.1 $ per request, 0.05 $ at batch price
     model = dataclasses.replace(spec("toplu", family="x", price=price), provider="anthropic")
-    cfg = config(tmp_path, [model], tasks=("ekler",), budget_usd=0.5, batch=True)
+    # 20 items: the first, measuring chunk is then the minimum of 4 whatever the data size.
+    cfg = config(tmp_path, [model], tasks=("ekler",), budget_usd=0.5, batch=True, limit=20)
     run_dir = asyncio.run(runner.run(cfg, log=quiet))
     manifest = json.loads((run_dir / "manifest.json").read_text())
 
