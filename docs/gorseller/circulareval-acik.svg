@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="384" viewBox="0 0 960 384" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>CircularEval etkisi</title><desc>Bilgi görevinde tek sunumdaki doğruluk ile bütün sıralarda doğru olma oranı.</desc>
+<rect width="960" height="384" rx="8" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">CircularEval şansla tutturulan doğruları ayıklıyor</text>
+<text x="24.0" y="56.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Bilgi görevi. Rastgele seçim tek sunumda %25 tutturur; bütün sıralarda tutturma olasılığı %0,4'tür.</text>
+<circle cx="29.0" cy="80.0" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="2"/>
+<text x="40.0" y="84.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Tek sunumda doğru</text>
+<circle cx="184.1" cy="80.0" r="4.5" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<text x="195.1" y="84.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Bütün sıralarda doğru</text>
+<line x1="152.0" y1="118.0" x2="152.0" y2="328.0" stroke="#c2c2c2" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="152.0" y="344.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">%0</text>
+<line x1="326.5" y1="118.0" x2="326.5" y2="328.0" stroke="#c2c2c2" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="326.5" y="344.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">%25</text>
+<line x1="501.0" y1="118.0" x2="501.0" y2="328.0" stroke="#e7e7e7" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="501.0" y="344.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">%50</text>
+<line x1="675.5" y1="118.0" x2="675.5" y2="328.0" stroke="#e7e7e7" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="675.5" y="344.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">%75</text>
+<line x1="850.0" y1="118.0" x2="850.0" y2="328.0" stroke="#e7e7e7" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="850.0" y="344.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">%100</text>
+<text x="332.5" y="108.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">şans düzeyi, tek sunum</text>
+<text x="138.0" y="137.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">claude-opus-5-5</text>
+<line x1="850.0" y1="133.0" x2="850.0" y2="133.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round"/>
+<circle cx="850.0" cy="133.0" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="850.0" cy="133.0" r="4.5" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<text x="138.0" y="167.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">claude-fable-5-2</text>
+<line x1="850.0" y1="163.0" x2="850.0" y2="163.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round"/>
+<circle cx="850.0" cy="163.0" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="850.0" cy="163.0" r="4.5" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<text x="138.0" y="197.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">claude-haiku-5-5</text>
+<line x1="735.3" y1="193.0" x2="795.0" y2="193.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round"/>
+<circle cx="795.0" cy="193.0" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="735.3" cy="193.0" r="4.5" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<text x="807.0" y="197.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">92,1 → 83,6</text>
+<text x="138.0" y="227.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">gemma4-12b</text>
+<line x1="744.8" y1="223.0" x2="778.3" y2="223.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round"/>
+<circle cx="778.3" cy="223.0" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="744.8" cy="223.0" r="4.5" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<text x="138.0" y="257.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">qwen3.5-9b</text>
+<line x1="505.8" y1="253.0" x2="608.6" y2="253.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round"/>
+<circle cx="608.6" cy="253.0" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="505.8" cy="253.0" r="4.5" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<text x="620.6" y="257.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">65,4 → 50,7</text>
+<text x="138.0" y="287.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">kumru-2b</text>
+<line x1="152.0" y1="283.0" x2="321.7" y2="283.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round"/>
+<circle cx="321.7" cy="283.0" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="152.0" cy="283.0" r="4.5" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<text x="333.7" y="287.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">24,3 → 0,0</text>
+<text x="138.0" y="317.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">rastgele</text>
+<line x1="152.0" y1="313.0" x2="338.5" y2="313.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round"/>
+<circle cx="338.5" cy="313.0" r="4.5" fill="#84b9f3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="152.0" cy="313.0" r="4.5" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<text x="350.5" y="317.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">26,7 → 0,0</text>
+</svg>
