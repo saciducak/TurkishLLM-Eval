@@ -22,7 +22,13 @@ class FakeClient:
     async def complete(self, request: Request) -> Completion:
         await asyncio.sleep(0)  # yield like a network call would
         self.calls += 1
-        return Completion(text=self.answer(request), finish="stop", model=self.spec.model)
+        return Completion(
+            text=self.answer(request),
+            finish="stop",
+            model=self.spec.model,
+            input_tokens=100,
+            output_tokens=10,
+        )
 
 
 OPTION = re.compile(r"^([A-E])\) (.*)$", re.MULTILINE)

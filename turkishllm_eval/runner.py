@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .cache import CachingClient, ResponseCache
+from .cache import CachingClient, ResponseCache, request_key
 from .choice import PROMPT_VERSION, format_prompt, presentations, score_bias, score_choice
 from .config import RunConfig
 from .datasets import ChoiceItem, OpenItem, fingerprints, load_task
@@ -25,6 +25,8 @@ from .providers import Client, FatalProviderError, Request, make_client, model_f
 from .text import extract_choice
 
 Log = Callable[[str], None]
+
+LOCAL_PROVIDERS = {"vllm", "ollama", "openai_compat", "dummy"}
 
 
 def _stderr(message: str) -> None:
@@ -148,6 +150,63 @@ async def run_hallucination_task(
     return await gather_or_cancel([one(item) for item in items])
 
 
+def plan(cfg: RunConfig, *, use_cache: bool = True) -> str:
+    """What a run would send, without sending anything: requests per model, how many are
+    already cached, and the most judge requests that could follow."""
+    cache = None
+    if use_cache and cfg.cache_path and cfg.cache_path.exists():
+        cache = ResponseCache(cfg.cache_path)
+    judge_new = {j.name: 0 for j in cfg.judges}
+    lines = [
+        "| Model | Sağlayıcı | Tür | İstek | Önbellekte | Yeni |",
+        "|---|---|---|---|---|---|",
+    ]
+    try:
+        for spec in cfg.models:
+            total = cached = 0
+            for task in cfg.tasks:
+                items = load_task(task)
+                if cfg.limit:
+                    items = items[: cfg.limit]
+                if task == "halusinasyon":
+                    family = model_family(spec)
+                    usable = [
+                        j
+                        for j in cfg.judges
+                        if not (cfg.exclude_same_family_judges and model_family(j) == family)
+                    ]
+                    if not usable:
+                        continue
+                    requests = [answer_request(item) for item in items]
+                    for judge in usable:
+                        judge_new[judge.name] += len(items)
+                else:
+                    requests = [
+                        Request(prompt=format_prompt(item, order))
+                        for item in items
+                        for order in presentations(item, cfg.circular, cfg.seed)
+                    ]
+                total += len(requests)
+                if cache is not None:
+                    cached += sum(1 for r in requests if cache.get(request_key(spec, r)))
+            kind = "yerel" if spec.provider in LOCAL_PROVIDERS else "API"
+            new = total - cached
+            lines.append(f"| {spec.name} | {spec.provider} | {kind} | {total} | {cached} | {new} |")
+    finally:
+        if cache is not None:
+            cache.close()
+    if judge_new:
+        lines += ["", "| Hakem | Sağlayıcı | En fazla yeni istek |", "|---|---|---|"]
+        for judge in cfg.judges:
+            lines.append(f"| {judge.name} | {judge.provider} | {judge_new[judge.name]} |")
+    lines += [
+        "",
+        "Yerel modeller ücretsizdir. API modellerinde maliyet token kullanımına bağlıdır; "
+        "yapılandırmada `price` verilen modellerin gerçek harcaması koşu sonunda raporlanır.",
+    ]
+    return "\n".join(lines)
+
+
 def _slug(name: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "_", name).strip("_") or "model"
 
@@ -170,7 +229,6 @@ async def evaluate_model(
     spec = client.spec
     breaker = Breaker(spec.name)
     tasks: dict[str, Any] = {}
-    records_by_task: dict[str, list[dict[str, Any]]] = {}
     for task in cfg.tasks:
         items = load_task(task)
         if cfg.limit:
@@ -207,22 +265,16 @@ async def evaluate_model(
             tasks[task] = {"error": str(exc)}
             log(f"[{spec.name}] {task}: DURDU — {exc}")
             continue
-        records_by_task[task] = records
         _write_jsonl(run_dir / "responses" / _slug(spec.name) / f"{task}.jsonl", records)
         headline = tasks[task]["accuracy"]["value"]
         shown = "—" if headline is None else f"{100 * headline:.1f}"
         log(f"[{spec.name}] {task}: bitti, başlık skoru {shown}")
 
-    every = [r for rows in records_by_task.values() for r in rows]
     return {
         "model": spec.public(),
         "family": model_family(spec),
         "tasks": tasks,
-        "calls": {"live": client.live_calls, "cached": client.cached_calls},
-        "tokens": {
-            "input": sum(r.get("input_tokens") or 0 for r in every),
-            "output": sum(r.get("output_tokens") or 0 for r in every),
-        },
+        "usage": client.usage(),
     }
 
 
@@ -314,9 +366,7 @@ async def run(cfg: RunConfig, *, use_cache: bool = True, log: Log = _stderr) -> 
             cache.close()
 
     info["finished_at"] = datetime.now(UTC).isoformat()
-    info["judge_calls"] = {
-        j.spec.name: {"live": j.live_calls, "cached": j.cached_calls} for j in judges
-    }
+    info["judge_usage"] = {j.spec.name: j.usage() for j in judges}
     (run_dir / "manifest.json").write_text(
         json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8"
     )

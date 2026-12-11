@@ -1,6 +1,7 @@
 # Öncü modeller (Aralık 2026). Kimlikler sağlayıcı belgelerinden alındı; güncel listeyi
-# `turkeval models <sağlayıcı>` ile doğrulayın. Bu yapılandırma ÜCRETLİDİR: önce
-# `--limit 5` ile kısa bir deneme yapın.
+# ve fiyatları (USD / milyon token, yalnızca doğrulananlar yazıldı) sağlayıcıdan teyit edin;
+# model listesi için `turkeval models <sağlayıcı>`. Bu yapılandırma ÜCRETLİDİR: önce
+# `--dry-run`, sonra `--limit 5` ile kısa bir deneme yapın.
 #
 # Ayarlar bilinçli seçildi:
 # - Sıcaklık gönderilmez: Claude Opus 5.5 ve OpenAI akıl yürütme modelleri bunu reddeder;
@@ -21,17 +22,20 @@ models:
     max_tokens: 16000
     concurrency: 8
     params: {effort: medium}
+    price: {input: 4.0, output: 20.0}
   - name: claude-haiku-5-5
     provider: anthropic
     model: claude-haiku-5-5
     max_tokens: 8000
     concurrency: 8
+    price: {input: 0.10, output: 0.50}
   - name: gpt-6.2-sol
     provider: openai
     model: gpt-6.2-sol
     max_tokens: 16000
     concurrency: 8
     params: {reasoning_effort: medium}
+    price: {input: 2.0, output: 10.0}
   - name: gpt-6-luna
     provider: openai
     model: gpt-6-luna
@@ -58,11 +62,13 @@ judges:
     provider: anthropic
     model: claude-sonnet-5-5
     max_tokens: 4000
+    price: {input: 2.0, output: 10.0}
   - name: hakem-gpt
     provider: openai
     model: gpt-6.2-sol
     max_tokens: 4000
     params: {reasoning_effort: low}
+    price: {input: 2.0, output: 10.0}
   - name: hakem-gemini
     provider: gemini
     model: gemini-3.8-flash

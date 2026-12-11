@@ -30,6 +30,13 @@ class ModelSpec:
     max_retries: int = 4
     timeout: float = 600.0
     params: dict[str, Any] = field(default_factory=dict)
+    # USD per million tokens, e.g. {"input": 0.10, "output": 0.50}; enables spend reporting.
+    price: dict[str, float] | None = None
+
+    def cost(self, input_tokens: int, output_tokens: int) -> float | None:
+        if not self.price:
+            return None
+        return (input_tokens * self.price["input"] + output_tokens * self.price["output"]) / 1e6
 
     def public(self) -> dict[str, Any]:
         """Everything that defines the model's behaviour, nothing secret."""
@@ -41,6 +48,7 @@ class ModelSpec:
             "family": self.family,
             "max_tokens": self.max_tokens,
             "params": self.params,
+            "price": self.price,
         }
 
 
@@ -76,6 +84,11 @@ def _model_spec(raw: dict[str, Any], where: str) -> ModelSpec:
     values = dict(raw)
     values.setdefault("name", raw["model"])
     values["params"] = dict(raw.get("params") or {})
+    price = raw.get("price")
+    if price is not None:
+        if not isinstance(price, dict) or set(price) != {"input", "output"}:
+            raise ConfigError(f"{where}: price {{input, output}} (USD / milyon token) olmalı.")
+        values["price"] = {k: float(v) for k, v in price.items()}
     return ModelSpec(**values)
 
 

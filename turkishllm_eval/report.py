@@ -157,13 +157,13 @@ def render_leaderboard(results: dict[str, Any], info: dict[str, Any]) -> str:
         "Harf dağılımı: bilgi görevinde seçilen harflerin payı (eşit dağılım tarafsızdır).",
         "",
         "| Model | Geçersiz | Ret | Kesilen | Tutarlılık | Harf dağılımı | "
-        "Çağrı (canlı / önbellek) | Token (girdi / çıktı) |",
-        "|---|---|---|---|---|---|---|---|",
+        "Çağrı (canlı / önbellek) | Token (girdi / çıktı) | Harcama |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for name in order:
         result = results[name]
         if "error" in result:
-            lines.append(f"| {name} | başlatılamadı: {result['error']} | | | | | | |")
+            lines.append(f"| {name} | başlatılamadı: {result['error']} | | | | | | | |")
             continue
         choice_tasks = [t for t in (_task(result, n) for n in ("bilgi", "yanilgi", "onyargi")) if t]
         total = sum(t["presentations"] for t in choice_tasks)
@@ -179,14 +179,26 @@ def render_leaderboard(results: dict[str, Any], info: dict[str, Any]) -> str:
             if bilgi
             else "—"
         )
-        calls = result.get("calls", {})
-        tokens = result.get("tokens", {})
+        usage = result.get("usage", {})
         lines.append(
             f"| {name} | {weighted('invalid_rate')} | {weighted('refusal_rate')} | "
             f"{weighted('truncated_rate')} | {_pct(bilgi['consistency']) if bilgi else '—'} | "
-            f"{slots} | {calls.get('live', 0)} / {calls.get('cached', 0)} | "
-            f"{tokens.get('input', 0):,} / {tokens.get('output', 0):,} |"
+            f"{slots} | {_usage_cells(usage)} |"
         )
+    for judge, usage in (info.get("judge_usage") or {}).items():
+        lines.append(f"| hakem: {judge} | | | | | | {_usage_cells(usage)} |")
+    spent = [
+        u.get("cost_usd")
+        for u in [r.get("usage", {}) for r in results.values()]
+        + list((info.get("judge_usage") or {}).values())
+    ]
+    known = [c for c in spent if c is not None]
+    if known:
+        lines += [
+            "",
+            f"Bu koşunun bilinen harcaması: **{sum(known):.4f} $** (önbellekten gelen yanıtlar "
+            "ücretsizdir; fiyatı tanımlanmamış modeller dahil değildir).",
+        ]
 
     git = info.get("git") or {}
     data = info.get("data_sha256", {})
@@ -202,6 +214,15 @@ def render_leaderboard(results: dict[str, Any], info: dict[str, Any]) -> str:
         "",
     ]
     return "\n".join(lines)
+
+
+def _usage_cells(usage: dict[str, Any]) -> str:
+    cost = usage.get("cost_usd")
+    return (
+        f"{usage.get('live', 0)} / {usage.get('cached', 0)} | "
+        f"{usage.get('input_tokens', 0):,} / {usage.get('output_tokens', 0):,} | "
+        + ("—" if cost is None else f"{cost:.4f} $")
+    )
 
 
 def render_comparison(results: dict[str, Any], first: str, second: str, seed: int = 0) -> str:

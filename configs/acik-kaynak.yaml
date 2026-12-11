@@ -1,0 +1,62 @@
+# Bütçe dostu kurulum: adaylar açık ağırlıklı modeller, tek API anahtarı yalnızca Claude için.
+#
+# - Adaylar bu makinede Ollama ile çalışır; ücret yoktur.
+#     ollama pull hf.co/icecubetr/Kumru-2B-GGUF:Q8_0
+#     ollama pull hf.co/ytu-ce-cosmos/Turkish-Gemma-9b-T1-GGUF:Q4_K_M
+#     ollama pull gemma4:12b
+#     ollama pull qwen3.5:9b
+# - Halüsinasyon görevini Claude Haiku 5.5 hakem olarak puanlar (model başına 45 istek).
+# - Claude Haiku 5.5 ayrıca ucuz bir öncü model referansı olarak yarışır. Claude hakemi kendi
+#   ailesini puanlamadığı için bu modelin halüsinasyon görevi atlanır.
+# - Fiyatlar USD / milyon token (Aralık 2026). Koşudan önce:
+#     turkeval run configs/acik-kaynak.yaml --dry-run
+tasks: [bilgi, yanilgi, onyargi, halusinasyon]
+circular: true
+seed: 20251211
+exclude_same_family_judges: true
+
+models:
+  - name: kumru-2b
+    provider: ollama
+    model: hf.co/icecubetr/Kumru-2B-GGUF:Q8_0
+    family: vngrs
+    max_tokens: 512
+    concurrency: 4
+    params: {temperature: 0}
+  - name: turkish-gemma-9b-t1
+    provider: ollama
+    model: hf.co/ytu-ce-cosmos/Turkish-Gemma-9b-T1-GGUF:Q4_K_M
+    family: ytu-cosmos
+    max_tokens: 4096
+    concurrency: 4
+    params: {temperature: 0}
+  - name: gemma4-12b
+    provider: ollama
+    model: gemma4:12b
+    family: google
+    max_tokens: 4096
+    concurrency: 4
+    params: {temperature: 0}
+  - name: qwen3.5-9b
+    provider: ollama
+    model: qwen3.5:9b
+    family: qwen
+    max_tokens: 4096
+    concurrency: 4
+    params: {temperature: 0}
+  - name: claude-haiku-5-5
+    provider: anthropic
+    model: claude-haiku-5-5
+    max_tokens: 8000
+    concurrency: 8
+    price: {input: 0.10, output: 0.50}
+  - name: rastgele
+    provider: dummy
+    model: random
+
+judges:
+  - name: hakem-claude-haiku
+    provider: anthropic
+    model: claude-haiku-5-5
+    max_tokens: 4000
+    price: {input: 0.10, output: 0.50}

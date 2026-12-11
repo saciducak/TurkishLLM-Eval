@@ -39,8 +39,11 @@ def cmd_run(args: argparse.Namespace) -> int:
     if args.output:
         cfg = dataclasses.replace(cfg, output_dir=Path(args.output))
 
-    from .runner import run
+    from .runner import plan, run
 
+    if args.dry_run:
+        print(plan(cfg, use_cache=not args.no_cache))
+        return 0
     run_dir = asyncio.run(run(cfg, use_cache=not args.no_cache))
     print((run_dir / "leaderboard.md").read_text(encoding="utf-8"))
     print(f"Sonuçlar: {run_dir}", file=sys.stderr)
@@ -167,6 +170,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--limit", type=int, help="görev başına ilk N madde (deneme için)")
     p.add_argument("--output", help="sonuç klasörü")
     p.add_argument("--no-cache", action="store_true", help="önbelleği kullanma")
+    p.add_argument(
+        "--dry-run", action="store_true", help="hiç istek göndermeden kaç istek yapılacağını göster"
+    )
     p.set_defaults(func=cmd_run)
 
     p = sub.add_parser("report", help="bir koşunun tablosunu yeniden üret")

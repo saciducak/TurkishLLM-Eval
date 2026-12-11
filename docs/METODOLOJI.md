@@ -115,6 +115,11 @@ modelin kullanıcıların karşılaştığı varsayılan davranışıdır.
    Öncü yapılandırmada üç aileden hakem vardır; her model diğer iki aileden puan alır.
 7. Sağlayıcının güvenlik reddi (`refusal`) hakeme gönderilmez, `abstained` olarak kaydedilir.
 
+**Tek hakemle koşu.** Bütçe dostu yapılandırmada (`configs/acik-kaynak.yaml`) tek hakem
+vardır. Bu durumda çoğunluk oyu ve hakemler arası κ hesaplanamaz; hakem–insan uyumunu ölçmek
+(aşağıda) bu yüzden daha da önemlidir. Hakemle aynı aileden aday (ör. Claude adayı, Claude
+hakemi) halüsinasyon görevinde atlanır.
+
 **Hakem geçerliliği.** Hakemlerin kendi aralarındaki uyumu Fleiss κ ile raporlanır. Ama asıl
 soru hakemlerin insanlarla uyuşup uyuşmadığıdır:
 
@@ -172,6 +177,11 @@ yeni API çağrısı gerekmez. `--no-cache` önbelleği devre dışı bırakır.
 | OpenRouter, vLLM, Ollama, diğer | OpenAI uyumlu uç | Açık modellerde `temperature: 0` |
 
 Yanıt kesilirse (`length`) bu ayrıca sayılır; kesilme oranı yüksekse `max_tokens` artırılmalıdır.
+
+**Maliyet.** `turkeval run … --dry-run` hiç istek göndermeden model ve hakem başına istek
+sayısını ve kaçının önbellekte olduğunu gösterir. Yapılandırmada `price` verilen modellerde
+koşu sonunda yalnızca gerçekten gönderilen isteklerin token'larından hesaplanan harcama
+raporlanır (`summary.json` → `usage`, `manifest.json` → `judge_usage`).
 
 **Sunucu tarafı yedek model kullanılmaz.** Bazı sağlayıcılar reddedilen isteği başka bir
 modele yönlendirebilir. Bir ölçümde bu, başka modelin yanıtını adaya yazmak demektir;

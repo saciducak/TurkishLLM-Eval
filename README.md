@@ -59,12 +59,30 @@ turkeval tasks                     # görevler, madde sayıları, veri özetleri
 turkeval run configs/taban.yaml
 ```
 
-**2. Öncü modeller.** Kullandığınız sağlayıcıların anahtarlarını ortama verin
-(`.env.example`'a bakın), önce kısa bir deneme yapın:
+**2. Bütçe dostu: açık modeller + tek Claude hesabı.** Adaylar Ollama ile kendi makinenizde
+ücretsiz çalışır; yalnızca halüsinasyon hakemi ve isteğe bağlı bir referans model olarak
+Claude Haiku 5.5 kullanılır:
+
+```bash
+ollama pull gemma4:12b             # diğer modeller: configs/acik-kaynak.yaml başında
+ant auth login                     # Claude Console oturumu; ya da ANTHROPIC_API_KEY tanımlayın
+turkeval run configs/acik-kaynak.yaml --dry-run   # hiç istek göndermeden plan
+turkeval run configs/acik-kaynak.yaml
+```
+
+Bu yapılandırmanın ücretli kısmı yaklaşık 1.140 Haiku isteğidir (912 aday + en fazla 225
+hakem). Haiku 5.5 fiyatıyla (0,10 $ girdi / 0,50 $ çıktı, milyon token başına) bu kabaca
+1 doların altındadır; gerçek tutar koşu sonunda tabloda yazar. Yalnızca açık modelleri
+denemek için `--model` ile Claude dışındaki modelleri seçin; halüsinasyon hakemi yine
+Claude'dur.
+
+**3. Öncü modeller.** Kullandığınız sağlayıcıların anahtarlarını ortama verin
+(`.env.example`'a bakın), önce plana ve kısa bir denemeye bakın:
 
 ```bash
 set -a; source .env; set +a
 turkeval models anthropic          # sağlayıcının şu an sunduğu model kimlikleri
+turkeval run configs/oncu-modeller.yaml --dry-run
 turkeval run configs/oncu-modeller.yaml --limit 5          # görev başına 5 madde
 turkeval run configs/oncu-modeller.yaml                    # tam koşu
 ```
@@ -74,12 +92,7 @@ istek yapar. Akıl yürütme modellerinde maliyeti çoğunlukla düşünme token
 `--limit` ile ölçüp sonra tam koşuya geçin. Kesintiye uğrayan koşu aynı komutla, önbellekten
 devam eder.
 
-**3. Yerel ve açık modeller.** vLLM ya da Ollama ile sunulan her model:
-
-```bash
-vllm serve vngrs/Kumru-2B --port 8000
-turkeval run configs/yerel-modeller.yaml --model kumru-2b
-```
+vLLM ile sunulan modeller için `configs/yerel-modeller.yaml` örneğine bakın.
 
 **4. Sonuçlar.**
 
@@ -108,6 +121,7 @@ models:
     max_tokens: 16000              # düşünme + yanıt
     concurrency: 8
     params: {effort: medium}       # sağlayıcıya olduğu gibi iletilir
+    price: {input: 4.0, output: 20.0}   # isteğe bağlı, USD / milyon token
 
 judges:
   - name: hakem-gpt
@@ -116,7 +130,9 @@ judges:
     params: {reasoning_effort: low}
 ```
 
-`params` sağlayıcının kendi parametre adlarını kullanır: Anthropic'te `effort` ve `thinking`,
+`price` (USD / milyon token, `{input, output}`) verilirse koşu sonunda gerçek harcama
+raporlanır; önbellekten gelen yanıtlar ücretsiz sayılır. `params` sağlayıcının kendi parametre
+adlarını kullanır: Anthropic'te `effort` ve `thinking`,
 OpenAI uyumlu uçlarda `reasoning_effort`, `temperature`, `seed` ya da standart dışı alanlar
 için `extra_body`. Sıcaklık yalnızca destekleyen modellere yazılmalıdır; güncel akıl yürütme
 modelleri bunu reddeder.

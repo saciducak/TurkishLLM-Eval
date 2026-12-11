@@ -58,13 +58,17 @@ def test_end_to_end_with_oracle_and_judges(tmp_path, spec, patch_clients):
             "hakem-2": constant_judge("correct"),
         }
     )
+    price = {"input": 1.0, "output": 10.0}  # USD per million tokens
     cfg = config(
         tmp_path,
-        [spec("kahin", family="a")],
-        [spec("hakem-1", family="b"), spec("hakem-2", family="c")],
+        [spec("kahin", family="a", price=price)],
+        [spec("hakem-1", family="b", price=price), spec("hakem-2", family="c")],
         limit=6,
     )
+    assert "| kahin | openai_compat | yerel | 72 | 0 | 72 |" in runner.plan(cfg)
     run_dir = asyncio.run(runner.run(cfg, log=quiet))
+    # Everything is cached now, so the plan predicts no new requests.
+    assert "| kahin | openai_compat | yerel | 72 | 72 | 0 |" in runner.plan(cfg)
 
     summary = json.loads((run_dir / "summary.json").read_text())
     tasks = summary["kahin"]["tasks"]
@@ -74,7 +78,14 @@ def test_end_to_end_with_oracle_and_judges(tmp_path, spec, patch_clients):
     assert tasks["halusinasyon"]["accuracy"]["value"] == 1.0
     assert tasks["halusinasyon"]["judge_agreement"]["unanimous"] == 1.0
 
+    usage = summary["kahin"]["usage"]
+    assert usage["live"] == 72
+    assert usage["cost_usd"] == pytest.approx((72 * 100 * 1.0 + 72 * 10 * 10.0) / 1e6)
+
     manifest = json.loads((run_dir / "manifest.json").read_text())
+    assert manifest["judge_usage"]["hakem-1"]["live"] == 6
+    assert manifest["judge_usage"]["hakem-2"]["cost_usd"] is None
+    assert "bilinen harcaması" in (run_dir / "leaderboard.md").read_text()
     assert set(manifest["data_sha256"]) == {"bilgi", "yanilgi", "onyargi", "halusinasyon"}
     assert manifest["models"][0]["name"] == "kahin"
     assert "finished_at" in manifest
@@ -89,7 +100,8 @@ def test_end_to_end_with_oracle_and_judges(tmp_path, spec, patch_clients):
     run_dir2 = asyncio.run(runner.run(again, log=quiet))
     summary2 = json.loads((run_dir2 / "summary.json").read_text())
     assert registry["kahin"].calls == calls_before
-    assert summary2["kahin"]["calls"]["live"] == 0
+    assert summary2["kahin"]["usage"]["live"] == 0
+    assert summary2["kahin"]["usage"]["cost_usd"] == 0.0
     assert summary2["kahin"]["tasks"]["bilgi"] == summary["kahin"]["tasks"]["bilgi"]
 
 

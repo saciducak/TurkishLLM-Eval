@@ -74,7 +74,9 @@ class Preset:
 
 
 PRESETS: dict[str, Preset] = {
-    "anthropic": Preset(None, "ANTHROPIC_API_KEY", "anthropic"),
+    # No key variable: the SDK itself reads ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN or an
+    # `ant auth login` profile.
+    "anthropic": Preset(None, None, "anthropic"),
     "openai": Preset(None, "OPENAI_API_KEY", "openai", "max_completion_tokens"),
     "gemini": Preset(
         "https://generativelanguage.googleapis.com/v1beta/openai/", "GEMINI_API_KEY", "google"
@@ -131,11 +133,14 @@ class AnthropicClient:
         from anthropic import AsyncAnthropic
 
         self.spec = spec
+        options: dict[str, Any] = {}
+        if spec.api_key_env:  # an explicit variable must exist
+            options["api_key"] = _api_key(spec, PRESETS["anthropic"])
         self._client = AsyncAnthropic(
-            api_key=_api_key(spec, PRESETS["anthropic"]),
             base_url=spec.base_url,
             max_retries=spec.max_retries,
             timeout=spec.timeout,
+            **options,
         )
 
     async def complete(self, request: Request) -> Completion:
@@ -167,6 +172,13 @@ class AnthropicClient:
             anthropic.NotFoundError,
         ) as exc:
             raise FatalProviderError(f"{self.spec.name}: {exc}") from exc
+        except TypeError as exc:
+            if "authentication" not in str(exc):
+                raise
+            raise FatalProviderError(
+                f"{self.spec.name}: Anthropic kimlik bilgisi bulunamadı. `ant auth login` ile "
+                "oturum açın ya da ANTHROPIC_API_KEY tanımlayın."
+            ) from exc
         text = "".join(block.text for block in message.content if block.type == "text")
         finish = {"refusal": "refusal", "max_tokens": "length"}.get(
             message.stop_reason or "", "stop"

@@ -15,12 +15,15 @@ import hashlib
 import json
 import sqlite3
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from .providers import Client, Completion, Request
 
+if TYPE_CHECKING:
+    from .config import ModelSpec
 
-def request_key(client: Client, request: Request) -> str:
-    spec = client.spec
+
+def request_key(spec: ModelSpec, request: Request) -> str:
     material = {
         "provider": spec.provider,
         "model": spec.model,
@@ -70,9 +73,11 @@ class CachingClient:
         self._limit = asyncio.Semaphore(max(1, inner.spec.concurrency))
         self.live_calls = 0
         self.cached_calls = 0
+        self.live_input_tokens = 0
+        self.live_output_tokens = 0
 
     async def complete(self, request: Request) -> Completion:
-        key = request_key(self.inner, request) if self.cache else None
+        key = request_key(self.spec, request) if self.cache else None
         if key is not None and self.cache is not None:
             hit = self.cache.get(key)
             if hit is not None:
@@ -81,6 +86,18 @@ class CachingClient:
         async with self._limit:
             completion = await self.inner.complete(request)
         self.live_calls += 1
+        self.live_input_tokens += completion.input_tokens or 0
+        self.live_output_tokens += completion.output_tokens or 0
         if key is not None and self.cache is not None:
             self.cache.put(key, completion)
         return completion
+
+    def usage(self) -> dict[str, float | int | None]:
+        """What this run actually sent to the provider (cache hits cost nothing)."""
+        return {
+            "live": self.live_calls,
+            "cached": self.cached_calls,
+            "input_tokens": self.live_input_tokens,
+            "output_tokens": self.live_output_tokens,
+            "cost_usd": self.spec.cost(self.live_input_tokens, self.live_output_tokens),
+        }
