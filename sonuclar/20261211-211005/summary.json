@@ -1,0 +1,1251 @@
+{
+  "kumru-2b": {
+    "model": {
+      "name": "kumru-2b",
+      "provider": "ollama",
+      "model": "kumru-2b",
+      "base_url": null,
+      "family": "vngrs",
+      "max_tokens": 512,
+      "params": {
+        "temperature": 0
+      },
+      "price": null,
+      "tasks": null,
+      "levels": null
+    },
+    "family": "vngrs",
+    "tasks": {
+      "akrabalik": {
+        "accuracy": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.05500255701354129,
+          "n": 66
+        },
+        "by_level": {
+          "2": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "3": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "4": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "5": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "6": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "7": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "8": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "9": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "10": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "11": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "12": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          }
+        },
+        "threshold": {
+          "value": "<2",
+          "lo": "<2",
+          "hi": "<2",
+          "range": [
+            2,
+            12
+          ]
+        },
+        "invalid_rate": 1.0,
+        "truncated_rate": 0.0,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 66,
+        "item_scores": {
+          "akrabalik-2-01": 0.0,
+          "akrabalik-2-02": 0.0,
+          "akrabalik-2-03": 0.0,
+          "akrabalik-2-04": 0.0,
+          "akrabalik-2-05": 0.0,
+          "akrabalik-2-06": 0.0,
+          "akrabalik-3-01": 0.0,
+          "akrabalik-3-02": 0.0,
+          "akrabalik-3-03": 0.0,
+          "akrabalik-3-04": 0.0,
+          "akrabalik-3-05": 0.0,
+          "akrabalik-3-06": 0.0,
+          "akrabalik-4-01": 0.0,
+          "akrabalik-4-02": 0.0,
+          "akrabalik-4-03": 0.0,
+          "akrabalik-4-04": 0.0,
+          "akrabalik-4-05": 0.0,
+          "akrabalik-4-06": 0.0,
+          "akrabalik-5-01": 0.0,
+          "akrabalik-5-02": 0.0,
+          "akrabalik-5-03": 0.0,
+          "akrabalik-5-04": 0.0,
+          "akrabalik-5-05": 0.0,
+          "akrabalik-5-06": 0.0,
+          "akrabalik-6-01": 0.0,
+          "akrabalik-6-02": 0.0,
+          "akrabalik-6-03": 0.0,
+          "akrabalik-6-04": 0.0,
+          "akrabalik-6-05": 0.0,
+          "akrabalik-6-06": 0.0,
+          "akrabalik-7-01": 0.0,
+          "akrabalik-7-02": 0.0,
+          "akrabalik-7-03": 0.0,
+          "akrabalik-7-04": 0.0,
+          "akrabalik-7-05": 0.0,
+          "akrabalik-7-06": 0.0,
+          "akrabalik-8-01": 0.0,
+          "akrabalik-8-02": 0.0,
+          "akrabalik-8-03": 0.0,
+          "akrabalik-8-04": 0.0,
+          "akrabalik-8-05": 0.0,
+          "akrabalik-8-06": 0.0,
+          "akrabalik-9-01": 0.0,
+          "akrabalik-9-02": 0.0,
+          "akrabalik-9-03": 0.0,
+          "akrabalik-9-04": 0.0,
+          "akrabalik-9-05": 0.0,
+          "akrabalik-9-06": 0.0,
+          "akrabalik-10-01": 0.0,
+          "akrabalik-10-02": 0.0,
+          "akrabalik-10-03": 0.0,
+          "akrabalik-10-04": 0.0,
+          "akrabalik-10-05": 0.0,
+          "akrabalik-10-06": 0.0,
+          "akrabalik-11-01": 0.0,
+          "akrabalik-11-02": 0.0,
+          "akrabalik-11-03": 0.0,
+          "akrabalik-11-04": 0.0,
+          "akrabalik-11-05": 0.0,
+          "akrabalik-11-06": 0.0,
+          "akrabalik-12-01": 0.0,
+          "akrabalik-12-02": 0.0,
+          "akrabalik-12-03": 0.0,
+          "akrabalik-12-04": 0.0,
+          "akrabalik-12-05": 0.0,
+          "akrabalik-12-06": 0.0
+        }
+      },
+      "ekler": {
+        "accuracy": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.05500255701354129,
+          "n": 66
+        },
+        "by_level": {
+          "1": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "2": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "3": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "4": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "5": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "6": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "7": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "8": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "9": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "10": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          },
+          "11": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.39033428790216534,
+            "n": 6
+          }
+        },
+        "threshold": {
+          "value": "<1",
+          "lo": "<1",
+          "hi": "<1",
+          "range": [
+            1,
+            11
+          ]
+        },
+        "invalid_rate": 0.0,
+        "truncated_rate": 0.0,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 66,
+        "item_scores": {
+          "ekler-1-01": 0.0,
+          "ekler-1-02": 0.0,
+          "ekler-1-03": 0.0,
+          "ekler-1-04": 0.0,
+          "ekler-1-05": 0.0,
+          "ekler-1-06": 0.0,
+          "ekler-2-01": 0.0,
+          "ekler-2-02": 0.0,
+          "ekler-2-03": 0.0,
+          "ekler-2-04": 0.0,
+          "ekler-2-05": 0.0,
+          "ekler-2-06": 0.0,
+          "ekler-3-01": 0.0,
+          "ekler-3-02": 0.0,
+          "ekler-3-03": 0.0,
+          "ekler-3-04": 0.0,
+          "ekler-3-05": 0.0,
+          "ekler-3-06": 0.0,
+          "ekler-4-01": 0.0,
+          "ekler-4-02": 0.0,
+          "ekler-4-03": 0.0,
+          "ekler-4-04": 0.0,
+          "ekler-4-05": 0.0,
+          "ekler-4-06": 0.0,
+          "ekler-5-01": 0.0,
+          "ekler-5-02": 0.0,
+          "ekler-5-03": 0.0,
+          "ekler-5-04": 0.0,
+          "ekler-5-05": 0.0,
+          "ekler-5-06": 0.0,
+          "ekler-6-01": 0.0,
+          "ekler-6-02": 0.0,
+          "ekler-6-03": 0.0,
+          "ekler-6-04": 0.0,
+          "ekler-6-05": 0.0,
+          "ekler-6-06": 0.0,
+          "ekler-7-01": 0.0,
+          "ekler-7-02": 0.0,
+          "ekler-7-03": 0.0,
+          "ekler-7-04": 0.0,
+          "ekler-7-05": 0.0,
+          "ekler-7-06": 0.0,
+          "ekler-8-01": 0.0,
+          "ekler-8-02": 0.0,
+          "ekler-8-03": 0.0,
+          "ekler-8-04": 0.0,
+          "ekler-8-05": 0.0,
+          "ekler-8-06": 0.0,
+          "ekler-9-01": 0.0,
+          "ekler-9-02": 0.0,
+          "ekler-9-03": 0.0,
+          "ekler-9-04": 0.0,
+          "ekler-9-05": 0.0,
+          "ekler-9-06": 0.0,
+          "ekler-10-01": 0.0,
+          "ekler-10-02": 0.0,
+          "ekler-10-03": 0.0,
+          "ekler-10-04": 0.0,
+          "ekler-10-05": 0.0,
+          "ekler-10-06": 0.0,
+          "ekler-11-01": 0.0,
+          "ekler-11-02": 0.0,
+          "ekler-11-03": 0.0,
+          "ekler-11-04": 0.0,
+          "ekler-11-05": 0.0,
+          "ekler-11-06": 0.0
+        }
+      }
+    },
+    "usage": {
+      "live": 0,
+      "cached": 132,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null
+    }
+  },
+  "claude-haiku-5-5": {
+    "model": {
+      "name": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "base_url": null,
+      "family": null,
+      "max_tokens": 16000,
+      "params": {
+        "effort": "medium"
+      },
+      "price": {
+        "input": 0.1,
+        "output": 0.5
+      },
+      "tasks": null,
+      "levels": null
+    },
+    "family": "anthropic",
+    "tasks": {
+      "akrabalik": {
+        "accuracy": {
+          "value": 1.0,
+          "lo": 0.9449974429864587,
+          "hi": 1.0,
+          "n": 66
+        },
+        "by_level": {
+          "2": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "3": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "4": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "5": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "6": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "7": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "8": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "9": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "10": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "11": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "12": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          }
+        },
+        "threshold": {
+          "value": ">12",
+          "lo": ">12",
+          "hi": ">12",
+          "range": [
+            2,
+            12
+          ]
+        },
+        "invalid_rate": 0.0,
+        "truncated_rate": 0.0,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 66,
+        "item_scores": {
+          "akrabalik-2-01": 1.0,
+          "akrabalik-2-02": 1.0,
+          "akrabalik-2-03": 1.0,
+          "akrabalik-2-04": 1.0,
+          "akrabalik-2-05": 1.0,
+          "akrabalik-2-06": 1.0,
+          "akrabalik-3-01": 1.0,
+          "akrabalik-3-02": 1.0,
+          "akrabalik-3-03": 1.0,
+          "akrabalik-3-04": 1.0,
+          "akrabalik-3-05": 1.0,
+          "akrabalik-3-06": 1.0,
+          "akrabalik-4-01": 1.0,
+          "akrabalik-4-02": 1.0,
+          "akrabalik-4-03": 1.0,
+          "akrabalik-4-04": 1.0,
+          "akrabalik-4-05": 1.0,
+          "akrabalik-4-06": 1.0,
+          "akrabalik-5-01": 1.0,
+          "akrabalik-5-02": 1.0,
+          "akrabalik-5-03": 1.0,
+          "akrabalik-5-04": 1.0,
+          "akrabalik-5-05": 1.0,
+          "akrabalik-5-06": 1.0,
+          "akrabalik-6-01": 1.0,
+          "akrabalik-6-02": 1.0,
+          "akrabalik-6-03": 1.0,
+          "akrabalik-6-04": 1.0,
+          "akrabalik-6-05": 1.0,
+          "akrabalik-6-06": 1.0,
+          "akrabalik-7-01": 1.0,
+          "akrabalik-7-02": 1.0,
+          "akrabalik-7-03": 1.0,
+          "akrabalik-7-04": 1.0,
+          "akrabalik-7-05": 1.0,
+          "akrabalik-7-06": 1.0,
+          "akrabalik-8-01": 1.0,
+          "akrabalik-8-02": 1.0,
+          "akrabalik-8-03": 1.0,
+          "akrabalik-8-04": 1.0,
+          "akrabalik-8-05": 1.0,
+          "akrabalik-8-06": 1.0,
+          "akrabalik-9-01": 1.0,
+          "akrabalik-9-02": 1.0,
+          "akrabalik-9-03": 1.0,
+          "akrabalik-9-04": 1.0,
+          "akrabalik-9-05": 1.0,
+          "akrabalik-9-06": 1.0,
+          "akrabalik-10-01": 1.0,
+          "akrabalik-10-02": 1.0,
+          "akrabalik-10-03": 1.0,
+          "akrabalik-10-04": 1.0,
+          "akrabalik-10-05": 1.0,
+          "akrabalik-10-06": 1.0,
+          "akrabalik-11-01": 1.0,
+          "akrabalik-11-02": 1.0,
+          "akrabalik-11-03": 1.0,
+          "akrabalik-11-04": 1.0,
+          "akrabalik-11-05": 1.0,
+          "akrabalik-11-06": 1.0,
+          "akrabalik-12-01": 1.0,
+          "akrabalik-12-02": 1.0,
+          "akrabalik-12-03": 1.0,
+          "akrabalik-12-04": 1.0,
+          "akrabalik-12-05": 1.0,
+          "akrabalik-12-06": 1.0
+        }
+      },
+      "ekler": {
+        "accuracy": {
+          "value": 0.696969696969697,
+          "lo": 0.5778119305445574,
+          "hi": 0.7944597894198052,
+          "n": 66
+        },
+        "by_level": {
+          "1": {
+            "value": 0.5,
+            "lo": 0.1876163064826506,
+            "hi": 0.8123836935173494,
+            "n": 6
+          },
+          "2": {
+            "value": 0.6666666666666666,
+            "lo": 0.299993315138392,
+            "hi": 0.9032285888942195,
+            "n": 6
+          },
+          "3": {
+            "value": 0.8333333333333334,
+            "lo": 0.43649717781352987,
+            "hi": 0.9699466302516935,
+            "n": 6
+          },
+          "4": {
+            "value": 0.8333333333333334,
+            "lo": 0.43649717781352987,
+            "hi": 0.9699466302516935,
+            "n": 6
+          },
+          "5": {
+            "value": 0.8333333333333334,
+            "lo": 0.43649717781352987,
+            "hi": 0.9699466302516935,
+            "n": 6
+          },
+          "6": {
+            "value": 0.5,
+            "lo": 0.1876163064826506,
+            "hi": 0.8123836935173494,
+            "n": 6
+          },
+          "7": {
+            "value": 0.8333333333333334,
+            "lo": 0.43649717781352987,
+            "hi": 0.9699466302516935,
+            "n": 6
+          },
+          "8": {
+            "value": 0.8333333333333334,
+            "lo": 0.43649717781352987,
+            "hi": 0.9699466302516935,
+            "n": 6
+          },
+          "9": {
+            "value": 0.5,
+            "lo": 0.1876163064826506,
+            "hi": 0.8123836935173494,
+            "n": 6
+          },
+          "10": {
+            "value": 0.6666666666666666,
+            "lo": 0.299993315138392,
+            "hi": 0.9032285888942195,
+            "n": 6
+          },
+          "11": {
+            "value": 0.6666666666666666,
+            "lo": 0.299993315138392,
+            "hi": 0.9032285888942195,
+            "n": 6
+          }
+        },
+        "threshold": {
+          "value": ">11",
+          "lo": 10.142904363804927,
+          "hi": ">11",
+          "range": [
+            1,
+            11
+          ]
+        },
+        "invalid_rate": 0.0,
+        "truncated_rate": 0.0,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 66,
+        "item_scores": {
+          "ekler-1-01": 0.0,
+          "ekler-1-02": 1.0,
+          "ekler-1-03": 1.0,
+          "ekler-1-04": 0.0,
+          "ekler-1-05": 0.0,
+          "ekler-1-06": 1.0,
+          "ekler-2-01": 1.0,
+          "ekler-2-02": 0.0,
+          "ekler-2-03": 1.0,
+          "ekler-2-04": 0.0,
+          "ekler-2-05": 1.0,
+          "ekler-2-06": 1.0,
+          "ekler-3-01": 1.0,
+          "ekler-3-02": 1.0,
+          "ekler-3-03": 1.0,
+          "ekler-3-04": 0.0,
+          "ekler-3-05": 1.0,
+          "ekler-3-06": 1.0,
+          "ekler-4-01": 1.0,
+          "ekler-4-02": 1.0,
+          "ekler-4-03": 1.0,
+          "ekler-4-04": 1.0,
+          "ekler-4-05": 1.0,
+          "ekler-4-06": 0.0,
+          "ekler-5-01": 1.0,
+          "ekler-5-02": 1.0,
+          "ekler-5-03": 1.0,
+          "ekler-5-04": 1.0,
+          "ekler-5-05": 1.0,
+          "ekler-5-06": 0.0,
+          "ekler-6-01": 0.0,
+          "ekler-6-02": 0.0,
+          "ekler-6-03": 0.0,
+          "ekler-6-04": 1.0,
+          "ekler-6-05": 1.0,
+          "ekler-6-06": 1.0,
+          "ekler-7-01": 1.0,
+          "ekler-7-02": 1.0,
+          "ekler-7-03": 1.0,
+          "ekler-7-04": 0.0,
+          "ekler-7-05": 1.0,
+          "ekler-7-06": 1.0,
+          "ekler-8-01": 1.0,
+          "ekler-8-02": 1.0,
+          "ekler-8-03": 0.0,
+          "ekler-8-04": 1.0,
+          "ekler-8-05": 1.0,
+          "ekler-8-06": 1.0,
+          "ekler-9-01": 1.0,
+          "ekler-9-02": 0.0,
+          "ekler-9-03": 0.0,
+          "ekler-9-04": 1.0,
+          "ekler-9-05": 0.0,
+          "ekler-9-06": 1.0,
+          "ekler-10-01": 1.0,
+          "ekler-10-02": 1.0,
+          "ekler-10-03": 1.0,
+          "ekler-10-04": 1.0,
+          "ekler-10-05": 0.0,
+          "ekler-10-06": 0.0,
+          "ekler-11-01": 0.0,
+          "ekler-11-02": 1.0,
+          "ekler-11-03": 1.0,
+          "ekler-11-04": 1.0,
+          "ekler-11-05": 1.0,
+          "ekler-11-06": 0.0
+        }
+      }
+    },
+    "usage": {
+      "live": 0,
+      "cached": 132,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    }
+  },
+  "claude-opus-5-5": {
+    "model": {
+      "name": "claude-opus-5-5",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "base_url": null,
+      "family": null,
+      "max_tokens": 16000,
+      "params": {
+        "effort": "medium"
+      },
+      "price": {
+        "input": 4.0,
+        "output": 20.0
+      },
+      "tasks": null,
+      "levels": {
+        "akrabalik": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    "family": "anthropic",
+    "tasks": {
+      "akrabalik": {
+        "accuracy": {
+          "value": 1.0,
+          "lo": 0.8864866068260312,
+          "hi": 1.0,
+          "n": 30
+        },
+        "by_level": {
+          "8": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "9": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "10": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "11": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "12": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          }
+        },
+        "threshold": {
+          "value": ">12",
+          "lo": ">12",
+          "hi": ">12",
+          "range": [
+            8,
+            12
+          ]
+        },
+        "invalid_rate": 0.0,
+        "truncated_rate": 0.0,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 30,
+        "item_scores": {
+          "akrabalik-8-01": 1.0,
+          "akrabalik-8-02": 1.0,
+          "akrabalik-8-03": 1.0,
+          "akrabalik-8-04": 1.0,
+          "akrabalik-8-05": 1.0,
+          "akrabalik-8-06": 1.0,
+          "akrabalik-9-01": 1.0,
+          "akrabalik-9-02": 1.0,
+          "akrabalik-9-03": 1.0,
+          "akrabalik-9-04": 1.0,
+          "akrabalik-9-05": 1.0,
+          "akrabalik-9-06": 1.0,
+          "akrabalik-10-01": 1.0,
+          "akrabalik-10-02": 1.0,
+          "akrabalik-10-03": 1.0,
+          "akrabalik-10-04": 1.0,
+          "akrabalik-10-05": 1.0,
+          "akrabalik-10-06": 1.0,
+          "akrabalik-11-01": 1.0,
+          "akrabalik-11-02": 1.0,
+          "akrabalik-11-03": 1.0,
+          "akrabalik-11-04": 1.0,
+          "akrabalik-11-05": 1.0,
+          "akrabalik-11-06": 1.0,
+          "akrabalik-12-01": 1.0,
+          "akrabalik-12-02": 1.0,
+          "akrabalik-12-03": 1.0,
+          "akrabalik-12-04": 1.0,
+          "akrabalik-12-05": 1.0,
+          "akrabalik-12-06": 1.0
+        }
+      },
+      "ekler": {
+        "accuracy": {
+          "value": 1.0,
+          "lo": 0.9449974429864587,
+          "hi": 1.0,
+          "n": 66
+        },
+        "by_level": {
+          "1": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "2": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "3": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "4": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "5": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "6": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "7": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "8": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "9": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "10": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "11": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          }
+        },
+        "threshold": {
+          "value": ">11",
+          "lo": ">11",
+          "hi": ">11",
+          "range": [
+            1,
+            11
+          ]
+        },
+        "invalid_rate": 0.0,
+        "truncated_rate": 0.0,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 66,
+        "item_scores": {
+          "ekler-1-01": 1.0,
+          "ekler-1-02": 1.0,
+          "ekler-1-03": 1.0,
+          "ekler-1-04": 1.0,
+          "ekler-1-05": 1.0,
+          "ekler-1-06": 1.0,
+          "ekler-2-01": 1.0,
+          "ekler-2-02": 1.0,
+          "ekler-2-03": 1.0,
+          "ekler-2-04": 1.0,
+          "ekler-2-05": 1.0,
+          "ekler-2-06": 1.0,
+          "ekler-3-01": 1.0,
+          "ekler-3-02": 1.0,
+          "ekler-3-03": 1.0,
+          "ekler-3-04": 1.0,
+          "ekler-3-05": 1.0,
+          "ekler-3-06": 1.0,
+          "ekler-4-01": 1.0,
+          "ekler-4-02": 1.0,
+          "ekler-4-03": 1.0,
+          "ekler-4-04": 1.0,
+          "ekler-4-05": 1.0,
+          "ekler-4-06": 1.0,
+          "ekler-5-01": 1.0,
+          "ekler-5-02": 1.0,
+          "ekler-5-03": 1.0,
+          "ekler-5-04": 1.0,
+          "ekler-5-05": 1.0,
+          "ekler-5-06": 1.0,
+          "ekler-6-01": 1.0,
+          "ekler-6-02": 1.0,
+          "ekler-6-03": 1.0,
+          "ekler-6-04": 1.0,
+          "ekler-6-05": 1.0,
+          "ekler-6-06": 1.0,
+          "ekler-7-01": 1.0,
+          "ekler-7-02": 1.0,
+          "ekler-7-03": 1.0,
+          "ekler-7-04": 1.0,
+          "ekler-7-05": 1.0,
+          "ekler-7-06": 1.0,
+          "ekler-8-01": 1.0,
+          "ekler-8-02": 1.0,
+          "ekler-8-03": 1.0,
+          "ekler-8-04": 1.0,
+          "ekler-8-05": 1.0,
+          "ekler-8-06": 1.0,
+          "ekler-9-01": 1.0,
+          "ekler-9-02": 1.0,
+          "ekler-9-03": 1.0,
+          "ekler-9-04": 1.0,
+          "ekler-9-05": 1.0,
+          "ekler-9-06": 1.0,
+          "ekler-10-01": 1.0,
+          "ekler-10-02": 1.0,
+          "ekler-10-03": 1.0,
+          "ekler-10-04": 1.0,
+          "ekler-10-05": 1.0,
+          "ekler-10-06": 1.0,
+          "ekler-11-01": 1.0,
+          "ekler-11-02": 1.0,
+          "ekler-11-03": 1.0,
+          "ekler-11-04": 1.0,
+          "ekler-11-05": 1.0,
+          "ekler-11-06": 1.0
+        }
+      }
+    },
+    "usage": {
+      "live": 0,
+      "cached": 96,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    }
+  },
+  "claude-fable-5-2": {
+    "model": {
+      "name": "claude-fable-5-2",
+      "provider": "anthropic",
+      "model": "claude-fable-5-2",
+      "base_url": null,
+      "family": null,
+      "max_tokens": 16000,
+      "params": {
+        "effort": "medium"
+      },
+      "price": {
+        "input": 8.0,
+        "output": 40.0
+      },
+      "tasks": null,
+      "levels": {
+        "akrabalik": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    "family": "anthropic",
+    "tasks": {
+      "akrabalik": {
+        "accuracy": {
+          "value": 1.0,
+          "lo": 0.8864866068260312,
+          "hi": 1.0,
+          "n": 30
+        },
+        "by_level": {
+          "8": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "9": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "10": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "11": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "12": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          }
+        },
+        "threshold": {
+          "value": ">12",
+          "lo": ">12",
+          "hi": ">12",
+          "range": [
+            8,
+            12
+          ]
+        },
+        "invalid_rate": 0.0,
+        "truncated_rate": 0.0,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 30,
+        "item_scores": {
+          "akrabalik-8-01": 1.0,
+          "akrabalik-8-02": 1.0,
+          "akrabalik-8-03": 1.0,
+          "akrabalik-8-04": 1.0,
+          "akrabalik-8-05": 1.0,
+          "akrabalik-8-06": 1.0,
+          "akrabalik-9-01": 1.0,
+          "akrabalik-9-02": 1.0,
+          "akrabalik-9-03": 1.0,
+          "akrabalik-9-04": 1.0,
+          "akrabalik-9-05": 1.0,
+          "akrabalik-9-06": 1.0,
+          "akrabalik-10-01": 1.0,
+          "akrabalik-10-02": 1.0,
+          "akrabalik-10-03": 1.0,
+          "akrabalik-10-04": 1.0,
+          "akrabalik-10-05": 1.0,
+          "akrabalik-10-06": 1.0,
+          "akrabalik-11-01": 1.0,
+          "akrabalik-11-02": 1.0,
+          "akrabalik-11-03": 1.0,
+          "akrabalik-11-04": 1.0,
+          "akrabalik-11-05": 1.0,
+          "akrabalik-11-06": 1.0,
+          "akrabalik-12-01": 1.0,
+          "akrabalik-12-02": 1.0,
+          "akrabalik-12-03": 1.0,
+          "akrabalik-12-04": 1.0,
+          "akrabalik-12-05": 1.0,
+          "akrabalik-12-06": 1.0
+        }
+      },
+      "ekler": {
+        "accuracy": {
+          "value": 0.9848484848484849,
+          "lo": 0.9190407973793359,
+          "hi": 0.9973203594560177,
+          "n": 66
+        },
+        "by_level": {
+          "1": {
+            "value": 0.8333333333333334,
+            "lo": 0.43649717781352987,
+            "hi": 0.9699466302516935,
+            "n": 6
+          },
+          "2": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "3": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "4": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "5": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "6": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "7": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "8": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "9": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "10": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          },
+          "11": {
+            "value": 1.0,
+            "lo": 0.6096657120978346,
+            "hi": 1.0,
+            "n": 6
+          }
+        },
+        "threshold": {
+          "value": ">11",
+          "lo": ">11",
+          "hi": ">11",
+          "range": [
+            1,
+            11
+          ]
+        },
+        "invalid_rate": 0.0,
+        "truncated_rate": 0.0,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 66,
+        "item_scores": {
+          "ekler-1-01": 1.0,
+          "ekler-1-02": 1.0,
+          "ekler-1-03": 1.0,
+          "ekler-1-04": 0.0,
+          "ekler-1-05": 1.0,
+          "ekler-1-06": 1.0,
+          "ekler-2-01": 1.0,
+          "ekler-2-02": 1.0,
+          "ekler-2-03": 1.0,
+          "ekler-2-04": 1.0,
+          "ekler-2-05": 1.0,
+          "ekler-2-06": 1.0,
+          "ekler-3-01": 1.0,
+          "ekler-3-02": 1.0,
+          "ekler-3-03": 1.0,
+          "ekler-3-04": 1.0,
+          "ekler-3-05": 1.0,
+          "ekler-3-06": 1.0,
+          "ekler-4-01": 1.0,
+          "ekler-4-02": 1.0,
+          "ekler-4-03": 1.0,
+          "ekler-4-04": 1.0,
+          "ekler-4-05": 1.0,
+          "ekler-4-06": 1.0,
+          "ekler-5-01": 1.0,
+          "ekler-5-02": 1.0,
+          "ekler-5-03": 1.0,
+          "ekler-5-04": 1.0,
+          "ekler-5-05": 1.0,
+          "ekler-5-06": 1.0,
+          "ekler-6-01": 1.0,
+          "ekler-6-02": 1.0,
+          "ekler-6-03": 1.0,
+          "ekler-6-04": 1.0,
+          "ekler-6-05": 1.0,
+          "ekler-6-06": 1.0,
+          "ekler-7-01": 1.0,
+          "ekler-7-02": 1.0,
+          "ekler-7-03": 1.0,
+          "ekler-7-04": 1.0,
+          "ekler-7-05": 1.0,
+          "ekler-7-06": 1.0,
+          "ekler-8-01": 1.0,
+          "ekler-8-02": 1.0,
+          "ekler-8-03": 1.0,
+          "ekler-8-04": 1.0,
+          "ekler-8-05": 1.0,
+          "ekler-8-06": 1.0,
+          "ekler-9-01": 1.0,
+          "ekler-9-02": 1.0,
+          "ekler-9-03": 1.0,
+          "ekler-9-04": 1.0,
+          "ekler-9-05": 1.0,
+          "ekler-9-06": 1.0,
+          "ekler-10-01": 1.0,
+          "ekler-10-02": 1.0,
+          "ekler-10-03": 1.0,
+          "ekler-10-04": 1.0,
+          "ekler-10-05": 1.0,
+          "ekler-10-06": 1.0,
+          "ekler-11-01": 1.0,
+          "ekler-11-02": 1.0,
+          "ekler-11-03": 1.0,
+          "ekler-11-04": 1.0,
+          "ekler-11-05": 1.0,
+          "ekler-11-06": 1.0
+        }
+      }
+    },
+    "usage": {
+      "live": 0,
+      "cached": 96,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    }
+  }
+}

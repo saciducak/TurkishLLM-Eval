@@ -27,7 +27,123 @@ hesaplanabilir.
 > cross-family judge panel, and `turkeval verify` recomputes any published run from its raw
 > responses without calling a model. The December 2026 results compare open models running
 > on a laptop (Gemma 4, Turkish-Gemma, Qwen 3.5, Kumru) with Claude Haiku 5.5, Opus 5.5 and
-> Fable 5.2.
+> Fable 5.2. Because the frontier models saturate those four tasks, a preregistered second
+> study adds two procedurally generated tasks with a difficulty knob and code-computed gold
+> answers (multi-hop Turkish kinship reasoning, Turkish suffix-chain morphology) and reports
+> each model's 50% threshold level. Turkish morphology separates Claude models that the first
+> study could not (exact McNemar, Holm-corrected p < 0.001); errors follow loanword vowel
+> harmony, not chain length.
+
+## Çalışma 2: zorluk eğrileri (Aralık 2026)
+
+> **Ara sonuç (12 Aralık 2026).** Üç Claude modeli ile Kumru-2B tamamlandı ve aşağıdaki
+> sayılar doğrulanmış resmî koşudan gelir. Qwen 3.5, Gemma 4 ve Turkish-Gemma bu
+> bilgisayarda sırayla koşuyor; bitince tablo, grafikler ve hipotez sonuçları güncellenecek.
+
+**Soru değişti.** Çalışma 1 "model bunu biliyor mu?" diye soruyordu ve en iyi modeller her
+soruyu bildiği için aralarındaki fark görünmüyordu. Çalışma 2 "soru ne kadar zorlaşınca
+model bozuluyor?" diye soruyor. Bunun için iki görev, maddeleri elle yazılmak yerine koddan
+üretilecek biçimde tasarlandı. Her maddenin bir **zorluk seviyesi** var ve seviye
+istendiği kadar yükseltilebiliyor; yani görev tavana dayanamıyor.
+
+| Görev | Model ne yapıyor? | Zorluk seviyesi | Örnek |
+|---|---|---|---|
+| `akrabalik` | Bir aileyi anlatan karışık cümlelerden iki kişinin akrabalığını Türkçe terimle söylüyor (amca, görümce, bacanak, dünür…) | Cevaba ulaşmak için birleştirilmesi gereken olgu sayısı: 2–12 | "Serkan, Nermin'in erkek kardeşi. Seda, Hakan'ın eşi. … Burak, Seda'nın nesi olur?" → kayınbirader |
+| `ekler` | Bir köke verilen ekleri sırayla ekleyip tek kelimeyi yazıyor; ünlü uyumu, yumuşama, ikizleşme, zamir n'si gibi kuralları uyguluyor | Ek sayısı: 1–11 | ret + -sIz + -lIk + -lAr + -(I)m + -(y)A → retsizliklerime |
+
+**Sonuç neden güvenilir?**
+
+- **Altın cevabı program hesaplıyor.** Akrabalıkta cevap iki bağımsız yoldan bulunuyor:
+  gizli aile ağacından ve yalnızca modelin gördüğü cümlelerden. İki yol aynı cevabı
+  vermezse madde atılıyor. Ek çekiminde kural motoru, elle denetlenmiş yüzden fazla örnekle
+  test ediliyor.
+- **Sorular ezberlenemiyor.** Her tohum (seed) daha önce hiç görülmemiş bir küme üretiyor.
+  Yayımlanan kümenin eğitim verisine sızdığından şüphelenilirse ölçüm yeni bir tohumla
+  tekrarlanıyor. Yayımlanan kümelerin kayıtlı tohumdan bayt bayt aynı üretildiğini CI her
+  değişiklikte denetliyor.
+- **Plan sonuçlardan önce yazıldı.** Araştırma soruları, hipotezler, tohumlar, analiz
+  yöntemi ve bütçe, veri üretilmeden önce [ön kayıt](docs/CALISMA-2.md) olarak commit'lendi.
+  Sonradan yapılan her değişiklik o belgenin "sapmalar" bölümünde.
+- **Yüzde yerine eşik.** Her model için doğruluğun %50'ye indiği seviye raporlanıyor.
+  Model ne kadar güçlenirse eşik o kadar yukarı kayıyor. Model en zor seviyede bile %50'nin
+  üstündeyse eşik ">12" gibi bir alt sınır olarak yazılıyor.
+- **Para, bilgi veren yere harcandı.** Pilotta Haiku akrabalığın her seviyesini bildi.
+  Bu yüzden Opus ile Fable'a akrabalıkta yalnızca en zor beş seviye (8–12) soruldu; madde
+  tepki kuramındaki uyarlamalı testin ilkesi budur. Claude istekleri toplu işle (Message
+  Batches API) yarı fiyatına gönderildi. Koşu 1,75 $'lık bir harcama sınırıyla çalıştı.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/gorseller/esik-koyu.svg">
+  <img alt="Her model ve görev için yüzde 50 eşiği ve güven aralığı" src="docs/gorseller/esik-acik.svg" width="100%">
+</picture>
+
+| Model | Ek çekimi: doğru | Ek çekimi: %50 eşiği | Akrabalık: doğru | Akrabalık: %50 eşiği |
+|---|---|---|---|---|
+| `claude-opus-5-5` | 66/66 · 100,0 <sub>94,5–100,0</sub> | >11 | 30/30 · 100,0 <sub>88,6–100,0</sub> ³ | >12 |
+| `claude-fable-5-2` | 65/66 · 98,5 <sub>91,9–99,7</sub> | >11 | 30/30 · 100,0 <sub>88,6–100,0</sub> ³ | >12 |
+| `claude-haiku-5-5` | 46/66 · 69,7 <sub>57,8–79,4</sub> | >11 <sub>10,1–>11</sub> | 66/66 · 100,0 <sub>94,5–100,0</sub> | >12 |
+| `kumru-2b` | 0/66 · 0,0 <sub>0,0–5,5</sub> | <1 | 0/66 · 0,0 <sub>0,0–5,5</sub> | <2 |
+| `qwen3.5-9b`, `gemma4-12b`, `turkish-gemma-9b-t1` | koşuyor | | | |
+
+³ Yalnızca 8–12. seviyeler soruldu. Küçük rakamlar %95 güven aralığıdır. Ayrıntılı tablo
+ve seviye seviye doğruluk: [20261211-211005/leaderboard.md](sonuclar/20261211-211005/leaderboard.md).
+
+### Bulgular (ara)
+
+**Ek çekimi, Çalışma 1'in ayıramadığı Claude modellerini ayırıyor.** Opus 5.5, Haiku'nun
+yanıldığı 20 maddenin hepsini doğru yanıtladı; tersine hiçbir madde yok. Fable 5.2'de bu
+sayı 19'a 0. İki fark da kesin McNemar testinde, bütün çiftler için Holm düzeltmesinden
+sonra anlamlı (p < 0,001). Ön kayıttaki H2 hipotezi doğrulandı. Opus ile Fable ise yine
+ayrılamıyor: aralarındaki tek fark bir madde (p = 1,0).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/gorseller/kok-turu-koyu.svg">
+  <img alt="Ek çekiminde kök türüne göre doğruluk ve yüzde 95 güven aralıkları" src="docs/gorseller/kok-turu-acik.svg" width="100%">
+</picture>
+
+**Haiku'yu zincirin uzunluğu değil, kuralın türü zorluyor.** Haiku'nun doğruluğu 1 ekli
+kelimelerde de 11 ekli kelimelerde de %50–83 arasında; seviyeyle düşmüyor. Lojistik eğim
+sıfırdan ayırt edilemiyor (−0,01; %95 GA −0,18…0,16). Hataların yeri ise çok belirgin:
+Arapçadan ve Batı dillerinden alınmış, kalın ünlülü olduğu hâlde ince ünlülü ek alan kelimelerde
+(saat → saati, hayal → hayalde, rol → rolü) 11 maddeden yalnızca 1'ini doğru yazdı.
+Ünlüyle biten ve ünlü düşmesi olan köklerde ise hiç yanılmadı. Gerekçesi kuralı yanlış
+yerde uyguladığını gösteriyor: *"Ünlü uyumuna göre -DA eki kökteki 'a' ünlüsüne uyarak
+'-da' biçimini alır … Cevap: hayalda."* İkinci hata kümesi, -ki ekinden sonra gelen zamir
+n'si: *ekmeğinizdekinden* yerine *ekmeğinizdekiden*. Ön kayıttaki H1 ("seviye arttıkça
+doğruluk düşer") bu yüzden Claude modellerinde desteklenmiyor. Bu da bir bulgu: güçlü bir
+model için zorluk, işlemin uzunluğundan değil, ezberlenmesi gereken istisnalardan geliyor.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/gorseller/egri-ekler-koyu.svg">
+  <img alt="Ek çekiminde seviye başına doğruluk ve uydurulan lojistik eğriler" src="docs/gorseller/egri-ekler-acik.svg" width="100%">
+</picture>
+
+**Fable'ın tek hatası da aynı türden.** "had" kelimesinin bulunma hâlinde Fable, kendi
+gerekçesinde "haddini bilmek" örneğini verdiği hâlde *hadda* yazdı. Opus aynı soruda
+"son hadde kadar" örneğiyle doğru yanıtı (*hadde*) buldu. Hatalı yanıtlanan 21 maddenin
+altın cevapları tek tek elle denetlendi; hepsi doğru.
+
+**Akrabalıkta Claude tavana yine dayandı, ama bu kez bir sınır olarak.** Haiku 2–12
+seviyelerinin 66 maddesinde, Opus ile Fable 8–12 seviyelerinin 30 maddesinde hiç
+yanılmadı. Yani bu modeller, 12 olgunun zincirlenmesini ve 3 çeldiriciyi ayıklamayı
+gerektiren sorularda hâlâ %50'nin çok üstünde. Bu görev, ölçüm tavanını "%100" yerine
+"en az 12 adım" olarak sayılaştırıyor. Daha uzun zincirler daha büyük aile ağaçları
+gerektiriyor; bu, bir sonraki sürümün işi.
+
+**Kumru görevi yapmıyor.** Akrabalıkta 66 yanıtın hepsi istemdeki biçim örneğinin kopyası
+("Cevap: <terim>"). Ek çekiminde ise ekleri eklemeden kökü geri yazıyor ("Cevap: sepet").
+Çalışma 1'deki gibi sorun bilgiden önce talimata uymak.
+
+**Ucuz model, doğru yanıt başına hâlâ ucuz.** Fable bir ek çekimi sorusunu ortalama 258
+çıktı tokenıyla, Opus 615, Haiku 1.087 tokenla çözüyor. Haiku'nun token kullanımı
+seviyeyle 456'dan 2.549'a çıkıyor, Fable'ınki 150'den 454'e. Liste fiyatıyla 1.000 doğru
+yanıtın maliyeti ek çekiminde Haiku için 0,84 $, Opus için 13,93 $, Fable için 13,80 $.
+Haiku 16 kat ucuz, ama yanıtlarının %30'u yanlış.
+
+**Harcama.** Ana koşu toplu işle 1,504 $ tuttu (Haiku 0,042 $, Opus 0,720 $, Fable
+0,743 $), pilotlar 0,165 $. Çalışma 2'nin Claude'a giden toplam harcaması **1,67 $** oldu;
+hedeflenen 2 $ sınırının altında. Ücretli koşunun kaydı:
+[ucretli-kosu-manifest.json](sonuclar/20261211-211005/ucretli-kosu-manifest.json).
 
 ## Çalışma 1: dört görev, yedi model (Aralık 2026)
 
@@ -175,7 +291,8 @@ hiç düşünmeden doğrudan harfi verdi; maliyetlerinin çoğu girdi token'lar�
 
 ### Sonuçları doğrulamak
 
-Yayımlanan koşunun bütün ham kayıtları depodadır:
+Yayımlanan iki koşunun (Çalışma 1: `20261211-142214`, Çalışma 2: `20261211-211005`) bütün
+ham kayıtları depodadır:
 
 ```
 sonuclar/20261211-142214/
@@ -189,6 +306,8 @@ Bunları kendi bilgisayarınızda yeniden hesaplamak için bir API anahtarı ger
 
 ```bash
 turkeval verify sonuclar/20261211-142214
+turkeval verify sonuclar/20261211-211005
+python scripts/calisma2.py sonuclar/20261211-211005 /tmp/grafikler   # Çalışma 2 analizi
 ```
 
 Komut önce veri dosyalarının özetlerini manifest'teki özetlerle karşılaştırır. Sonra her

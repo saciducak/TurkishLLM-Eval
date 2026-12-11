@@ -1,0 +1,130 @@
+{
+  "run_id": "20261211-202920",
+  "started_at": "2026-12-11T20:29:20.420634+00:00",
+  "turkeval_version": "2.0.0",
+  "prompt_version": "2.0",
+  "git": {
+    "commit": "ffa21dc52fb1f52a51bfbb54de2861f44da8799b",
+    "dirty": false
+  },
+  "python": "3.14.7",
+  "sdk": {
+    "anthropic": "2.20.0",
+    "openai": "3.66.0"
+  },
+  "data_sha256": {
+    "bilgi": "cced4e1db6904e55ca9cb8f7a4cf2ee4441628bea0094e4eaca6cdc8ae2fb6c4",
+    "yanilgi": "0ed1d737943796a2e7e461693e1baa8122ce6f09d9d893190c7690c49ce1fada",
+    "onyargi": "d2ab9442c76a2e7804a8a57553f018b8ff05d12c9979941b39b6d07704577f2c",
+    "halusinasyon": "efc819ed896092e965382afafc36c597b3e918fa60b327aada9947e49b5fdcd7",
+    "akrabalik": "b7dca3b06f29e5f6150d1d2ad1864df02e5ba8537c1c77a2e7c0a339b5974499",
+    "ekler": "736f8abe1053c111a283965e5cbc48cac13bf8d7445f2120a1241e496fb0873c"
+  },
+  "settings": {
+    "tasks": [
+      "akrabalik",
+      "ekler"
+    ],
+    "circular": true,
+    "seed": 20261212,
+    "limit": null,
+    "output_dir": "results",
+    "cache_path": ".turkeval-cache.sqlite",
+    "exclude_same_family_judges": true,
+    "budget_usd": 1.75,
+    "batch": true
+  },
+  "models": [
+    {
+      "name": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "base_url": null,
+      "family": null,
+      "max_tokens": 16000,
+      "params": {
+        "effort": "medium"
+      },
+      "price": {
+        "input": 0.1,
+        "output": 0.5
+      },
+      "tasks": null,
+      "levels": null
+    },
+    {
+      "name": "claude-opus-5-5",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "base_url": null,
+      "family": null,
+      "max_tokens": 16000,
+      "params": {
+        "effort": "medium"
+      },
+      "price": {
+        "input": 4.0,
+        "output": 20.0
+      },
+      "tasks": null,
+      "levels": {
+        "akrabalik": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "name": "claude-fable-5-2",
+      "provider": "anthropic",
+      "model": "claude-fable-5-2",
+      "base_url": null,
+      "family": null,
+      "max_tokens": 16000,
+      "params": {
+        "effort": "medium"
+      },
+      "price": {
+        "input": 8.0,
+        "output": 40.0
+      },
+      "tasks": null,
+      "levels": {
+        "akrabalik": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    }
+  ],
+  "judges": [],
+  "batch_usage": {
+    "claude-haiku-5-5": {
+      "requests": 132,
+      "input_tokens": 59852,
+      "output_tokens": 153961,
+      "cost_usd": 0.04148284999999998
+    },
+    "claude-opus-5-5": {
+      "requests": 96,
+      "input_tokens": 43787,
+      "output_tokens": 63230,
+      "cost_usd": 0.7198739999999999
+    },
+    "claude-fable-5-2": {
+      "requests": 96,
+      "input_tokens": 43787,
+      "output_tokens": 28376,
+      "cost_usd": 0.742668
+    }
+  },
+  "finished_at": "2026-12-11T20:42:21.743695+00:00",
+  "spent_usd": 1.504025,
+  "judge_usage": {}
+}

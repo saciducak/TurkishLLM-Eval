@@ -283,4 +283,30 @@ Pilottan sonra yapılan değişiklikler:
 - Bölüm 1'deki tabloda halüsinasyon için neden 25 madde sayıldığı açıklandı.
 - Analiz betiğine bölüm 5'te sözü geçen kök türü tablosu eklendi.
 
-**Sonuçlar görüldükten sonra:** (ana koşudan sonra doldurulacak.)
+**Sonuçlar görüldükten sonra:**
+
+- Tasarım, kümeler, modeller ve analiz değişmedi.
+- Ücretli ana koşu 1,504 $ tuttu; bölüm 4'teki tahmin ~1,2 $ idi. Fark, Fable'ın girdi
+  tokenlarının (8 $/milyon) maliyetini düşük tahmin etmemden geliyor. Harcama sınırı
+  aşılmadı, hiçbir madde yanıtsız kalmadı. Pilotlarla toplam 1,67 $.
+- Yerel modelleri iki şeritte paralel çalıştırma denemesi, Ollama'nın aynı anda tek model
+  yüklemesi yüzünden işe yaramadı; modeller sırayla koşuyor. Sonuçları etkilemez. Aynı
+  saniyede başlayan iki koşunun aynı klasörü açmaya çalışması bir araç hatasıydı ve
+  düzeltildi (`6569e63`).
+- Yerel modeller saatler sürdüğü için sonuçlar iki aşamada yayımlanıyor: önce biten modeller
+  (`sonuclar/20261211-211005`), sonra hepsi. İkinci yayın aynı önbellekten, yeni yanıt
+  istenmeden üretilir; ilk yayındaki hiçbir sayı değişmez.
+
+## 9. Sonuçlar ve hipotezlerin durumu (ara)
+
+Üç Claude modeli ve Kumru-2B tamamlandı; Qwen 3.5, Gemma 4 ve Turkish-Gemma koşuyor.
+Sayıların ayrıntısı README'de ve `sonuclar/20261211-211005` klasöründe.
+
+| Hipotez | Durum | Kanıt |
+|---|---|---|
+| H1: doygun olmayan her modelde eğim negatif | Claude'da **desteklenmedi** | Haiku ek çekiminde −0,01 (−0,18…0,16); Fable'ın tek hatası 1. seviyede. Hata kural türüne bağlı, zincir uzunluğuna değil. Açık modeller bekleniyor. |
+| H2: ek çekiminde en az bir Claude çifti farklı | **Desteklendi** | Haiku–Opus 0'a 20, Haiku–Fable 0'a 19 madde; Holm düzeltmeli kesin McNemar p < 0,001. Opus–Fable 1'e 0, p = 1,0. |
+| H3: açık modellerin eşiği her Claude modelininkinden düşük | Kumru için destekleniyor; öbürleri bekleniyor | Kumru iki görevde de 0; Claude akrabalıkta >12, ek çekiminde >11. |
+| AS3: hatalar nerede | Betimlendi | Haiku alıntı köklerin 11 maddesinden 10'unda, ikizleşen köklerin 5'inde yanıldı; ünlüyle biten ve ünlü düşmesi olan köklerde hiç yanılmadı. |
+| AS5: maliyet | Betimlendi | 1.000 doğru ek çekimi yanıtı liste fiyatıyla Haiku 0,84 $, Opus 13,93 $, Fable 13,80 $. |
+

@@ -213,7 +213,8 @@ def pairs_table(models: list[Model]) -> list[str]:
         ]
         for (a, b, n, x, y), p in sorted(zip(pairs, adjusted, strict=True), key=lambda r: r[1]):
             mark = " *" if p < 0.05 else ""
-            lines.append(f"| {a} | {b} | {n} | {x} | {y} | {num(p, 3)}{mark} |")
+            shown = "<0,001" if p < 0.001 else num(p, 3)
+            lines.append(f"| {a} | {b} | {n} | {x} | {y} | {shown}{mark} |")
         lines += ["", "`*`: aile bazında %5 düzeyinde anlamlı.", ""]
     return lines
 
