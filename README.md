@@ -182,8 +182,9 @@ yanıtlanırsa doğru sayılır. Rastgele seçim yapan bir modelin bu kuralla be
 4 seçenekte %0,4'tür; hep aynı harfi söyleyen bir model sıfır alır.
 
 **Yanıt yalnızca açık işaretle okunur.** "B", "**C**", "Cevap: D", "C şıkkıdır" ya da tek bir
-seçeneğin tam metni kabul edilir. Cümle içindeki küçük "a" ünlemi seçenek sanılmaz, çelişen
-işaretler tahmin edilmez ve geçersiz sayılır. Düşünen modellerin `<think>` bölümü okunmadan
+seçeneğin tam metni kabul edilir. Cümle içindeki küçük "a" ünlemi seçenek sanılmaz, "cevap B
+olamaz" gibi olumsuz bir cümle seçim sayılmaz, çelişen işaretler tahmin edilmez ve geçersiz
+sayılır. Düşünen modellerin `<think>` bölümü okunmadan
 önce atılır. Bu kurallar gerçek model çıktılarıyla genişletildi; her yeni biçim önce testlere
 eklendi.
 

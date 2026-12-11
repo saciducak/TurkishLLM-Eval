@@ -47,8 +47,9 @@ ayıklar: rastgele seçim yapan bir modelin beklenen skoru 4 seçenekte (1/4)⁴
 "**C**", "(D)"), başta harf ("B) Fizik"), açık beyan ("Cevap: B", "Doğru yanıt C şıkkıdır"),
 açıklamadan önce ya da sonra yalnızca harf taşıyan bir satır ("**C**" ve altında gerekçe) ya
 da tam olarak tek bir seçeneğin metni. Cümle içindeki harfler yalnızca büyük harfse sayılır;
-Türkçede "a" ünlemi ya da tek başına "e" seçenek sanılmaz. Çelişen işaretler ("Cevap A ya da
-cevap B") tahmin edilmez, **geçersiz** sayılır. Geçersiz yanıt yanlıştır ama oranı ayrıca
+Türkçede "a" ünlemi ya da tek başına "e" seçenek sanılmaz. Olumsuzlanan beyan ("cevap B
+olamaz", "B seçeneği doğru değil") seçim sayılmaz. Çelişen işaretler ("Cevap A ya da cevap B")
+tahmin edilmez, **geçersiz** sayılır. Geçersiz yanıt yanlıştır ama oranı ayrıca
 raporlanır; yüksek geçersiz oranı modelin talimata uymadığını gösterir. Düşünen modellerin
 `<think>` bölümü okunmadan önce atılır; düşünürken token sınırına takılan yanıt boş kalır ve
 **kesik** sayılır. Bu kurallar gerçek model çıktılarıyla sınanarak genişletildi: her yeni

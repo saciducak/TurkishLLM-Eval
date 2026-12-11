@@ -29,17 +29,19 @@ def normalize(text: str) -> str:
 
 
 _DECORATION = re.compile(r"[*_`\"'“”‘’\s]+")
+# "Cevap B olamaz", "B seçeneği doğru değil": a negated letter is not a stated answer.
+_NEGATED = r"(?![*)\s]*(?:olamaz|olmaz|değil|yanlış))"
 _BARE = re.compile(r"^\(?([A-Ea-e])\)?[.):]?$")
 _LEADING = re.compile(r"^\(?([A-E])[).:](?:\s|$)")
 _STATED = re.compile(
     r"(?:cevap|yanıt|doğru\s+(?:cevap|yanıt|seçenek|şık)|seçenek|şık|answer)"
     r"(?:ım|ımız|ı|ın)?\s*(?:şudur|budur|olarak)?\s*[:=\-–—]?\s*"
-    r"\(?\**([A-E])\**\)?(?![A-Za-zÇĞİÖŞÜçğıöşü])",
+    r"\(?\**([A-E])\**\)?(?![A-Za-zÇĞİÖŞÜçğıöşü])" + _NEGATED,
     re.IGNORECASE,
 )
 _LETTER_THEN_SUFFIX = re.compile(
     r"(?<![A-Za-zÇĞİÖŞÜçğıöşü])\(?([A-E])\)?\s*"
-    r"(?:seçeneğidir|şıkkıdır|seçeneği\s+doğru|şıkkı\s+doğru)",
+    r"(?:seçeneğidir|şıkkıdır|seçeneği\s+doğru|şıkkı\s+doğru)" + _NEGATED,
 )
 
 
@@ -49,7 +51,8 @@ def extract_choice(response: str, choices: list[str]) -> int | None:
     Only explicit signals count: a bare letter, a leading "B)" / "B.", a stated answer
     ("Cevap: B", "Doğru yanıt C şıkkıdır"), an opening or closing line that holds only a
     letter ("**C**" before or after an explanation), or the exact text of exactly one option.
-    Conflicting signals yield ``None`` instead of a guess. Option letters are matched
+    A negated statement ("cevap B olamaz") is not an answer. Conflicting signals yield
+    ``None`` instead of a guess. Option letters are matched
     upper-case only inside sentences, so the Turkish word "a" or a stray "e" never counts.
     """
     letters = LETTERS[: len(choices)]

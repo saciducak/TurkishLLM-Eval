@@ -26,6 +26,9 @@ CHOICES = ["Kimya", "Fizik", "Fizyoloji veya Tıp", "Ekonomi"]
         ("Nobel ödülleri arasında Fizyoloji veya Tıp da var.\n\n**C**", 2),
         ("Cevap: C\n\nC", 2),
         ("**C**\n\nMetin bunu söylemiyor.", 2),
+        ("Baba başaramadı, bu yüzden cevap B olamaz.\n\nDoğru seçenek: **A**", 0),
+        ("B seçeneği doğru değil; D şıkkıdır.", 3),
+        ("Cevap **B** değildir. Cevap: C", 2),
         # Ambiguous or unreadable answers are never guessed.
         ("Cevap A ya da cevap B", None),
         ("Cevap: B\n\n**C**", None),
