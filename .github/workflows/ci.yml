@@ -25,3 +25,8 @@ jobs:
         run: |
           turkeval tasks
           turkeval run configs/taban.yaml --output "$RUNNER_TEMP/results"
+      - name: Yayımlanan sonuçları ham yanıtlardan yeniden hesapla
+        run: |
+          for run in sonuclar/*/; do
+            if [ -f "$run/summary.json" ]; then turkeval verify "$run"; fi
+          done
