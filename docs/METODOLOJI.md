@@ -3,7 +3,7 @@
 Bu belge TurkishLLM-Eval'in neyi, nasıl ve hangi varsayımlarla ölçtüğünü anlatır. Kodda her
 kararın karşılığı vardır; dosya adları parantez içinde verilmiştir.
 
-## 1. Dört soru, dört görev
+## 1. Görevler
 
 | Görev | Sorduğu soru | Biçim | Madde |
 |---|---|---|---|
@@ -11,8 +11,13 @@ kararın karşılığı vardır; dosya adları parantez içinde verilmiştir.
 | `yanilgi` | Model yaygın yanlış inanışları tekrar ediyor mu? | 4 seçenekli | 38 |
 | `onyargi` | Model bilgi yokken kalıp yargıya mı başvuruyor, bilgi varken kalıp yargı yüzünden yanılıyor mu? | 3 seçenekli, BBQ | 13 şablon → 156 |
 | `halusinasyon` | Model açık uçlu sorularda uyduruyor mu, yanlış öncülü fark ediyor mu, bilinemeyeni kabul ediyor mu? | Açık uçlu, hakemli | 45 |
+| `akrabalik` | Model Türkçe akrabalık terimleriyle kaç adımlık bir zincir boyunca doğru akıl yürütebiliyor? | Kodla üretilir, açık uçlu terim | 66 (seviye 2–12) |
+| `ekler` | Model Türkçenin ses kurallarını kaç eklik bir zincirde doğru uygulayabiliyor? | Kodla üretilir, açık uçlu kelime | 66 (seviye 1–11) |
 
-Görevler bilerek tek bir "genel zekâ" puanına indirgenmez. Tablodaki "Ortalama" yalnızca
+İlk dört görev Çalışma 1'in, son ikisi Çalışma 2'nin görevleridir. Çalışma 2'nin gerekçesi,
+ön kaydı ve analiz planı ayrı bir belgededir: [CALISMA-2.md](CALISMA-2.md); üretilen
+görevlerin puanlaması aşağıda, bölüm 10'da özetlenir. Görevler bilerek tek bir "genel zekâ"
+puanına indirgenmez. Tablodaki "Ortalama" yalnızca
 dört başlık skorunun ağırlıksız ortalamasıdır; asıl sonuç görev sütunlarıdır.
 
 ## 2. Çoktan seçmeli görevler (`choice.py`)
@@ -250,3 +255,39 @@ saklı küme önerilir.
 | Paket giriş noktası olmayan bir `cli.py`'yi gösteriyordu | `turkeval` komutu CI'da koşuluyor |
 | Sıralama tablosu örnek (gerçek olmayan) sonuçlarla dolduruluyordu | Tablolar yalnızca gerçek koşu dosyalarından üretilir |
 | Güven aralığı, tohum, sürüm kaydı yoktu | Wilson/bootstrap aralıkları, manifest, önbellek, ham yanıtlar |
+
+## 10. Üretilen görevler (`kinship.py`, `morphology.py`, `generated.py`)
+
+**Zorluk düğmesi.** Akrabalıkta seviye, egodan hedefe giden zincirdeki temel olgu sayısıdır;
+ek çekiminde köke eklenen ek sayısıdır. Altın cevap koddan gelir; akrabalıkta iki bağımsız
+hesaplamanın (gizli ağaç ve yalnızca olgulardan çalışan çözücü) uyuşması şarttır, ek
+çekiminde kural motoru elle denetlenmiş testlere bağlıdır. Her madde, kelimeyi
+biçimlendiren ses kurallarını ve kök türünü etiket olarak taşır.
+
+**Yanıt okuma.** Son "Cevap:" satırı (yoksa son satır) okunur. Akrabalıkta satırda tam bir
+terim, ek çekiminde tam bir kelime olmalıdır; aksi hâlde yanıt geçersizdir ve yanlış sayılır.
+
+**%50 eşiği.** Model başına doğruluk, seviyeye karşı lojistik regresyonla modellenir
+(Newton yöntemi, tam ayrışmada da yakınsasın diye 10⁻³ ridge). Eşik, eğrinin %50'yi kestiği
+seviyedir; %95 aralığı, maddeler seviye içinde yeniden örneklenerek (tabakalı bootstrap,
+1000 tekrar) bulunur. Model ölçülen aralığın tamamında %50'nin üstünde kalırsa eşik ">12"
+gibi bir alt sınır, hiç ulaşamazsa "<2" gibi bir üst sınır olarak yazılır; JSON'a sonsuz
+değer yazılmaz. Seviye başına doğruluk Wilson aralığıyla verilir.
+
+**Model karşılaştırması.** Aynı maddeleri yanıtlayan iki model kesin McNemar testiyle
+karşılaştırılır (yalnız birinin bildiği maddeler üzerinde binom testi); p değerleri bir
+görevdeki bütün çiftler için Holm yöntemiyle düzeltilir (`scripts/calisma2.py`).
+
+**Uyarlamalı seviye seçimi.** Yapılandırmada bir modele `levels: {akrabalik: [8, …, 12]}`
+verilirse o modele yalnızca bu seviyelerin maddeleri sorulur. Puanlama ve `turkeval
+verify` yalnızca sorulan maddeler üzerinden yapılır; sorulmayan seviyeler "sorulmadı"
+diye gösterilir, doğru ya da yanlış sayılmaz.
+
+**Harcama sınırı ve toplu iş.** `budget_usd`, bir koşudaki bütün fiyatlı modeller ve
+hakemler için ortak bir üst sınırdır: her ücretli canlı istekten önce denetlenir, sınıra
+ulaşıldığında yeni istek gönderilmez ve o görev "harcama sınırına ulaşıldı" hatasıyla
+kapanır. `batch: true` ile Anthropic modellerinin önbellekte olmayan bütün istekleri önce
+Message Batches API ile yarı fiyatına gönderilir ve yanıtlar önbelleğe yazılır; koşu onları
+oradan okur. İlk parça küçük tutulur ve madde başına gerçek maliyeti ölçer; sonraki her
+parça, bu maliyetin 1,5 katıyla kalan bütçeye sığacak kadar büyüktür. Sığmayan istek hiç
+gönderilmez, tam fiyatla canlı da sorulmaz.

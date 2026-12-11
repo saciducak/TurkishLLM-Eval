@@ -20,6 +20,7 @@ from pathlib import Path
 from grafikler import CHAR, DARK, LIGHT, LOCAL, WIDTH, Svg, Theme
 
 from turkishllm_eval.generated import _fit_logistic
+from turkishllm_eval.stats import wilson
 
 TASKS = {"ekler": "Ek çekimi", "akrabalik": "Akrabalık"}
 DATA = Path(__file__).resolve().parent.parent / "turkishllm_eval" / "data"
@@ -246,6 +247,32 @@ def rules_table(models: list[Model]) -> list[str]:
     return [*lines, ""]
 
 
+def kinds_table(models: list[Model]) -> list[str]:
+    rows = [json.loads(line) for line in (DATA / "ekler.jsonl").open(encoding="utf-8")]
+    kind_of = {r["id"]: r["kind"] for r in rows if "kind" in r}
+    kinds = sorted(set(kind_of.values()))
+    present = [m for m in models if "ekler" in m.tasks]
+    if not present or not kinds:
+        return []
+    counts = Counter(kind_of.values())
+    lines = [
+        "### Ek çekimi: kök türüne göre hata oranı",
+        "",
+        "Hücre: o türden köklerle kurulan maddelerde yanlış yanıt yüzdesi.",
+        "",
+        "| Model | " + " | ".join(f"{k} (n={counts[k]})" for k in kinds) + " |",
+        "|---|" + "---|" * len(kinds),
+    ]
+    for m in sorted(present, key=rank_key("ekler")):
+        scores = m.tasks["ekler"]["item_scores"]
+        cells = []
+        for kind in kinds:
+            ids = [i for i in scores if kind_of.get(i) == kind]
+            cells.append(pct(sum(scores[i] == 0 for i in ids) / len(ids)) if ids else "—")
+        lines.append(f"| {m.name} | " + " | ".join(cells) + " |")
+    return [*lines, ""]
+
+
 def cost_table(models: list[Model]) -> list[str]:
     lines = [
         "### Düşünme maliyeti",
@@ -450,6 +477,58 @@ def thresholds_chart(models: list[Model], theme: Theme, out: Path):
     svg.save(out / f"esik-{theme.name}.svg")
 
 
+KIND_ORDER = (
+    ("yumuşamayan", "Yumuşamayan"),
+    ("ünlüyle biten", "Ünlüyle biten"),
+    ("ünlü düşmesi", "Ünlü düşmesi"),
+    ("yumuşayan", "Yumuşayan"),
+    ("ikizleşen", "İkizleşen"),
+    ("alıntı", "Alıntı (ince uyum)"),
+)
+
+
+def kinds_chart(models: list[Model], theme: Theme, out: Path):
+    """Morphology accuracy by root kind: one row per model, one panel per kind."""
+    rows = sorted([m for m in models if "ekler" in m.tasks], key=rank_key("ekler"))
+    if not rows:
+        return
+    data = [json.loads(line) for line in (DATA / "ekler.jsonl").open(encoding="utf-8")]
+    kind_of = {r["id"]: r["kind"] for r in data if "kind" in r}
+    left = max(CHAR * len(m.name) for m in rows) + 40
+    gap, top, row = 18, 118, 30
+    pw = (WIDTH - left - 24 - gap * (len(KIND_ORDER) - 1)) / len(KIND_ORDER)
+    bottom = top + row * len(rows)
+    title = "Ek çekimi: kök türüne göre doğruluk"
+    subtitle = (
+        "Her türden 11 madde; nokta doğruluk, çizgi %95 Wilson aralığı. Alıntı kökler "
+        "(saat, kabul, rol) kalın ünlülü olsa da ince ünlülü ek alır."
+    )
+    svg = Svg(theme, bottom + 56, title, subtitle)
+    svg.header(title, subtitle)
+    svg.legend(list(zip(theme.series[:2], KINDS, strict=True)), 84)
+    for i, m in enumerate(rows):
+        svg.text(left - 14, top + row * i + row / 2 + 4, m.name, anchor="end")
+    for j, (kind, label) in enumerate(KIND_ORDER):
+        x0 = left + j * (pw + gap)
+        svg.text(x0, top - 10, label, size=12, weight=600)
+        for value in (0, 50, 100):
+            x = x0 + pw * value / 100
+            svg.line(x, top, x, bottom, theme.axis if value == 0 else theme.grid)
+            svg.text(x, bottom + 16, str(value), size=10, color=theme.ink2, anchor="middle")
+        for i, m in enumerate(rows):
+            scores = m.tasks["ekler"]["item_scores"]
+            ids = [k for k in scores if kind_of.get(k) == kind]
+            if not ids:
+                continue
+            right = sum(scores[k] == 1 for k in ids)
+            lo, hi = wilson(right, len(ids))
+            y = top + row * i + row / 2
+            color = theme.series[0 if m.local else 1]
+            svg.line(x0 + pw * lo, y, x0 + pw * hi, y, color, 2, "round")
+            svg.dot(x0 + pw * right / len(ids), y, color)
+    svg.save(out / f"kok-turu-{theme.name}.svg")
+
+
 def main(argv: list[str]) -> int:
     if len(argv) != 2:
         print(__doc__.strip().splitlines()[2], file=sys.stderr)
@@ -464,6 +543,7 @@ def main(argv: list[str]) -> int:
         *chance_table(),
         *pairs_table(models),
         *rules_table(models),
+        *kinds_table(models),
         *cost_table(models),
     ]
     print("\n".join(lines))
@@ -471,6 +551,7 @@ def main(argv: list[str]) -> int:
         for task in TASKS:
             curves(models, task, theme, out)
         thresholds_chart(models, theme, out)
+        kinds_chart(models, theme, out)
     print(f"<!-- {out}: grafikler yazıldı -->")
     return 0
 

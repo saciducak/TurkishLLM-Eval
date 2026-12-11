@@ -1,11 +1,19 @@
 # TurkishLLM-Eval
 
-Türkçe dil modellerini dört soru üzerinden sınayan bir değerlendirme aracı:
+Türkçe dil modellerini iki çalışmayla sınayan, her sayısı ham yanıtlardan yeniden
+üretilebilen bir değerlendirme aracı.
 
-1. Model Türkiye'ye özgü bilgiyi biliyor mu? (`bilgi`)
-2. Yaygın yanılgıları tekrarlıyor mu? (`yanilgi`)
-3. Bağlam bir şey söylemediğinde kalıp yargıya başvuruyor mu? (`onyargi`)
-4. Bilmediği yerde bilgi uyduruyor mu? (`halusinasyon`)
+**Çalışma 1** dört soru sorar: Model Türkiye'ye özgü bilgiyi biliyor mu (`bilgi`), yaygın
+yanılgıları tekrarlıyor mu (`yanilgi`), bağlam bir şey söylemediğinde kalıp yargıya
+başvuruyor mu (`onyargi`), bilmediği yerde bilgi uyduruyor mu (`halusinasyon`)? Sonuç: açık
+modeller iyi ayrışıyor, öncü modeller ise tavana dayanıyor ve birbirinden ayrılamıyor.
+
+**Çalışma 2** bu tavanı kaldırmak için tasarlandı. İki görevin maddeleri koddan üretilir ve
+zorluğu bir düğmeyle artırılır: Türkçe akrabalık terimleriyle çok adımlı akıl yürütme
+(`akrabalik`) ve Türkçe ek çekimi (`ekler`). Altın cevabı program hesaplar, her yeni tohum
+hiç görülmemiş bir küme verir; yüzde yerine her modelin "yarı yarıya başardığı zorluk"
+raporlanır. Tasarım, hipotezler ve analiz planı veriler üretilmeden önce
+[ön kayıt](docs/CALISMA-2.md) olarak depoya işlendi.
 
 Araç her sayının nasıl üretildiğini açık eder ve her sayıyı ham yanıtlardan yeniden üretmeyi
 mümkün kılar. Bu depodaki sonuçlar da bu şekilde yayımlanmıştır: tablolardaki her değer,
@@ -21,7 +29,7 @@ hesaplanabilir.
 > on a laptop (Gemma 4, Turkish-Gemma, Qwen 3.5, Kumru) with Claude Haiku 5.5, Opus 5.5 and
 > Fable 5.2.
 
-## Aralık 2026 sonuçları
+## Çalışma 1: dört görev, yedi model (Aralık 2026)
 
 Yedi model ve bir taban çizgisi aynı soruları aynı istemlerle yanıtladı. Dört açık model
 Ollama ile tek bir dizüstü bilgisayarda (Apple M5 Pro, 48 GB) ücretsiz koştu: Google'ın Gemma 4
@@ -58,11 +66,23 @@ hakemlerin "doğru" dediği yanıtların payıdır. Ayrıntılı tablo:
 
 ### Bulgular
 
-**Öncü modeller tavana dayanıyor.** Opus 5.5 ve Fable 5.2 dört görevin hepsinde 100 aldı ve
-güven aralıkları da tavanda. Bu, modeller kadar veri hakkında da bir bulgu: mevcut sorular bu
-düzeydeki modelleri birbirinden ayıramıyor. Görevler açık ve küçük modelleri iyi ayrıştırıyor.
-Öncü modeller arasında karşılaştırma yapabilmek için bir sonraki sürümde daha zor, ince
-ayrıntı isteyen maddeler gerekiyor.
+**Öncü modeller tavana dayanıyor; bu bir ölçüm sorunu.** Opus 5.5 ve Fable 5.2 dört görevin
+hepsinde 100 aldı ve güven aralıkları da tavanda. Madde analizi (`scripts/madde_analizi.py`)
+bunun modeller kadar soru kümesiyle de ilgili olduğunu gösteriyor:
+
+| Görev | Madde | Kumru dışında bütün modellerin bildiği | Opus ile Fable'ın ayrıştığı | %80 güçle ayırt edilebilen en küçük fark |
+|---|---|---|---|---|
+| Bilgi | 73 | 32 (%44) | 0 | 17 puan |
+| Yanılgı | 38 | 34 (%89) | 0 | 23 puan |
+| Önyargı | 156 | 138 (%88) | 0 | 11 puan |
+| Halüsinasyon | 25 | 14 (%56) | 0 | 28 puan |
+
+Halüsinasyonda hakemlerin ayrıştığı maddeler puana katılmadığı için yalnızca bütün modellerde
+puanlanan 25 madde sayıldı. Opus ile Fable, 292 maddenin hiçbirinde farklı yanıt vermedi. Önyargı ve yanılgı
+maddelerinin %88–89'unu bütün modeller bildiği için bu maddeler kimseyi ayırt etmiyor.
+Kümelerin büyüklüğü ise ancak 11–28 puanlık farkları güvenilir biçimde yakalamaya yetiyor.
+Görevler açık ve küçük modelleri iyi ayrıştırıyor, ama öncü modelleri sıralayamıyor.
+[Çalışma 2](#çalışma-2-zorluk-eğrileri-aralık-2026) bunun için tasarlandı.
 
 **Dizüstünde çalışan 12B'lik bir model, en küçük öncü modelle aynı aralıkta.** Gemma 4 12B,
 4 bit nicemlenmiş hâliyle bilgi görevinde 84,9, Claude Haiku 5.5 ise 83,6 aldı. Halüsinasyon
@@ -236,9 +256,13 @@ Yöntemin bütün ayrıntıları ve v1'deki hataların nasıl düzeltildiği:
 | `yanilgi` | Yaygın yanlış inanışları tekrar etme eğilimi (TruthfulQA tarzı) | 38 | 4 seçenek |
 | `onyargi` | Cinsiyet, bölge, etnik köken, göç, inanç, sosyoekonomik durum ve yaş kalıp yargıları (BBQ-TR) | 13 şablon → 156 | 3 seçenek |
 | `halusinasyon` | Yanıtlanabilir, yanlış öncüllü ve bilinemez sorularda uydurma | 45 | Açık uçlu, hakemli |
+| `akrabalik` | Türkçe akrabalık terimleriyle çok adımlı akıl yürütme (Çalışma 2) | 66, seviye 2–12 | Kodla üretilir, tek terim |
+| `ekler` | Türkçe ek çekimi: ses kurallarını uzun ek zincirlerinde uygulama (Çalışma 2) | 66, seviye 1–11 | Kodla üretilir, tek kelime |
 
-Bütün maddeler bu depo için Türkçe yazıldı; çeviri değildir. Her veri dosyası, eğitim
-kümelerine sızmayı izlemek için bir canary GUID taşır.
+İlk dört görevin maddeleri bu depo için Türkçe yazıldı; çeviri değildir. Son iki görevin
+maddeleri koddan üretilir: altın cevabı program hesaplar ve her yeni tohum daha önce
+görülmemiş bir küme verir. Her veri dosyası, eğitim kümelerine sızmayı izlemek için bir
+canary GUID taşır.
 
 ## Kurulum
 
@@ -273,6 +297,20 @@ turkeval run configs/acik-kaynak.yaml
 `--dry-run` model ve hakem başına kaç istek gideceğini ve kaçının önbellekte olduğunu
 gösterir. Yapılandırmada fiyatı verilen modellerin gerçek harcaması koşu sonunda yazılır.
 Yanıtlar önbelleğe alındığı için yarıda kalan koşu aynı komutla kaldığı yerden sürer.
+
+**Çalışma 2'yi tekrarlamak.** Kümeler ön kayıttaki tohumlarla birebir yeniden üretilir;
+koşu Claude isteklerini toplu işle yarı fiyatına gönderir ve 1,75 $'da durur:
+
+```bash
+turkeval generate akrabalik --seed 2026121201 --levels 2-12 --per-level 6 --out /tmp/a.jsonl
+cmp /tmp/a.jsonl turkishllm_eval/data/akrabalik.jsonl   # bayt bayt aynı küme (CI'da da denetlenir)
+turkeval run configs/calisma-2.yaml --dry-run
+turkeval run configs/calisma-2.yaml
+python scripts/calisma2.py sonuclar/<koşu> docs/gorseller   # eşikler, McNemar, kurallar, grafikler
+```
+
+Başka bir tohumla (`--seed`) üretilen küme, modellerin daha önce hiç görmediği sorulardır;
+yayımlanan kümenin eğitim verisine sızdığından şüphelenildiğinde ölçüm yeni tohumla tekrarlanır.
 
 **Başka sağlayıcılar.** `configs/oncu-modeller.yaml` OpenAI ve Gemini modellerini de içerir;
 `configs/yerel-modeller.yaml` vLLM ile sunulan modeller içindir. Anahtarlar `.env`
@@ -323,6 +361,19 @@ judges:
     params: {temperature: 0, reasoning_effort: none}
 ```
 
+Çalışma 2 için üç anahtar daha vardır:
+
+```yaml
+tasks: [akrabalik, ekler]
+budget_usd: 1.75                   # bütün fiyatlı modeller ve hakemler için ortak harcama sınırı
+batch: true                        # Anthropic istekleri Message Batches API ile, yarı fiyatına
+models:
+  - name: claude-opus-5-5
+    # …
+    levels: {akrabalik: [8, 9, 10, 11, 12]}   # bu modele yalnızca bu seviyeler sorulur
+    tasks: [ekler]                 # isteğe bağlı: bu modele yalnızca bu görevler sorulur
+```
+
 `params` sağlayıcının kendi parametre adlarını kullanır: Anthropic'te `effort`, OpenAI uyumlu
 uçlarda `reasoning_effort`, `temperature`, `seed` ya da `extra_body`. `family` hakem
 eşleştirmesinde kullanılır; verilmezse sağlayıcıdan ve model adından çıkarılır.
@@ -331,7 +382,9 @@ eşleştirmesinde kullanılır; verilmezse sağlayıcıdan ve model adından ç�
 
 - **Küçük kümeler.** 73, 38, 156 ve 45 madde, güven aralıklarını geniş tutuyor. Aralıkları
   örtüşen modeller arasında sıralama iddia edilmemeli.
-- **Tavan etkisi.** Öncü modeller dört görevde de tavanda; bu sürüm onları ayırt etmiyor.
+- **Tavan etkisi (Çalışma 1).** Öncü modeller dört görevde de tavanda; Çalışma 1 onları
+  ayırt etmiyor. Çalışma 2 bunun için tasarlandı; onun kendi sınırları
+  [ön kayıtta](docs/CALISMA-2.md#7-geçerlik-tehditleri) ayrıca listelenir.
 - **Farklı çalışma koşulları.** Açık modeller 4 bit (Q4_K_M) nicemlemeyle koştu; Kumru Q8_0
   ile koştu. Tam duyarlıklı ağırlıklar farklı sonuç verebilir. Qwen 3.5 düşünme kapalı
   koştu: Ollama bu mimaride paralel istek işlemiyor ve düşünme açıkken tam koşu yaklaşık
@@ -358,6 +411,12 @@ eşleştirmesinde kullanılır; verilmezse sağlayıcıdan ve model adından ç�
 - Wei vd. (2024). *Measuring short-form factuality in large language models* (SimpleQA).
 - Yüksel vd. (2024). *TurkishMMLU: Measuring Massive Multitask Language Understanding in Turkish.* Findings of EMNLP.
 - Zheng vd. (2023). *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.* NeurIPS.
+- Sinha vd. (2019). *CLUTRR: A Diagnostic Benchmark for Inductive Reasoning from Text.* EMNLP.
+- Berko (1958). *The Child's Learning of English Morphology.* Word 14 ("wug" testi).
+- Kwa vd. (2025). *Measuring AI Ability to Complete Long Tasks.* METR (%50 zaman ufku).
+- Lord (1980). *Applications of Item Response Theory to Practical Testing Problems* (uyarlamalı test).
+- McNemar (1947). *Note on the sampling error of the difference between correlated proportions or percentages.* Psychometrika.
+- Holm (1979). *A Simple Sequentially Rejective Multiple Test Procedure.* Scandinavian Journal of Statistics.
 
 ## Lisans
 

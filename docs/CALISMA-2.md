@@ -20,7 +20,9 @@ dayanmıştır. Madde analizi (`scripts/madde_analizi.py`) ikinci okumayı deste
 | Önyargı | 156 | 138 (%88) | 0 | 11 puan |
 | Halüsinasyon | 25 | 14 (%56) | 0 | 28 puan |
 
-Opus 5.5 ile Fable 5.2 dört görevin hiçbirinde tek bir maddede bile farklı yanıt vermedi.
+Halüsinasyonda yalnızca bütün modellerde puanlanan (hakemlerin ayrışmadığı) 25 madde
+sayıldı. Opus 5.5 ile Fable 5.2 dört görevin hiçbirinde tek bir maddede bile farklı yanıt
+vermedi.
 Maddelerin çoğu hiçbir modeli ayırt etmiyor. Madde sayıları ise ancak 11–28 puanlık
 farkları güvenilir biçimde yakalayabiliyor. Tavandaki iki model arasında böyle bir fark
 olamayacağı için Çalışma 1 en iyi modelleri sıralayamaz. Durağan soru kümelerinin bir
@@ -273,4 +275,12 @@ Pilottan sonra yapılan değişiklikler:
 
 ## 8. Ön kayıttan sapmalar
 
-(Ana koşudan sonra doldurulacak.)
+**Belge işlendikten sonra, sonuçlar görülmeden önce** (tasarımı değiştirmeyen düzeltmeler):
+
+- Sıralama tablosundaki seviye sütunları ilk modelden alınıyordu; yalnızca 8–12. seviyeleri
+  yanıtlayan bir model başa geçtiğinde öbür modellerin kolay seviyeleri tablodan düşüyordu.
+  Sütunlar artık bütün modellerin seviyelerinden kuruluyor (`d891226`).
+- Bölüm 1'deki tabloda halüsinasyon için neden 25 madde sayıldığı açıklandı.
+- Analiz betiğine bölüm 5'te sözü geçen kök türü tablosu eklendi.
+
+**Sonuçlar görüldükten sonra:** (ana koşudan sonra doldurulacak.)
