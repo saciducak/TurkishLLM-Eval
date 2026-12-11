@@ -80,3 +80,24 @@ def test_jsonl_lines_are_valid():
 def test_shipped_configs_load(path):
     cfg = load_config(path)
     assert cfg.models
+
+
+@pytest.mark.parametrize("task", ["akrabalik", "ekler"])
+def test_generated_sets_are_reproduced_from_their_header(task, tmp_path):
+    """The committed study 2 sets are exactly what their recorded generator call writes."""
+    import argparse
+
+    from turkishllm_eval.cli import cmd_generate
+
+    path = DATA_DIR / f"{task}.jsonl"
+    params = json.loads(path.read_text(encoding="utf-8").splitlines()[0])["generator"]
+    out = tmp_path / f"{task}.jsonl"
+    args = argparse.Namespace(
+        task=params["task"],
+        seed=params["seed"],
+        levels=params["levels"],
+        per_level=params["per_level"],
+        out=str(out),
+    )
+    assert cmd_generate(args) == 0
+    assert out.read_bytes() == path.read_bytes()

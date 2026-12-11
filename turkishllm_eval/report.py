@@ -32,14 +32,17 @@ def _generated_section(results: dict[str, Any], order: list[str]) -> list[str]:
         scored = [n for n in order if _task(results[n], task) is not None]
         if not scored:
             continue
-        levels = list(_task(results[scored[0]], task)["by_level"])
+        # Every level any model was asked: a model given only some levels must not hide
+        # the others' columns.
+        levels = sorted({lv for n in scored for lv in _task(results[n], task)["by_level"]}, key=int)
         lines += [
             "",
             f"## {GENERATED_LABELS[task]}",
             "",
             "Eşik: modelin doğruluğunun %50'ye indiği seviye (lojistik eğri, %95 bootstrap "
-            'aralığı). ">9", modelin en zor seviyede bile %50\'nin üstünde kaldığını gösterir. '
-            "Seviye sütunları o seviyedeki doğruluktur (%).",
+            f'aralığı). ">{levels[-1]}", modelin sorulan en zor seviyede bile %50\'nin üstünde '
+            "kaldığını gösterir. Seviye sütunları o seviyedeki doğruluktur (%); "
+            '"—" o seviyenin modele sorulmadığını gösterir.',
             "",
             "| Model | Eşik | Doğruluk | "
             + " | ".join(f"S{lv}" for lv in levels)

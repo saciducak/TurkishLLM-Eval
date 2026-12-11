@@ -282,9 +282,16 @@ def test_level_selection_asks_a_model_only_those_levels(tmp_path, spec, patch_cl
     gold = generated_gold()
     behaviours, registry = patch_clients
     behaviours["secici"] = lambda r: f"Cevap: {gold[r.prompt]}"
+    behaviours["hepsi"] = lambda r: "Cevap: kitap"
     model = dataclasses.replace(spec("secici"), levels={"ekler": (2, 3)})
-    cfg = config(tmp_path, [model], tasks=("ekler",))
+    cfg = config(tmp_path, [model, spec("hepsi")], tasks=("ekler",))
     run_dir = asyncio.run(runner.run(cfg, log=quiet))
+    # The selective model ranks first; its levels must not hide the other model's columns.
+    board = (run_dir / "leaderboard.md").read_text()
+    header = next(line for line in board.splitlines() if line.startswith("| Model | Eşik"))
+    assert "| S1 |" in header and "| S11 |" in header
+    row = next(line for line in board.splitlines() if line.startswith("| secici |"))
+    assert row.split(" | ")[3] == "—"  # S1 was not asked
     scored = json.loads((run_dir / "summary.json").read_text())["secici"]["tasks"]["ekler"]
     assert set(scored["by_level"]) == {"2", "3"}
     assert scored["accuracy"]["value"] == 1.0
