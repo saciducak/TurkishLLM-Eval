@@ -1,5 +1,5 @@
-"""Command line: ``turkeval run | report | compare | tasks | models | label-sheet |
-judge-agreement``."""
+"""Command line: ``turkeval run | report | verify | compare | tasks | models |
+label-sheet | judge-agreement``."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ from .judge import LABELS
 from .providers import PRESETS, FatalProviderError, list_models
 from .report import render_comparison, render_leaderboard
 from .stats import cohen_kappa
+from .verify import VerificationError, verify
 
 
 def load_env_file(path: Path) -> None:
@@ -74,6 +75,24 @@ def cmd_report(args: argparse.Namespace) -> int:
     text = render_leaderboard(summary, info)
     (Path(args.run_dir) / "leaderboard.md").write_text(text, encoding="utf-8")
     print(text)
+    return 0
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    results = verify(Path(args.run_dir))
+    mismatched = 0
+    for model, task, differences in results:
+        if differences:
+            mismatched += 1
+            print(f"{model} · {task}: FARKLI — {', '.join(differences[:6])}")
+        else:
+            print(f"{model} · {task}: eşleşti")
+    if mismatched:
+        print(f"\n{mismatched} / {len(results)} görev kaydedilen skorla eşleşmedi.")
+        return 1
+    print(
+        f"\n{len(results)} model–görev skorunun hepsi ham yanıtlardan yeniden hesaplandı, eşleşti."
+    )
     return 0
 
 
@@ -198,6 +217,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("run_dir")
     p.set_defaults(func=cmd_report)
 
+    p = sub.add_parser("verify", help="skorları ham yanıtlardan, model çağırmadan yeniden hesapla")
+    p.add_argument("run_dir")
+    p.set_defaults(func=cmd_verify)
+
     p = sub.add_parser("compare", help="iki modeli eşli bootstrap ile karşılaştır")
     p.add_argument("run_dir")
     p.add_argument("first")
@@ -230,7 +253,7 @@ def main(argv: list[str] | None = None) -> int:
     load_env_file(Path(".env"))
     try:
         return args.func(args)
-    except (ConfigError, FatalProviderError, FileNotFoundError, KeyError) as exc:
+    except (ConfigError, FatalProviderError, VerificationError, FileNotFoundError, KeyError) as exc:
         print(f"hata: {exc}", file=sys.stderr)
         return 2
 

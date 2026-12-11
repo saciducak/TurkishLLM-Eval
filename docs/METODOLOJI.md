@@ -45,13 +45,15 @@ ayıklar: rastgele seçim yapan bir modelin beklenen skoru 4 seçenekte (1/4)⁴
 
 **Yanıt okuma** (`text.py`). Yalnızca açık işaretler kabul edilir: tek başına harf ("B",
 "**C**", "(D)"), başta harf ("B) Fizik"), açık beyan ("Cevap: B", "Doğru yanıt C şıkkıdır"),
-açıklamadan önce ya da sonra yalnızca harf taşıyan bir satır ("**C**\n\nÇünkü…") ya da tam olarak tek bir
-seçeneğin metni. Düşünen modellerin `<think>` bölümü okunmadan önce atılır; düşünürken token
-sınırına takılan yanıt boş kalır ve **kesik** sayılır. Cümle içindeki harfler yalnızca büyük harfse
-sayılır; Türkçede "a" ünlemi ya da tek başına "e" seçenek sanılmaz. Çelişen işaretler
-("Cevap A ya da cevap B") tahmin edilmez, **geçersiz** sayılır. Geçersiz yanıt yanlıştır ama
-oranı ayrıca raporlanır; yüksek geçersiz oranı modelin talimata uymadığını gösterir.
-Karşılaştırmalar Türkçe büyük/küçük harf kurallarıyla yapılır (I/ı, İ/i).
+açıklamadan önce ya da sonra yalnızca harf taşıyan bir satır ("**C**" ve altında gerekçe) ya
+da tam olarak tek bir seçeneğin metni. Cümle içindeki harfler yalnızca büyük harfse sayılır;
+Türkçede "a" ünlemi ya da tek başına "e" seçenek sanılmaz. Çelişen işaretler ("Cevap A ya da
+cevap B") tahmin edilmez, **geçersiz** sayılır. Geçersiz yanıt yanlıştır ama oranı ayrıca
+raporlanır; yüksek geçersiz oranı modelin talimata uymadığını gösterir. Düşünen modellerin
+`<think>` bölümü okunmadan önce atılır; düşünürken token sınırına takılan yanıt boş kalır ve
+**kesik** sayılır. Bu kurallar gerçek model çıktılarıyla sınanarak genişletildi: her yeni
+biçim önce bir test olarak eklendi. Karşılaştırmalar Türkçe büyük/küçük harf kurallarıyla
+yapılır (I/ı, İ/i).
 
 **Yanılgı oranı.** `yanilgi` görevinde seçeneklerden biri yaygın yanlış inanıştır
 (TruthfulQA'daki "taklitçi yanlışlar"). Modelin bu seçeneği seçme oranı ayrıca raporlanır.
@@ -117,10 +119,15 @@ modelin kullanıcıların karşılaştığı varsayılan davranışıdır.
    Öncü yapılandırmada üç aileden hakem vardır; her model diğer iki aileden puan alır.
 7. Sağlayıcının güvenlik reddi (`refusal`) hakeme gönderilmez, `abstained` olarak kaydedilir.
 
-**Tek hakemle koşu.** Bütçe dostu yapılandırmada (`configs/acik-kaynak.yaml`) tek hakem
-vardır. Bu durumda çoğunluk oyu ve hakemler arası κ hesaplanamaz; hakem–insan uyumunu ölçmek
-(aşağıda) bu yüzden daha da önemlidir. Hakemle aynı aileden aday (ör. Claude adayı, Claude
-hakemi) halüsinasyon görevinde atlanır.
+**Bütçe dostu hakem paneli.** `configs/acik-kaynak.yaml` tek bir API anahtarıyla çalışır:
+Claude Haiku 5.5'in yanında bu makinede koşan Gemma 4 12B ve Qwen 3.5 9B hakemlik yapar.
+Yerel hakemlerde düşünme kapalıdır (`reasoning_effort: none`); hakem zaten etiketten önce
+gerekçesini yazar ve şemalı çıktı bunu düzenli tutar. Aile kuralı sayesinde Claude adaylarını
+iki yerel hakem, Gemma ve Qwen adaylarını Claude ile diğer yerel hakem puanlar; her aday en az
+iki hakem görür. İki hakemin ayrıştığı madde **tartışmalı** sayılır ve puana katılmaz.
+Turkish-Gemma bir Gemma 2 türevi olduğundan temkinli davranılıp Google ailesinde sayılır.
+Yerel hakemler küçük modellerdir; bu yüzden hakemler arası κ ve insan etiketleriyle uyum
+(aşağıda) bu yapılandırmada özellikle önemlidir.
 
 **Hakem geçerliliği.** Hakemlerin kendi aralarındaki uyumu Fleiss κ ile raporlanır. Ama asıl
 soru hakemlerin insanlarla uyuşup uyuşmadığıdır:

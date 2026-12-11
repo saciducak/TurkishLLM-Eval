@@ -142,3 +142,29 @@ def test_breaker_only_trips_before_any_success():
     fresh.record(RuntimeError("a"))
     with pytest.raises(FatalProviderError):
         fresh.record(RuntimeError("b"))
+
+
+def test_saved_run_recomputes_exactly_and_tampering_is_caught(tmp_path, spec, patch_clients):
+    from turkishllm_eval.verify import VerificationError, verify
+
+    behaviours, _ = patch_clients
+    behaviours.update({"kahin": oracle(gold_texts()), "hakem": constant_judge("correct")})
+    cfg = config(tmp_path, [spec("kahin", family="a")], [spec("hakem", family="b")], limit=6)
+    run_dir = asyncio.run(runner.run(cfg, log=quiet))
+
+    results = verify(run_dir)
+    assert {task for _, task, _ in results} == {"bilgi", "yanilgi", "onyargi", "halusinasyon"}
+    assert all(not differences for *_, differences in results)
+
+    path = run_dir / "responses" / "kahin" / "bilgi.jsonl"
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    rows[0]["response"] = "Bilmiyorum"
+    path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n")
+    changed = {task: d for _, task, d in verify(run_dir)}
+    assert "accuracy.value" in changed["bilgi"]
+    assert changed["yanilgi"] == []
+
+    rows[0]["prompt"] += " (değiştirildi)"
+    path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n")
+    with pytest.raises(VerificationError):
+        verify(run_dir)
