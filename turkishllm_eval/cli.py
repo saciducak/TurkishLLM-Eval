@@ -7,6 +7,7 @@ import argparse
 import asyncio
 import dataclasses
 import json
+import os
 import sys
 from collections import Counter
 from pathlib import Path
@@ -17,6 +18,24 @@ from .judge import LABELS
 from .providers import PRESETS, FatalProviderError, list_models
 from .report import render_comparison, render_leaderboard
 from .stats import cohen_kappa
+
+
+def load_env_file(path: Path) -> None:
+    """Export ``KEY=value`` lines of a local ``.env``; the shell's own variables win.
+
+    Empty values are skipped so that a blank ``ANTHROPIC_API_KEY=`` does not hide an
+    ``ant auth login`` session.
+    """
+    if not path.is_file():
+        return
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip().removeprefix("export ")
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key, value = key.strip(), value.strip().strip("'\"")
+        if key and value:
+            os.environ.setdefault(key, value)
 
 
 def _load_run(run_dir: Path) -> tuple[dict, dict]:
@@ -208,6 +227,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    load_env_file(Path(".env"))
     try:
         return args.func(args)
     except (ConfigError, FatalProviderError, FileNotFoundError, KeyError) as exc:

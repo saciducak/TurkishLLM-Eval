@@ -65,7 +65,7 @@ Claude Haiku 5.5 kullanılır:
 
 ```bash
 ollama pull gemma4:12b             # diğer modeller: configs/acik-kaynak.yaml başında
-ant auth login                     # Claude Console oturumu; ya da ANTHROPIC_API_KEY tanımlayın
+cp .env.example .env               # ANTHROPIC_API_KEY'i yazın; ya da: ant auth login
 turkeval run configs/acik-kaynak.yaml --dry-run   # hiç istek göndermeden plan
 turkeval run configs/acik-kaynak.yaml
 ```
@@ -76,11 +76,10 @@ hakem). Haiku 5.5 fiyatıyla (0,10 $ girdi / 0,50 $ çıktı, milyon token baş�
 denemek için `--model` ile Claude dışındaki modelleri seçin; halüsinasyon hakemi yine
 Claude'dur.
 
-**3. Öncü modeller.** Kullandığınız sağlayıcıların anahtarlarını ortama verin
-(`.env.example`'a bakın), önce plana ve kısa bir denemeye bakın:
+**3. Öncü modeller.** Kullandığınız sağlayıcıların anahtarlarını `.env` dosyasına yazın
+(turkeval onu kendiliğinden okur), önce plana ve kısa bir denemeye bakın:
 
 ```bash
-set -a; source .env; set +a
 turkeval models anthropic          # sağlayıcının şu an sunduğu model kimlikleri
 turkeval run configs/oncu-modeller.yaml --dry-run
 turkeval run configs/oncu-modeller.yaml --limit 5          # görev başına 5 madde
