@@ -312,6 +312,44 @@ def cost_table(models: list[Model]) -> list[str]:
     return [*lines, ""]
 
 
+def truncation_table(models: list[Model]) -> list[str]:
+    """Exploratory, not preregistered: does the token limit explain a model's score?
+
+    Accuracy among the answers that finished is an optimistic bound for the truncated
+    ones, because the easier items are the ones that tend to finish.
+    """
+    rows = []
+    for task, label in TASKS.items():
+        for m in [m for m in models if task in m.records]:
+            recs = [r for r in m.records[task] if "response" in r]
+            cut = [r for r in recs if r.get("finish") == "length"]
+            if not cut:
+                continue
+            done = [r for r in recs if r.get("finish") != "length"]
+            right = sum(r["correct"] for r in done)
+            lo, hi = wilson(right, len(done)) if done else (None, None)
+            last = max((r["level"] for r in done), default=None)
+            rows.append(
+                f"| {m.name} | {label} | {len(cut)}/{len(recs)} | "
+                f"{right}/{len(done)} · %{pct(right / len(done) if done else None)} "
+                f"<sub>{pct(lo)}–{pct(hi)}</sub> | {'—' if last is None else f'S{last}'} |"
+            )
+    if not rows:
+        return []
+    return [
+        "### Token sınırı: kesilmeyen yanıtlarda doğruluk (keşfedici)",
+        "",
+        "Ön kayıtta yoktur. Kesilen yanıtlar yanlış sayılır; bu tablo, kesilmeyen yanıtların "
+        "doğruluğunu gösterir. Kolay maddeler daha sık tamamlandığı için bu oran, kesilen "
+        "maddelerde beklenecek doğruluğun iyimser bir üst tahminidir.",
+        "",
+        "| Model | Görev | Kesilen | Kesilmeyenlerde doğru | Tamamlanan en zor seviye |",
+        "|---|---|---|---|---|",
+        *rows,
+        "",
+    ]
+
+
 # ---------------------------------------------------------------- charts
 
 
@@ -546,6 +584,7 @@ def main(argv: list[str]) -> int:
         *rules_table(models),
         *kinds_table(models),
         *cost_table(models),
+        *truncation_table(models),
     ]
     print("\n".join(lines))
     for theme in (LIGHT, DARK):
