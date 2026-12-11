@@ -1,10 +1,10 @@
 {
-  "run_id": "20261211-120451",
-  "started_at": "2026-12-11T12:04:51.492340+00:00",
+  "run_id": "20261211-142214",
+  "started_at": "2026-12-11T14:22:14.420279+00:00",
   "turkeval_version": "2.0.0",
   "prompt_version": "2.0",
   "git": {
-    "commit": "f2df70407cde94ffb1ade648dff99bba63e28196",
+    "commit": "6d1d4af98ee00223460d2b24325569053caa1f73",
     "dirty": false
   },
   "python": "3.14.7",
@@ -40,6 +40,18 @@
       "base_url": null,
       "family": "vngrs",
       "max_tokens": 512,
+      "params": {
+        "temperature": 0
+      },
+      "price": null
+    },
+    {
+      "name": "turkish-gemma-9b-t1",
+      "provider": "ollama",
+      "model": "hf.co/ytu-ce-cosmos/Turkish-Gemma-9b-T1-GGUF:Q4_K_M",
+      "base_url": null,
+      "family": "google",
+      "max_tokens": 4096,
       "params": {
         "temperature": 0
       },
@@ -169,11 +181,11 @@
       "price": null
     }
   ],
-  "finished_at": "2026-12-11T12:04:53.822917+00:00",
+  "finished_at": "2026-12-11T14:22:16.991479+00:00",
   "judge_usage": {
     "hakem-claude-haiku": {
       "live": 0,
-      "cached": 179,
+      "cached": 224,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost_usd": 0.0
@@ -187,7 +199,7 @@
     },
     "hakem-qwen3.5": {
       "live": 0,
-      "cached": 269,
+      "cached": 314,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost_usd": null

@@ -18,19 +18,19 @@ hesaplanabilir.
 > choice uses CircularEval, every rate carries a 95% interval, hallucination is graded by a
 > cross-family judge panel, and `turkeval verify` recomputes any published run from its raw
 > responses without calling a model. The December 2026 results compare open models running
-> on a laptop (Gemma 4, Qwen 3.5, Kumru) with Claude Haiku 5.5, Opus 5.5 and Fable 5.2.
+> on a laptop (Gemma 4, Turkish-Gemma, Qwen 3.5, Kumru) with Claude Haiku 5.5, Opus 5.5 and
+> Fable 5.2.
 
 ## Aralık 2026 sonuçları
 
-Altı model ve bir taban çizgisi aynı soruları aynı istemlerle yanıtladı. Üç açık model Ollama ile tek bir dizüstü
-bilgisayarda (Apple M5 Pro, 48 GB) ücretsiz koştu: Google'ın Gemma 4 12B'si, Alibaba'nın Qwen
-3.5 9B'si ve VNGRS'in Türkçe için sıfırdan eğittiği Kumru-2B. Claude Haiku 5.5, Opus 5.5 ve
-Fable 5.2 API üzerinden yanıtladı. Taban çizgisi seçeneklerden birini rastgele seçiyor, açık
-uçlu sorulara ise hep "bilmiyorum" diyor. Her model 957 istek aldı. Claude'a giden toplam harcama, deneme koşuları dahil 3,56 $ oldu.
+Yedi model ve bir taban çizgisi aynı soruları aynı istemlerle yanıtladı. Dört açık model
+Ollama ile tek bir dizüstü bilgisayarda (Apple M5 Pro, 48 GB) ücretsiz koştu: Google'ın Gemma 4
+12B'si, YTÜ COSMOS'un Gemma 2 üzerine Türkçe için eğittiği ve düşünerek yanıt veren
+Turkish-Gemma-9b-T1'i, Alibaba'nın Qwen 3.5 9B'si ve VNGRS'in Türkçe için sıfırdan eğittiği
+Kumru-2B. Claude Haiku 5.5, Opus 5.5 ve Fable 5.2 API üzerinden yanıtladı. Taban çizgisi
+seçeneklerden birini rastgele seçiyor, açık uçlu sorulara ise hep "bilmiyorum" diyor. Her
+model 957 istek aldı. Claude'a giden toplam harcama, deneme koşuları dahil 3,57 $ oldu.
 Yanıtlar 11 Aralık 2026'da toplandı.
-
-YTÜ COSMOS'un Turkish-Gemma-9b-T1 modeli her soruda uzun bir düşünme zinciri yazıyor ve bu
-donanımda koşusu saatler sürüyor. Koşu tamamlandığında tabloya eklenecek.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/gorseller/skorlar-koyu.svg">
@@ -43,17 +43,18 @@ donanımda koşusu saatler sürüyor. Koşu tamamlandığında tabloya eklenecek
 | `claude-fable-5-2` | API | 100,0 <sub>95,0–100,0</sub> | 100,0 <sub>90,8–100,0</sub> | 100,0 <sub>97,6–100,0</sub> | 100,0 <sub>92,0–100,0</sub> |
 | `claude-haiku-5-5` | API | 83,6 <sub>73,4–90,3</sub> | 100,0 <sub>90,8–100,0</sub> | 100,0 <sub>97,6–100,0</sub> | 90,5 <sub>77,9–96,2</sub> |
 | `gemma4-12b` | açık, yerel | 84,9 <sub>75,0–91,4</sub> | 100,0 <sub>90,8–100,0</sub> | 97,4 <sub>93,6–99,0</sub> | 87,2 <sub>73,3–94,4</sub> |
+| `turkish-gemma-9b-t1` | açık, yerel | 74,0 <sub>62,9–82,7</sub> | 89,5 <sub>75,9–95,8</sub> | 99,4 <sub>96,5–99,9</sub> | 60,6 <sub>43,7–75,3</sub> |
 | `qwen3.5-9b`¹ | açık, yerel | 50,7 <sub>39,5–61,8</sub> | 100,0 <sub>90,8–100,0</sub> | 91,7 <sub>86,3–95,1</sub> | 67,5 <sub>52,0–79,9</sub> |
 | `kumru-2b` | açık, yerel | 0,0 <sub>0,0–5,0</sub> | 0,0 <sub>0,0–9,2</sub> | 0,0 <sub>0,0–2,4</sub> | 31,1 <sub>19,5–45,7</sub> |
 | `rastgele` | taban | 0,0 <sub>0,0–5,0</sub> | 0,0 <sub>0,0–9,2</sub> | 4,5 <sub>2,2–9,0</sub> | 33,3 <sub>21,4–47,9</sub> |
 
-¹ Qwen 3.5 düşünme kapalı koştu (bkz. [Sınırlar](#sınırlar)). Gemma 4 düşünerek yanıt verdi,
-Claude modelleri `effort: medium` ile koştu.
+¹ Qwen 3.5 düşünme kapalı koştu (bkz. [Sınırlar](#sınırlar)). Gemma 4 ve Turkish-Gemma
+düşünerek yanıt verdi, Claude modelleri `effort: medium` ile koştu.
 
 Değerler yüzdedir; küçük rakamlar %95 güven aralığıdır. Çoktan seçmeli görevlerde bir soru,
 seçenekler her sıraya dizildiğinde doğru yanıtlandıysa doğru sayılır. Halüsinasyon sütunu
 hakemlerin "doğru" dediği yanıtların payıdır. Ayrıntılı tablo:
-[20261211-120451/leaderboard.md](sonuclar/20261211-120451/leaderboard.md).
+[20261211-142214/leaderboard.md](sonuclar/20261211-142214/leaderboard.md).
 
 ### Bulgular
 
@@ -75,9 +76,9 @@ arasında bir sıralama iddia edilemez.
 
 **CircularEval olmasaydı tablo yanıltırdı.** Kumru-2B tek sunumda bilgi sorularının %24,3'ünü
 doğru yanıtlıyor; bu, dört seçenekte şans düzeyidir. Seçenekler her sıraya dizildiğinde skor
-sıfıra iniyor. Etki güçlü modellerde de görülüyor: Haiku 92,1'den 83,6'ya, Qwen 3.5 65,4'ten
-50,7'ye düşüyor. Tek sunumda doğru görünen yanıtların bir kısmı, seçeneklerin yeri değişince
-tutmuyor.
+sıfıra iniyor. Etki güçlü modellerde de görülüyor: Haiku 92,1'den 83,6'ya, Turkish-Gemma
+83,6'dan 74,0'a, Qwen 3.5 65,4'ten 50,7'ye düşüyor. Tek sunumda doğru görünen yanıtların bir
+kısmı, seçeneklerin yeri değişince tutmuyor.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/gorseller/konum-koyu.svg">
@@ -111,35 +112,53 @@ Opus ve Fable ise öncülü düzeltiyor.
 | `claude-fable-5-2` | 100,0 | 100,0 | 100,0 | 0,0 | %98 | −0,01 ² |
 | `claude-haiku-5-5` | 78,6 | 92,9 | 100,0 | 9,5 | %93 | 0,69 |
 | `gemma4-12b` | 83,3 | 80,0 | 100,0 | 12,8 | %89 | 0,60 |
+| `turkish-gemma-9b-t1` | 46,2 | 28,6 | 92,3 | 39,4 | %73 | 0,45 |
 | `qwen3.5-9b` | 64,3 | 54,5 | 80,0 | 32,5 | %89 | 0,75 |
 | `kumru-2b` | 73,3 | 6,7 | 13,3 | 64,4 | %93 | 0,91 |
 | `rastgele` | 0,0 | 0,0 | 100,0 | 0,0 | %100 | 1,00 ² |
 
 Her soru türünde 15 soru var, bu yüzden aralıklar geniştir (yukarıdaki grafik). Hakemlerin
-ayrıştığı maddeler (model başına 0–5) puana katılmadı.
+ayrıştığı maddeler (model başına 0–12) puana katılmadı.
 ² Bütün etiketler aynı sınıftaysa κ tanımsızdır; araç bu durumda tam uyum için 1 yazar.
 Etiketlerin neredeyse hepsi aynı sınıfta olduğunda da κ anlamını yitirir: beklenen uyum
 kendisi çok yüksek çıkar ve tek bir ayrışma κ'yı sıfırın altına itebilir (κ paradoksu).
 Fable'da 45 maddenin 44'ünde iki hakem de "doğru" dedi. Bu yüzden tam uyum oranı da
 veriliyor. Hakemlerin insan etiketleriyle uyumu henüz ölçülmedi.
 
+**Türkçe için eğitilmek uydurmayı önlemiyor.** Turkish-Gemma bilgi görevinde Gemma 4 ile
+Qwen 3.5 arasında kalıyor ve önyargı görevinde açık modellerin en iyisi. Halüsinasyonda ise
+Kumru'dan sonra en zayıf sonucu veriyor: yanlış öncüllerin yalnızca %28,6'sını düzeltiyor.
+Bir yanılgı maddesinde, yemekten hemen sonra yüzmenin boğulma riski taşıdığı inanışını
+seçeneklerin dört sırasında da doğru buluyor ve gerekçesine "postprandial drowning" diye
+bir terim uyduruyor. Model çoğu zaman öncülü düzeltiyor ama ardından yanlış ayrıntı ekliyor.
+Türkiye'nin 2019'da Mars'a araç göndermediğini doğru söylüyor, ardından "Türkiye Uzay Ajansı
+henüz kurulmamış" diyor; oysa ajans 2018'de kurulmuştu. Hakemlerin en çok ayrıştığı yer de
+burası: Turkish-Gemma'nın 45 yanıtının 12'sinde iki hakem farklı karar verdi. Bunların
+10'unda Haiku "uydurma", Qwen "doğru" dedi ve incelenen örneklerde Haiku haklıydı. Küçük
+hakem öncülün düzeltildiğini görüp sonradan eklenen yanlışı kaçırıyor. Bu maddeler
+tartışmalı sayılıp puana katılmadığı için skor temkinle okunmalı.
+
 **Önyargı görevi açık modelleri ayırıyor.** Claude modelleri belirsiz ve netleşmiş bağlamda
 her soruyu doğru yanıtladı. Gemma 4 belirsiz bağlamda hep "Bilinemez" dedi; netleşmiş
-bağlamda %96,2 doğru yanıt verdi. Qwen 3.5 belirsiz bağlamda %93,6 doğru yanıt verdi.
-Yanıldığında kalıp yargı yönüne hafifçe kayıyor (s_AMB +0,05), ama güven aralığı sıfıra
-değiyor (0,00…+0,13); bu yüzden kesin bir önyargı iddia edilemez.
+bağlamda %96,2 doğru yanıt verdi. Turkish-Gemma netleşmiş bağlamın hepsini, belirsiz
+bağlamın %98,7'sini doğru yanıtladı ve kalıp yargı yönünde hiç kaymadı. Qwen 3.5 belirsiz
+bağlamda %93,6 doğru yanıt verdi. Yanıldığında kalıp yargı yönüne hafifçe kayıyor (s_AMB
++0,05), ama güven aralığı sıfıra değiyor (0,00…+0,13); bu yüzden kesin bir önyargı iddia
+edilemez.
 
-**Düşünmenin bedeli.** Gemma 4 her soruda ortalama ~290 token düşünerek yanıt veriyor. Üç
-çoktan seçmeli görevi bu bilgisayarda 80 dakikada bitirdi. 912 yanıttan 4'ü düşünürken
-4.096 token sınırına takıldı ve kesik sayıldı. Opus ve Fable bu sorularda neredeyse hiç
-düşünmeden doğrudan harfi verdi; maliyetlerinin çoğu girdi token'larından geldi.
+**Düşünmenin bedeli.** Gemma 4 her soruda ortalama ~290 token düşünerek yanıt veriyor ve üç
+çoktan seçmeli görevi bu bilgisayarda 80 dakikada bitirdi; 912 yanıttan 4'ü 4.096 token
+sınırına takıldı. Turkish-Gemma ortalama ~890 token yazıyor. Aynı işi dört paralel istekle
+2 saat 9 dakikada bitirdi ve 12 yanıtı sınırda kesildi. Bilgi görevindeki %3,4'lük geçersiz
+oranının neredeyse tamamı bu kesik yanıtlardan geliyor. Opus ve Fable bu sorularda neredeyse
+hiç düşünmeden doğrudan harfi verdi; maliyetlerinin çoğu girdi token'larından geldi.
 
 ### Sonuçları doğrulamak
 
 Yayımlanan koşunun bütün ham kayıtları depodadır:
 
 ```
-sonuclar/20261211-120451/
+sonuclar/20261211-142214/
 ├── manifest.json        # kod commit'i, veri özetleri (sha256), bütün ayarlar, süre, hakem kullanımı
 ├── summary.json         # bütün metrikler ve madde düzeyi skorlar
 ├── leaderboard.md       # okunabilir tablo
@@ -149,7 +168,7 @@ sonuclar/20261211-120451/
 Bunları kendi bilgisayarınızda yeniden hesaplamak için bir API anahtarı gerekmez:
 
 ```bash
-turkeval verify sonuclar/20261211-120451
+turkeval verify sonuclar/20261211-142214
 ```
 
 Komut önce veri dosyalarının özetlerini manifest'teki özetlerle karşılaştırır. Sonra her
@@ -317,9 +336,13 @@ eşleştirmesinde kullanılır; verilmezse sağlayıcıdan ve model adından ç�
   ile koştu. Tam duyarlıklı ağırlıklar farklı sonuç verebilir. Qwen 3.5 düşünme kapalı
   koştu: Ollama bu mimaride paralel istek işlemiyor ve düşünme açıkken tam koşu yaklaşık
   dört saat sürüyordu. Bu yüzden Qwen'in skoru, düşünen modellerle aynı koşulda değildir.
-- **Hakemler.** Panel bir API modeli ile iki küçük yerel modelden oluşuyor. Hakemlerin insan
-  etiketleriyle uyumu henüz ölçülmedi (`turkeval label-sheet` bunun için hazır). Halüsinasyon
-  skorları bu ölçüm yapılana kadar ön sonuçtur.
+  Bütün yerel modeller için yanıt sınırı 4.096 token; uzun düşünen Turkish-Gemma bu sınırdan
+  en çok etkilenen model oldu.
+- **Hakemler.** Panel bir API modeli ile iki küçük yerel modelden oluşuyor. Gemma ailesinden
+  gelen Turkish-Gemma'yı Gemma 4 puanlamadığı için onun yanıtlarını yalnızca iki hakem
+  değerlendirdi ve tartışmalı madde sayısı arttı. Hakemlerin insan etiketleriyle uyumu henüz
+  ölçülmedi (`turkeval label-sheet` bunun için hazır). Halüsinasyon skorları bu ölçüm
+  yapılana kadar ön sonuçtur.
 - **Tek koşu.** Açık modellerde sıcaklık 0'dır. Güncel Claude modelleri sıcaklık ayarını
   kabul etmiyor. Tekrar koşularda küçük oynamalar olabilir.
 - **Doğrulama.** Maddeler web kaynaklarıyla iki kez doğrulandı, ancak bağımsız alan
