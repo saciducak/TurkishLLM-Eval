@@ -2,6 +2,7 @@
 #
 # - Adaylar bu makinede Ollama ile çalışır; ücret yoktur.
 #     ollama pull hf.co/icecubetr/Kumru-2B-GGUF:Q8_0
+#     ollama create kumru-2b -f configs/ollama/Kumru-2B.Modelfile   # resmî sohbet şablonu
 #     ollama pull hf.co/ytu-ce-cosmos/Turkish-Gemma-9b-T1-GGUF:Q4_K_M
 #     ollama pull gemma4:12b
 #     ollama pull qwen3.5:9b
@@ -18,7 +19,7 @@ exclude_same_family_judges: true
 models:
   - name: kumru-2b
     provider: ollama
-    model: hf.co/icecubetr/Kumru-2B-GGUF:Q8_0
+    model: kumru-2b
     family: vngrs
     max_tokens: 512
     concurrency: 4

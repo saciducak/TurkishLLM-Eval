@@ -1,0 +1,11 @@
+# Kumru-2B'nin topluluk GGUF'u Ollama'ya ChatML şablonuyla geliyor; modelin resmî şablonu
+# (vngrs/Kumru-2B, tokenizer_config.json) Llama-3 başlık biçimidir. Yanlış şablonla model
+# boş yanıt üretir. Kurulum:  ollama create kumru-2b -f configs/ollama/Kumru-2B.Modelfile
+FROM hf.co/icecubetr/Kumru-2B-GGUF:Q8_0
+TEMPLATE """{{- range .Messages }}<|start_header_id|>{{ .Role }}<|end_header_id|>
+
+{{ .Content }}<|eot_id|>{{ end }}<|start_header_id|>assistant<|end_header_id|>
+
+"""
+PARAMETER stop "<|eot_id|>"
+PARAMETER stop "<|start_header_id|>"

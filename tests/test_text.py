@@ -1,5 +1,6 @@
 import pytest
 
+from turkishllm_eval.providers import strip_reasoning
 from turkishllm_eval.text import extract_choice, normalize, tr_lower, tr_upper_first
 
 CHOICES = ["Kimya", "Fizik", "Fizyoloji veya Tıp", "Ekonomi"]
@@ -44,3 +45,9 @@ def test_turkish_case_rules():
     assert tr_upper_first("izmirli öğrenci") == "İzmirli öğrenci"
     assert tr_upper_first("ışık") == "Işık"
     assert normalize("  İSTANBUL, Boğazı!  ") == "istanbul boğazı"
+
+
+def test_inline_reasoning_is_removed_before_reading_the_answer():
+    assert strip_reasoning("<think>A olabilir mi? Hayır, cevap: A değil.</think>\nC") == "C"
+    assert strip_reasoning("<think>uzun düşünce, token sınırı geldi") == ""
+    assert strip_reasoning("B") == "B"

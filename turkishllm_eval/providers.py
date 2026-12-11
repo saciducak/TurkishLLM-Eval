@@ -192,6 +192,15 @@ class AnthropicClient:
         )
 
 
+_THINK = re.compile(r"<think>.*?(?:</think>|$)", re.DOTALL | re.IGNORECASE)
+
+
+def strip_reasoning(text: str) -> str:
+    """Drop inline ``<think>…</think>`` blocks that some open reasoning models return in the
+    answer itself; an unterminated block (cut off by the token limit) leaves no answer."""
+    return _THINK.sub("", text).strip()
+
+
 class OpenAICompatClient:
     def __init__(self, spec: ModelSpec) -> None:
         from openai import AsyncOpenAI
@@ -246,7 +255,7 @@ class OpenAICompatClient:
             finish = "stop"
         usage = response.usage
         return Completion(
-            text=message.content or "",
+            text=strip_reasoning(message.content or ""),
             finish=finish,
             model=response.model,
             input_tokens=usage.prompt_tokens if usage else None,
