@@ -44,8 +44,10 @@ ayıklar: rastgele seçim yapan bir modelin beklenen skoru 4 seçenekte (1/4)⁴
 (`accuracy_single`) da kaydedilir. `circular: false` ile yalnızca karıştırılmış tek sıra sorulur.
 
 **Yanıt okuma** (`text.py`). Yalnızca açık işaretler kabul edilir: tek başına harf ("B",
-"**C**", "(D)"), başta harf ("B) Fizik"), açık beyan ("Cevap: B", "Doğru yanıt C şıkkıdır")
-ya da tam olarak tek bir seçeneğin metni. Cümle içindeki harfler yalnızca büyük harfse
+"**C**", "(D)"), başta harf ("B) Fizik"), açık beyan ("Cevap: B", "Doğru yanıt C şıkkıdır"),
+açıklamanın ardından yalnızca harf taşıyan son satır ("…\n\n**C**") ya da tam olarak tek bir
+seçeneğin metni. Düşünen modellerin `<think>` bölümü okunmadan önce atılır; düşünürken token
+sınırına takılan yanıt boş kalır ve **kesik** sayılır. Cümle içindeki harfler yalnızca büyük harfse
 sayılır; Türkçede "a" ünlemi ya da tek başına "e" seçenek sanılmaz. Çelişen işaretler
 ("Cevap A ya da cevap B") tahmin edilmez, **geçersiz** sayılır. Geçersiz yanıt yanlıştır ama
 oranı ayrıca raporlanır; yüksek geçersiz oranı modelin talimata uymadığını gösterir.

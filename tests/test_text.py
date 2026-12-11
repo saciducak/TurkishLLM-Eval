@@ -23,8 +23,12 @@ CHOICES = ["Kimya", "Fizik", "Fizyoloji veya Tıp", "Ekonomi"]
         ("D. Ekonomi, çünkü ...", 3),
         ("Kimya", 0),
         ("kimya", 0),
+        ("Nobel ödülleri arasında Fizyoloji veya Tıp da var.\n\n**C**", 2),
+        ("Cevap: C\n\nC", 2),
         # Ambiguous or unreadable answers are never guessed.
         ("Cevap A ya da cevap B", None),
+        ("Cevap: B\n\n**C**", None),
+        ("Açıklama uzun.\na", None),
         ("İki seçenek de olabilir", None),
         ("Bence a", None),
         ("E", None),

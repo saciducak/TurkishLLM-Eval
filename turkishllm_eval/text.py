@@ -47,7 +47,8 @@ def extract_choice(response: str, choices: list[str]) -> int | None:
     """Index of the option a free-text answer picks, or ``None`` when it is not clear.
 
     Only explicit signals count: a bare letter, a leading "B)" / "B.", a stated answer
-    ("Cevap: B", "Doğru yanıt C şıkkıdır"), or the exact text of exactly one option.
+    ("Cevap: B", "Doğru yanıt C şıkkıdır"), a closing line that holds only a letter
+    (an explanation followed by "**C**"), or the exact text of exactly one option.
     Conflicting signals yield ``None`` instead of a guess. Option letters are matched
     upper-case only inside sentences, so the Turkish word "a" or a stray "e" never counts.
     """
@@ -67,6 +68,9 @@ def extract_choice(response: str, choices: list[str]) -> int | None:
     ]
     if not stated:
         stated = [m.group(1) for m in _LETTER_THEN_SUFFIX.finditer(text) if m.group(1) in letters]
+    closing = _BARE.match(_DECORATION.sub(" ", text.splitlines()[-1]).strip())
+    if closing and closing.group(1) in letters:
+        stated.append(closing.group(1))
     if stated:
         if len(set(stated)) == 1:
             return letters.index(stated[0])
