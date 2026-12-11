@@ -25,3 +25,16 @@ def test_env_file_fills_missing_variables_only(tmp_path, monkeypatch):
 
 def test_missing_env_file_is_ignored(tmp_path):
     load_env_file(tmp_path / ".env")
+
+
+def test_tasks_lists_every_task_including_generated_ones(capsys):
+    import argparse
+
+    from turkishllm_eval.cli import cmd_tasks
+    from turkishllm_eval.config import TASK_NAMES
+
+    assert cmd_tasks(argparse.Namespace()) == 0
+    out = capsys.readouterr().out.splitlines()
+    assert [line.split()[0] for line in out] == list(TASK_NAMES)
+    ekler = next(line for line in out if line.startswith("ekler"))
+    assert ekler.endswith("S10:6, S11:6")  # levels in numeric order

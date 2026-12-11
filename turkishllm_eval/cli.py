@@ -139,10 +139,17 @@ def cmd_tasks(_: argparse.Namespace) -> int:
     hashes = fingerprints()
     for task in TASK_NAMES:
         items = load_task(task)
-        categories = Counter(item.category for item in items)
+        # Generated tasks have difficulty levels instead of categories.
+        categories = Counter(
+            f"S{item.level}" if hasattr(item, "level") else item.category for item in items
+        )
+        if categories and all(c.startswith("S") for c in categories):
+            categories = dict(sorted(categories.items(), key=lambda kv: int(kv[0][1:])))
+        else:
+            categories = dict(sorted(categories.items()))
         print(
             f"{task:13} {len(items):4} madde  sha256 {hashes[task][:12]}  "
-            + ", ".join(f"{c}:{n}" for c, n in sorted(categories.items()))
+            + ", ".join(f"{c}:{n}" for c, n in categories.items())
         )
     return 0
 
