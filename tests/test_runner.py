@@ -298,3 +298,22 @@ def test_level_selection_asks_a_model_only_those_levels(tmp_path, spec, patch_cl
     assert registry["secici"].calls == scored["items"]
     results = verify(run_dir)
     assert results and all(not diffs for _, _, diffs in results)
+
+
+def test_runs_started_in_the_same_second_get_their_own_folders(tmp_path, spec, monkeypatch):
+    from datetime import UTC, datetime
+
+    fixed = datetime(2026, 12, 11, 20, 43, 35, tzinfo=UTC)
+
+    class Frozen(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return fixed
+
+    monkeypatch.setattr(runner, "datetime", Frozen)
+    cfg = config(tmp_path, [spec("rastgele", provider="dummy", model="random")], tasks=("ekler",))
+    first = asyncio.run(runner.run(cfg, log=quiet))
+    second = asyncio.run(runner.run(cfg, log=quiet))
+    assert first.name == "20261211-204335"
+    assert second.name == "20261211-204335-2"
+    assert json.loads((second / "manifest.json").read_text())["run_id"] == second.name

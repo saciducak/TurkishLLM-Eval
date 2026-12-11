@@ -460,8 +460,19 @@ async def run(cfg: RunConfig, *, use_cache: bool = True, log: Log = _stderr) -> 
 
     started = datetime.now(UTC)
     run_id = started.strftime("%Y%m%d-%H%M%S")
-    run_dir = cfg.output_dir / run_id
-    run_dir.mkdir(parents=True, exist_ok=False)
+    cfg.output_dir.mkdir(parents=True, exist_ok=True)
+    # Two runs started in the same second (e.g. one per model, side by side) must not
+    # collide: the second one gets a suffix instead of failing.
+    for suffix in ("", *(f"-{i}" for i in range(2, 100))):
+        run_dir = cfg.output_dir / f"{run_id}{suffix}"
+        try:
+            run_dir.mkdir()
+        except FileExistsError:
+            continue
+        run_id += suffix
+        break
+    else:
+        raise FileExistsError(f"{cfg.output_dir / run_id}: koşu klasörü açılamadı")
     info = manifest(cfg, run_id, started)
     (run_dir / "manifest.json").write_text(
         json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8"
