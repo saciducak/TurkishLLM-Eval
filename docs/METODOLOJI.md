@@ -171,6 +171,15 @@ Her koşu `results/<koşu-kimliği>/` altına şunları yazar:
 - `summary.json` (bütün metrikler, madde düzeyi skorlar, modelin çağrı ve token sayıları) ve
   `leaderboard.md`.
 
+**Doğrulama.** `turkeval verify results/<koşu>` hiçbir modeli çağırmadan koşuyu ham
+yanıtlarından yeniden hesaplar. Önce veri dosyalarının özetlerini manifest'teki özetlerle
+karşılaştırır. Ardından her kayıtlı istemin veriden ve tohumdan birebir üretildiğini denetler.
+Her yanıtı güncel okuma kurallarıyla yeniden okur, hakem oylarını yeniden sayar ve bütün
+istatistikleri baştan hesaplar. Sonuç `summary.json` ile alan alan karşılaştırılır. Bir yanıtla
+ya da istemle oynanmışsa komut bunu gösterir. Okuma kuralları değiştiğinde eski bir koşunun
+hangi skorlarının etkilendiği de aynı komutla görülür. Depodaki `sonuclar/` klasörü bu
+biçimdeki gerçek koşuları içerir.
+
 **Önbellek.** Yanıtlar; sağlayıcı, model, uç nokta, parametreler, token sınırı, sistem
 istemi, istem ve çıktı şemasından türetilen anahtarla SQLite'ta saklanır. Aynı yapılandırmayı
 yeniden koşmak ücretsizdir, yarıda kalan koşu kaldığı yerden sürer, puanlama değiştirildiğinde
