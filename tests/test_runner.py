@@ -93,6 +93,7 @@ def test_end_to_end_with_oracle_and_judges(tmp_path, spec, patch_clients):
         "halusinasyon",
         "akrabalik",
         "ekler",
+        "wug",
     }
     assert manifest["models"][0]["name"] == "kahin"
     assert "finished_at" in manifest

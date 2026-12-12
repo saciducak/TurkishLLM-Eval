@@ -82,9 +82,9 @@ def test_shipped_configs_load(path):
     assert cfg.models
 
 
-@pytest.mark.parametrize("task", ["akrabalik", "ekler"])
+@pytest.mark.parametrize("task", ["akrabalik", "ekler", "wug"])
 def test_generated_sets_are_reproduced_from_their_header(task, tmp_path):
-    """The committed study 2 sets are exactly what their recorded generator call writes."""
+    """The committed study 2 and 3 sets are exactly what their recorded generator call writes."""
     import argparse
 
     from turkishllm_eval.cli import cmd_generate
@@ -94,9 +94,9 @@ def test_generated_sets_are_reproduced_from_their_header(task, tmp_path):
     out = tmp_path / f"{task}.jsonl"
     args = argparse.Namespace(
         task=params["task"],
-        seed=params["seed"],
-        levels=params["levels"],
-        per_level=params["per_level"],
+        seed=params.get("seed"),
+        levels=params.get("levels"),
+        per_level=params.get("per_level"),
         out=str(out),
     )
     assert cmd_generate(args) == 0

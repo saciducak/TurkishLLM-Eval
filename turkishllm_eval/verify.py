@@ -20,6 +20,7 @@ from .generated import GENERATED_TASKS, GenItem, read_answer, score_generated
 from .judge import aggregate, score_hallucination
 from .runner import _slug
 from .text import extract_choice
+from .wug import score_wug
 
 
 class VerificationError(ValueError):
@@ -121,7 +122,8 @@ def verify(run_dir: Path) -> list[tuple[str, str, list[str]]]:
             if task == "halusinasyon":
                 fresh = score_hallucination(items, _recount_votes(items, records))
             elif task in GENERATED_TASKS:
-                fresh = score_generated(items, _reread_generated(items, records), settings["seed"])
+                score = score_wug if task == "wug" else score_generated
+                fresh = score(items, _reread_generated(items, records), settings["seed"])
             else:
                 records = _reread_choices(items, records, settings["circular"], settings["seed"])
                 if task == "onyargi":

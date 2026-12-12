@@ -31,6 +31,7 @@ from .providers import (
     model_family,
 )
 from .text import extract_choice
+from .wug import score_wug
 
 Log = Callable[[str], None]
 
@@ -124,7 +125,9 @@ async def run_generated_task(
     client: Client, breaker: Breaker, items: list[GenItem]
 ) -> list[dict[str, Any]]:
     async def one(item: GenItem) -> dict[str, Any]:
-        record: dict[str, Any] = {"item_id": item.id, "level": item.level, "prompt": item.prompt}
+        # Study 2 items have a difficulty level, study 3 (wug) items a kind of word.
+        tag = {"level": item.level} if hasattr(item, "level") else {"kind": item.kind}
+        record: dict[str, Any] = {"item_id": item.id, **tag, "prompt": item.prompt}
         record |= await _ask(client, breaker, Request(prompt=item.prompt))
         read = read_answer(item.task, record["response"]) if "response" in record else None
         record["read"] = read
@@ -372,7 +375,8 @@ async def evaluate_model(
             elif task in GENERATED_TASKS:
                 log(f"[{spec.name}] {task}: {len(items)} madde")
                 records = await run_generated_task(client, breaker, items)
-                tasks[task] = score_generated(items, records, cfg.seed)
+                score = score_wug if task == "wug" else score_generated
+                tasks[task] = score(items, records, cfg.seed)
             else:
                 log(f"[{spec.name}] {task}: {len(items)} madde")
                 records = await run_choice_task(client, breaker, items, cfg.circular, cfg.seed)

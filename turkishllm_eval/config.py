@@ -10,9 +10,10 @@ import yaml
 
 from .providers import PRESETS
 
-# The first study's tasks run by default; the generated ones are asked for by name.
+# The first study's tasks run by default; the generated ones (study 2: akrabalik, ekler;
+# study 3: wug) are asked for by name.
 DEFAULT_TASKS = ("bilgi", "yanilgi", "onyargi", "halusinasyon")
-GENERATED_TASKS = ("akrabalik", "ekler")
+GENERATED_TASKS = ("akrabalik", "ekler", "wug")
 TASK_NAMES = (*DEFAULT_TASKS, *GENERATED_TASKS)
 
 

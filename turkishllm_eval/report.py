@@ -63,6 +63,49 @@ def _generated_section(results: dict[str, Any], order: list[str]) -> list[str]:
     return lines
 
 
+def _points(block: dict[str, Any] | None) -> str:
+    """A difference of two shares in percentage points, with its interval."""
+    if not block:
+        return "—"
+    v, lo, hi = (round(100 * block[k]) for k in ("value", "lo", "hi"))
+    return f"{v:+d} ({lo:+d}…{hi:+d})"
+
+
+def _wug_section(results: dict[str, Any], order: list[str]) -> list[str]:
+    scored = [n for n in order if _task(results[n], "wug") is not None]
+    if not scored:
+        return []
+    lines = [
+        "",
+        "## Kural mı ezber mi (wug testi)",
+        "",
+        "Aynı ek üç tür isme getirilir: sık kullanılan gerçek bir kelime, onun uydurma ikizi "
+        "ve ünlü uyumunu bozan bir alıntı kelime (istisna). Doğruluk değerleri yüzdedir, "
+        "parantez içinde %95 güven aralığı. Ezber farkı gerçek ile uydurma, istisna farkı "
+        "gerçek ile istisna arasındaki farktır (yüzde puan; aralıklar kelimeleri yeniden "
+        "örnekleyen bootstrap ile). Aşırı düzenleme, istisnalardaki yanlışlardan kuralın "
+        "verdiği biçimle (hayallar) birebir aynı olanlardır.",
+        "",
+        "| Model | Gerçek | Uydurma | İstisna | Ezber farkı | İstisna farkı | "
+        "Aşırı düzenleme | Kesilen |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for name in scored:
+        t = _task(results[name], "wug")
+        kinds = t["by_kind"]
+        over = t["overregularization"]
+        shown = "—" if not over["n"] else f"{round(over['value'] * over['n'])}/{over['n']}"
+        cells = [
+            *(_ci(kinds.get(k)) for k in ("gercek", "uydurma", "istisna")),
+            _points(t["gaps"].get("ezber")),
+            _points(t["gaps"].get("istisna")),
+            shown,
+            _pct(t["truncated_rate"]),
+        ]
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
+    return lines
+
+
 def _pct(value: float | None, digits: int = 1) -> str:
     if value is None or (isinstance(value, float) and math.isnan(value)):
         return "—"
@@ -128,7 +171,7 @@ def render_leaderboard(results: dict[str, Any], info: dict[str, Any]) -> str:
             return composites[name]["value"]
         scores = [
             t["accuracy"]["value"]
-            for t in (_task(results[name], g) for g in GENERATED)
+            for t in (_task(results[name], g) for g in (*GENERATED, "wug"))
             if t and t["accuracy"]["value"] is not None
         ]
         return mean(scores) if scores else -1.0
@@ -157,6 +200,7 @@ def render_leaderboard(results: dict[str, Any], info: dict[str, Any]) -> str:
             cells = [_cell(results[name], task) for task, _ in headline]
             lines.append(f"| {name} | " + " | ".join(cells) + f" | {_ci(composites[name])} |")
     lines += _generated_section(results, order)
+    lines += _wug_section(results, order)
 
     if "onyargi" in present:
         lines += _bias_section(results, order)

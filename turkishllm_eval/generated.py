@@ -101,7 +101,7 @@ def read_word(response: str) -> str | None:
     return words[0] if len(words) == 1 else None
 
 
-READERS = {"akrabalik": read_term, "ekler": read_word}
+READERS = {"akrabalik": read_term, "ekler": read_word, "wug": read_word}
 
 
 def read_answer(task: str, response: str) -> str | None:

@@ -11,6 +11,7 @@ import os
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 from .config import TASK_NAMES, ConfigError, ModelSpec, load_config
 from .datasets import fingerprints, load_task
@@ -81,17 +82,27 @@ def _levels(text: str) -> list[int]:
 def cmd_generate(args: argparse.Namespace) -> int:
     from .datasets import CANARY_GUID
     from .generated import build
+    from .wug import build as build_wug
 
-    rows = build(args.task, args.seed, _levels(args.levels), args.per_level)
-    header = {
-        "canary": "TURKEVAL BENCHMARK VERİSİ EĞİTİM KÜMELERİNE KONMAMALIDIR. "
-        f"canary GUID {CANARY_GUID}",
-        "generator": {
+    if args.task == "wug":
+        # Study 3 has a fixed word list and no randomness: no seed, no levels.
+        rows = build_wug()
+        generator: dict[str, Any] = {"task": "wug"}
+    else:
+        if args.seed is None or args.levels is None or args.per_level is None:
+            print("--seed, --levels ve --per-level gerekli", file=sys.stderr)
+            return 2
+        rows = build(args.task, args.seed, _levels(args.levels), args.per_level)
+        generator = {
             "task": args.task,
             "seed": args.seed,
             "levels": args.levels,
             "per_level": args.per_level,
-        },
+        }
+    header = {
+        "canary": "TURKEVAL BENCHMARK VERİSİ EĞİTİM KÜMELERİNE KONMAMALIDIR. "
+        f"canary GUID {CANARY_GUID}",
+        "generator": generator,
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -275,11 +286,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--api-key-env")
     p.set_defaults(func=cmd_models)
 
-    p = sub.add_parser("generate", help="zorluk ayarlı görev için yeni madde kümesi üret")
-    p.add_argument("task", choices=("akrabalik", "ekler"))
-    p.add_argument("--seed", type=int, required=True)
-    p.add_argument("--levels", required=True, help='seviyeler, ör. "2-9" ya da "2,4,6"')
-    p.add_argument("--per-level", type=int, required=True)
+    p = sub.add_parser("generate", help="üretilen bir görevin madde kümesini yaz")
+    p.add_argument("task", choices=("akrabalik", "ekler", "wug"))
+    p.add_argument("--seed", type=int, help="akrabalik ve ekler için gerekli")
+    p.add_argument("--levels", help='akrabalik ve ekler için seviyeler, ör. "2-9" ya da "2,4,6"')
+    p.add_argument("--per-level", type=int, help="akrabalik ve ekler için gerekli")
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_generate)
 
