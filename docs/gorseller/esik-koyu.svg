@@ -1,84 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="294" viewBox="0 0 960 294" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="384" viewBox="0 0 960 384" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>Yüzde 50 eşiği: modelin yarı yarıya başardığı zorluk</title><desc>Nokta lojistik eğrinin %50'yi kestiği seviye, çizgi %95 bootstrap aralığı. Ok: model ölçülen aralığın dışında kaldı.</desc>
-<rect width="960" height="294" rx="8" fill="#191919"/>
+<rect width="960" height="384" rx="8" fill="#191919"/>
 <text x="24.0" y="34.0" font-size="16" fill="#efefef" text-anchor="start" font-weight="600">Yüzde 50 eşiği: modelin yarı yarıya başardığı zorluk</text>
 <text x="24.0" y="56.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Nokta lojistik eğrinin %50'yi kestiği seviye, çizgi %95 bootstrap aralığı. Ok: model ölçülen aralığın dışında kaldı.</text>
 <circle cx="29.0" cy="80.0" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <text x="40.0" y="84.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Açık model (yerel)</text>
 <circle cx="190.7" cy="80.0" r="4.5" fill="#e76624" stroke="#191919" stroke-width="2"/>
 <text x="201.7" y="84.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">API modeli</text>
-<text x="138.0" y="137.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">claude-opus-5-5</text>
-<text x="138.0" y="167.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">claude-fable-5-2</text>
-<text x="138.0" y="197.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">claude-haiku-5-5</text>
-<text x="138.0" y="227.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">kumru-2b</text>
-<text x="152.0" y="108.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">Ek çekimi</text>
-<line x1="179.5" y1="118.0" x2="179.5" y2="238.0" stroke="#474747" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="179.5" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">1</text>
-<line x1="210.0" y1="118.0" x2="210.0" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="210.0" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">2</text>
-<line x1="240.5" y1="118.0" x2="240.5" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="240.5" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">3</text>
-<line x1="271.0" y1="118.0" x2="271.0" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="271.0" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">4</text>
-<line x1="301.5" y1="118.0" x2="301.5" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="301.5" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">5</text>
-<line x1="332.0" y1="118.0" x2="332.0" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="332.0" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">6</text>
-<line x1="362.5" y1="118.0" x2="362.5" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="362.5" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">7</text>
-<line x1="393.0" y1="118.0" x2="393.0" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="393.0" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">8</text>
-<line x1="423.5" y1="118.0" x2="423.5" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="423.5" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">9</text>
-<line x1="454.0" y1="118.0" x2="454.0" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="454.0" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">10</text>
-<line x1="484.5" y1="118.0" x2="484.5" y2="238.0" stroke="#474747" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="484.5" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">11</text>
-<line x1="501.3" y1="133.0" x2="501.3" y2="133.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
-<path d="M496.3,128.0 L504.3,133.0 L496.3,138.0 Z" fill="#e76624"/>
-<text x="491.3" y="125.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">&gt;11</text>
-<line x1="501.3" y1="163.0" x2="501.3" y2="163.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
-<path d="M496.3,158.0 L504.3,163.0 L496.3,168.0 Z" fill="#e76624"/>
-<text x="491.3" y="155.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">&gt;11</text>
-<line x1="458.4" y1="193.0" x2="501.3" y2="193.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
-<path d="M496.3,188.0 L504.3,193.0 L496.3,198.0 Z" fill="#e76624"/>
-<text x="491.3" y="185.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">&gt;11</text>
-<line x1="162.7" y1="223.0" x2="162.7" y2="223.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
-<path d="M167.7,218.0 L159.7,223.0 L167.7,228.0 Z" fill="#338ced"/>
-<text x="172.7" y="215.0" font-size="10" fill="#9c9c9c" text-anchor="start" font-weight="400">&lt;1</text>
-<text x="576.0" y="108.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">Akrabalık</text>
-<line x1="603.5" y1="118.0" x2="603.5" y2="238.0" stroke="#474747" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="603.5" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">2</text>
-<line x1="634.0" y1="118.0" x2="634.0" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="634.0" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">3</text>
-<line x1="664.5" y1="118.0" x2="664.5" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="664.5" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">4</text>
-<line x1="695.0" y1="118.0" x2="695.0" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="695.0" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">5</text>
-<line x1="725.5" y1="118.0" x2="725.5" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="725.5" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">6</text>
-<line x1="756.0" y1="118.0" x2="756.0" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="756.0" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">7</text>
-<line x1="786.5" y1="118.0" x2="786.5" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="786.5" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">8</text>
-<line x1="817.0" y1="118.0" x2="817.0" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="817.0" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">9</text>
-<line x1="847.5" y1="118.0" x2="847.5" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="847.5" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">10</text>
-<line x1="878.0" y1="118.0" x2="878.0" y2="238.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="878.0" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">11</text>
-<line x1="908.5" y1="118.0" x2="908.5" y2="238.0" stroke="#474747" stroke-width="1.0" stroke-linecap="butt"/>
-<text x="908.5" y="254.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">12</text>
-<line x1="925.3" y1="133.0" x2="925.3" y2="133.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
-<path d="M920.3,128.0 L928.3,133.0 L920.3,138.0 Z" fill="#e76624"/>
-<text x="915.3" y="125.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">&gt;12</text>
-<line x1="925.3" y1="163.0" x2="925.3" y2="163.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
-<path d="M920.3,158.0 L928.3,163.0 L920.3,168.0 Z" fill="#e76624"/>
-<text x="915.3" y="155.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">&gt;12</text>
-<line x1="925.3" y1="193.0" x2="925.3" y2="193.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
-<path d="M920.3,188.0 L928.3,193.0 L920.3,198.0 Z" fill="#e76624"/>
-<text x="915.3" y="185.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">&gt;12</text>
-<line x1="586.7" y1="223.0" x2="586.7" y2="223.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
-<path d="M591.7,218.0 L583.7,223.0 L591.7,228.0 Z" fill="#338ced"/>
-<text x="596.7" y="215.0" font-size="10" fill="#9c9c9c" text-anchor="start" font-weight="400">&lt;2</text>
+<text x="159.0" y="137.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">claude-opus-5-5</text>
+<text x="159.0" y="167.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">claude-fable-5-2</text>
+<text x="159.0" y="197.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">claude-haiku-5-5</text>
+<text x="159.0" y="227.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">gemma4-12b</text>
+<text x="159.0" y="257.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">qwen3.5-9b</text>
+<text x="159.0" y="287.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">turkish-gemma-9b-t1</text>
+<text x="159.0" y="317.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">kumru-2b</text>
+<text x="173.0" y="108.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">Ek çekimi</text>
+<line x1="199.7" y1="118.0" x2="199.7" y2="328.0" stroke="#474747" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="199.7" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">1</text>
+<line x1="229.3" y1="118.0" x2="229.3" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="229.3" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">2</text>
+<line x1="258.9" y1="118.0" x2="258.9" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="258.9" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">3</text>
+<line x1="288.5" y1="118.0" x2="288.5" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="288.5" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">4</text>
+<line x1="318.1" y1="118.0" x2="318.1" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="318.1" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">5</text>
+<line x1="347.8" y1="118.0" x2="347.8" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="347.8" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">6</text>
+<line x1="377.4" y1="118.0" x2="377.4" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="377.4" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">7</text>
+<line x1="407.0" y1="118.0" x2="407.0" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="407.0" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">8</text>
+<line x1="436.6" y1="118.0" x2="436.6" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="436.6" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">9</text>
+<line x1="466.2" y1="118.0" x2="466.2" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="466.2" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">10</text>
+<line x1="495.8" y1="118.0" x2="495.8" y2="328.0" stroke="#474747" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="495.8" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">11</text>
+<line x1="512.1" y1="133.0" x2="512.1" y2="133.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<path d="M507.1,128.0 L515.1,133.0 L507.1,138.0 Z" fill="#e76624"/>
+<text x="502.1" y="125.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">&gt;11</text>
+<line x1="512.1" y1="163.0" x2="512.1" y2="163.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<path d="M507.1,158.0 L515.1,163.0 L507.1,168.0 Z" fill="#e76624"/>
+<text x="502.1" y="155.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">&gt;11</text>
+<line x1="470.5" y1="193.0" x2="512.1" y2="193.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<path d="M507.1,188.0 L515.1,193.0 L507.1,198.0 Z" fill="#e76624"/>
+<text x="502.1" y="185.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">&gt;11</text>
+<line x1="183.4" y1="223.0" x2="219.1" y2="223.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<circle cx="201.0" cy="223.0" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="183.4" y1="253.0" x2="201.6" y2="253.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<path d="M188.4,248.0 L180.4,253.0 L188.4,258.0 Z" fill="#338ced"/>
+<text x="193.4" y="245.0" font-size="10" fill="#9c9c9c" text-anchor="start" font-weight="400">&lt;1</text>
+<line x1="183.4" y1="283.0" x2="183.4" y2="283.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<path d="M188.4,278.0 L180.4,283.0 L188.4,288.0 Z" fill="#338ced"/>
+<text x="193.4" y="275.0" font-size="10" fill="#9c9c9c" text-anchor="start" font-weight="400">&lt;1</text>
+<line x1="183.4" y1="313.0" x2="183.4" y2="313.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<path d="M188.4,308.0 L180.4,313.0 L188.4,318.0 Z" fill="#338ced"/>
+<text x="193.4" y="305.0" font-size="10" fill="#9c9c9c" text-anchor="start" font-weight="400">&lt;1</text>
+<text x="586.5" y="108.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">Akrabalık</text>
+<line x1="613.2" y1="118.0" x2="613.2" y2="328.0" stroke="#474747" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="613.2" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">2</text>
+<line x1="642.8" y1="118.0" x2="642.8" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="642.8" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">3</text>
+<line x1="672.4" y1="118.0" x2="672.4" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="672.4" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">4</text>
+<line x1="702.0" y1="118.0" x2="702.0" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="702.0" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">5</text>
+<line x1="731.6" y1="118.0" x2="731.6" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="731.6" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">6</text>
+<line x1="761.2" y1="118.0" x2="761.2" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="761.2" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">7</text>
+<line x1="790.9" y1="118.0" x2="790.9" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="790.9" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">8</text>
+<line x1="820.5" y1="118.0" x2="820.5" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="820.5" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">9</text>
+<line x1="850.1" y1="118.0" x2="850.1" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="850.1" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">10</text>
+<line x1="879.7" y1="118.0" x2="879.7" y2="328.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="879.7" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">11</text>
+<line x1="909.3" y1="118.0" x2="909.3" y2="328.0" stroke="#474747" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="909.3" y="344.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">12</text>
+<line x1="925.6" y1="133.0" x2="925.6" y2="133.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<path d="M920.6,128.0 L928.6,133.0 L920.6,138.0 Z" fill="#e76624"/>
+<text x="915.6" y="125.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">&gt;12</text>
+<line x1="925.6" y1="163.0" x2="925.6" y2="163.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<path d="M920.6,158.0 L928.6,163.0 L920.6,168.0 Z" fill="#e76624"/>
+<text x="915.6" y="155.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">&gt;12</text>
+<line x1="925.6" y1="193.0" x2="925.6" y2="193.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<path d="M920.6,188.0 L928.6,193.0 L920.6,198.0 Z" fill="#e76624"/>
+<text x="915.6" y="185.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">&gt;12</text>
+<line x1="596.9" y1="223.0" x2="654.1" y2="223.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<circle cx="623.4" cy="223.0" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="596.9" y1="253.0" x2="664.2" y2="253.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<circle cx="613.5" cy="253.0" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="596.9" y1="283.0" x2="596.9" y2="283.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<path d="M601.9,278.0 L593.9,283.0 L601.9,288.0 Z" fill="#338ced"/>
+<text x="606.9" y="275.0" font-size="10" fill="#9c9c9c" text-anchor="start" font-weight="400">&lt;2</text>
+<line x1="596.9" y1="313.0" x2="596.9" y2="313.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<path d="M601.9,308.0 L593.9,313.0 L601.9,318.0 Z" fill="#338ced"/>
+<text x="606.9" y="305.0" font-size="10" fill="#9c9c9c" text-anchor="start" font-weight="400">&lt;2</text>
 </svg>

@@ -1,10 +1,10 @@
 {
-  "run_id": "20261211-211005",
-  "started_at": "2026-12-11T21:10:05.494537+00:00",
+  "run_id": "20261212-021951",
+  "started_at": "2026-12-12T02:19:51.792449+00:00",
   "turkeval_version": "2.0.0",
   "prompt_version": "2.0",
   "git": {
-    "commit": "91fc0359fe2c7c3def394f7fe4045d1c6cfedb40",
+    "commit": "6e02e30df3c31c027e43260b27d05b839b84255d",
     "dirty": false
   },
   "python": "3.14.7",
@@ -44,6 +44,49 @@
       "max_tokens": 512,
       "params": {
         "temperature": 0
+      },
+      "price": null,
+      "tasks": null,
+      "levels": null
+    },
+    {
+      "name": "turkish-gemma-9b-t1",
+      "provider": "ollama",
+      "model": "hf.co/ytu-ce-cosmos/Turkish-Gemma-9b-T1-GGUF:Q4_K_M",
+      "base_url": null,
+      "family": "google",
+      "max_tokens": 4096,
+      "params": {
+        "temperature": 0
+      },
+      "price": null,
+      "tasks": null,
+      "levels": null
+    },
+    {
+      "name": "gemma4-12b",
+      "provider": "ollama",
+      "model": "gemma4:12b",
+      "base_url": null,
+      "family": "google",
+      "max_tokens": 4096,
+      "params": {
+        "temperature": 0
+      },
+      "price": null,
+      "tasks": null,
+      "levels": null
+    },
+    {
+      "name": "qwen3.5-9b",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "base_url": null,
+      "family": "qwen",
+      "max_tokens": 4096,
+      "params": {
+        "temperature": 0,
+        "reasoning_effort": "none"
       },
       "price": null,
       "tasks": null,
@@ -119,7 +162,7 @@
   ],
   "judges": [],
   "batch_usage": {},
-  "finished_at": "2026-12-11T21:10:08.609724+00:00",
+  "finished_at": "2026-12-12T02:19:53.215238+00:00",
   "spent_usd": 0.0,
   "judge_usage": {}
 }

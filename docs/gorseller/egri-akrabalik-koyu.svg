@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="302" viewBox="0 0 960 302" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="478" viewBox="0 0 960 478" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>Akrabalık: zorluk eğrileri</title><desc>Seviye başına doğruluk (nokta, %95 Wilson aralığı) ve uydurulan lojistik eğri. Kesikli çizgi %50 eşiği.</desc>
-<rect width="960" height="302" rx="8" fill="#191919"/>
+<rect width="960" height="478" rx="8" fill="#191919"/>
 <text x="24.0" y="34.0" font-size="16" fill="#efefef" text-anchor="start" font-weight="600">Akrabalık: zorluk eğrileri</text>
 <text x="24.0" y="56.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Seviye başına doğruluk (nokta, %95 Wilson aralığı) ve uydurulan lojistik eğri. Kesikli çizgi %50 eşiği.</text>
 <circle cx="29.0" cy="80.0" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
@@ -73,20 +73,22 @@
 <line x1="708.0" y1="164.8" x2="708.0" y2="118.0" stroke="#e76624" stroke-width="1.5" stroke-linecap="round"/>
 <circle cx="708.0" cy="118.0" r="3.5" fill="#e76624" stroke="#191919" stroke-width="2"/>
 <text x="708.0" y="106.0" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">eşik &gt;12</text>
-<text x="736.0" y="106.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">kumru-2b</text>
+<text x="736.0" y="106.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">gemma4-12b</text>
 <line x1="736.0" y1="238.0" x2="936.0" y2="238.0" stroke="#474747" stroke-width="1.0" stroke-linecap="butt"/>
 <line x1="736.0" y1="178.0" x2="936.0" y2="178.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
 <line x1="736.0" y1="118.0" x2="936.0" y2="118.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
 <text x="736.0" y="254.0" font-size="10" fill="#9c9c9c" text-anchor="middle" font-weight="400">S2</text>
 <text x="936.0" y="254.0" font-size="10" fill="#9c9c9c" text-anchor="middle" font-weight="400">S12</text>
-<line x1="736.0" y1="238.0" x2="736.0" y2="191.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
-<circle cx="736.0" cy="238.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<line x1="756.0" y1="238.0" x2="756.0" y2="191.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
-<circle cx="756.0" cy="238.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<line x1="776.0" y1="238.0" x2="776.0" y2="191.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
-<circle cx="776.0" cy="238.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<line x1="796.0" y1="238.0" x2="796.0" y2="191.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
-<circle cx="796.0" cy="238.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<path d="M736.0,169.6 L741.0,175.7 L746.0,181.8 L751.0,187.9 L756.0,193.7 L761.0,199.3 L766.0,204.4 L771.0,209.1 L776.0,213.4 L781.0,217.1 L786.0,220.4 L791.0,223.3 L796.0,225.7 L801.0,227.8 L806.0,229.6 L811.0,231.0 L816.0,232.3 L821.0,233.3 L826.0,234.1 L831.0,234.8 L836.0,235.4 L841.0,235.9 L846.0,236.3 L851.0,236.6 L856.0,236.8 L861.0,237.1 L866.0,237.2 L871.0,237.4 L876.0,237.5 L881.0,237.6 L886.0,237.7 L891.0,237.7 L896.0,237.8 L901.0,237.8 L906.0,237.8 L911.0,237.9 L916.0,237.9 L921.0,237.9 L926.0,237.9 L931.0,237.9 L936.0,238.0" fill="none" stroke="#338ced" stroke-width="2" stroke-opacity="0.55"/>
+<line x1="742.9" y1="118.0" x2="742.9" y2="238.0" stroke="#9c9c9c" stroke-dasharray="3 3"/>
+<line x1="736.0" y1="215.5" x2="736.0" y2="140.5" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="736.0" cy="178.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="756.0" y1="226.4" x2="756.0" y2="154.0" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="756.0" cy="198.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="776.0" y1="226.4" x2="776.0" y2="154.0" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="776.0" cy="198.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="796.0" y1="234.4" x2="796.0" y2="170.4" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="796.0" cy="218.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <line x1="816.0" y1="238.0" x2="816.0" y2="191.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
 <circle cx="816.0" cy="238.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <line x1="836.0" y1="238.0" x2="836.0" y2="191.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
@@ -101,5 +103,98 @@
 <circle cx="916.0" cy="238.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <line x1="936.0" y1="238.0" x2="936.0" y2="191.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
 <circle cx="936.0" cy="238.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="936.0" y="106.0" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">eşik &lt;2</text>
+<text x="936.0" y="106.0" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">eşik 2,3</text>
+<text x="52.0" y="282.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">qwen3.5-9b</text>
+<line x1="52.0" y1="414.0" x2="252.0" y2="414.0" stroke="#474747" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="44.0" y="418.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">%0</text>
+<line x1="52.0" y1="354.0" x2="252.0" y2="354.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="44.0" y="358.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">%50</text>
+<line x1="52.0" y1="294.0" x2="252.0" y2="294.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="44.0" y="298.0" font-size="10" fill="#9c9c9c" text-anchor="end" font-weight="400">%100</text>
+<text x="52.0" y="430.0" font-size="10" fill="#9c9c9c" text-anchor="middle" font-weight="400">S2</text>
+<text x="252.0" y="430.0" font-size="10" fill="#9c9c9c" text-anchor="middle" font-weight="400">S12</text>
+<path d="M52.0,353.9 L57.0,356.8 L62.0,359.7 L67.0,362.6 L72.0,365.4 L77.0,368.2 L82.0,370.9 L87.0,373.6 L92.0,376.2 L97.0,378.6 L102.0,381.0 L107.0,383.3 L112.0,385.5 L117.0,387.5 L122.0,389.5 L127.0,391.3 L132.0,393.1 L137.0,394.7 L142.0,396.2 L147.0,397.7 L152.0,399.0 L157.0,400.2 L162.0,401.4 L167.0,402.4 L172.0,403.4 L177.0,404.3 L182.0,405.1 L187.0,405.9 L192.0,406.6 L197.0,407.3 L202.0,407.9 L207.0,408.4 L212.0,408.9 L217.0,409.4 L222.0,409.8 L227.0,410.2 L232.0,410.5 L237.0,410.8 L242.0,411.1 L247.0,411.4 L252.0,411.6" fill="none" stroke="#338ced" stroke-width="2" stroke-opacity="0.55"/>
+<line x1="52.2" y1="294.0" x2="52.2" y2="414.0" stroke="#9c9c9c" stroke-dasharray="3 3"/>
+<line x1="52.0" y1="391.5" x2="52.0" y2="316.5" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="52.0" cy="354.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="72.0" y1="414.0" x2="72.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="72.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="92.0" y1="391.5" x2="92.0" y2="316.5" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="92.0" cy="354.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="112.0" y1="402.4" x2="112.0" y2="330.0" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="112.0" cy="374.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="132.0" y1="391.5" x2="132.0" y2="316.5" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="132.0" cy="354.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="152.0" y1="410.4" x2="152.0" y2="346.4" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="152.0" cy="394.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="172.0" y1="414.0" x2="172.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="172.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="192.0" y1="414.0" x2="192.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="192.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="212.0" y1="414.0" x2="212.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="212.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="232.0" y1="414.0" x2="232.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="232.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="252.0" y1="414.0" x2="252.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="252.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="252.0" y="282.0" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">eşik 2,0</text>
+<text x="280.0" y="282.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">turkish-gemma-9b-t1</text>
+<line x1="280.0" y1="414.0" x2="480.0" y2="414.0" stroke="#474747" stroke-width="1.0" stroke-linecap="butt"/>
+<line x1="280.0" y1="354.0" x2="480.0" y2="354.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<line x1="280.0" y1="294.0" x2="480.0" y2="294.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="280.0" y="430.0" font-size="10" fill="#9c9c9c" text-anchor="middle" font-weight="400">S2</text>
+<text x="480.0" y="430.0" font-size="10" fill="#9c9c9c" text-anchor="middle" font-weight="400">S12</text>
+<path d="M280.0,386.5 L285.0,389.0 L290.0,391.2 L295.0,393.3 L300.0,395.3 L305.0,397.1 L310.0,398.7 L315.0,400.2 L320.0,401.6 L325.0,402.9 L330.0,404.0 L335.0,405.0 L340.0,406.0 L345.0,406.8 L350.0,407.6 L355.0,408.2 L360.0,408.9 L365.0,409.4 L370.0,409.9 L375.0,410.3 L380.0,410.7 L385.0,411.1 L390.0,411.4 L395.0,411.7 L400.0,411.9 L405.0,412.2 L410.0,412.4 L415.0,412.6 L420.0,412.7 L425.0,412.9 L430.0,413.0 L435.0,413.1 L440.0,413.2 L445.0,413.3 L450.0,413.4 L455.0,413.4 L460.0,413.5 L465.0,413.6 L470.0,413.6 L475.0,413.6 L480.0,413.7" fill="none" stroke="#338ced" stroke-width="2" stroke-opacity="0.55"/>
+<line x1="280.0" y1="410.4" x2="280.0" y2="346.4" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="280.0" cy="394.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="300.0" y1="414.0" x2="300.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="300.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="320.0" y1="402.4" x2="320.0" y2="330.0" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="320.0" cy="374.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="340.0" y1="410.4" x2="340.0" y2="346.4" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="340.0" cy="394.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="360.0" y1="414.0" x2="360.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="360.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="380.0" y1="414.0" x2="380.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="380.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="400.0" y1="414.0" x2="400.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="400.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="420.0" y1="414.0" x2="420.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="420.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="440.0" y1="414.0" x2="440.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="440.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="460.0" y1="414.0" x2="460.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="460.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="480.0" y1="414.0" x2="480.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="480.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="480.0" y="282.0" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">eşik &lt;2</text>
+<text x="508.0" y="282.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">kumru-2b</text>
+<line x1="508.0" y1="414.0" x2="708.0" y2="414.0" stroke="#474747" stroke-width="1.0" stroke-linecap="butt"/>
+<line x1="508.0" y1="354.0" x2="708.0" y2="354.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<line x1="508.0" y1="294.0" x2="708.0" y2="294.0" stroke="#303030" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="508.0" y="430.0" font-size="10" fill="#9c9c9c" text-anchor="middle" font-weight="400">S2</text>
+<text x="708.0" y="430.0" font-size="10" fill="#9c9c9c" text-anchor="middle" font-weight="400">S12</text>
+<line x1="508.0" y1="414.0" x2="508.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="508.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="528.0" y1="414.0" x2="528.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="528.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="548.0" y1="414.0" x2="548.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="548.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="568.0" y1="414.0" x2="568.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="568.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="588.0" y1="414.0" x2="588.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="588.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="608.0" y1="414.0" x2="608.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="608.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="628.0" y1="414.0" x2="628.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="628.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="648.0" y1="414.0" x2="648.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="648.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="668.0" y1="414.0" x2="668.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="668.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="688.0" y1="414.0" x2="688.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="688.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="708.0" y1="414.0" x2="708.0" y2="367.2" stroke="#338ced" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="708.0" cy="414.0" r="3.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="708.0" y="282.0" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">eşik &lt;2</text>
 </svg>

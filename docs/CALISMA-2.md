@@ -293,20 +293,44 @@ Pilottan sonra yapılan değişiklikler:
   yüklemesi yüzünden işe yaramadı; modeller sırayla koşuyor. Sonuçları etkilemez. Aynı
   saniyede başlayan iki koşunun aynı klasörü açmaya çalışması bir araç hatasıydı ve
   düzeltildi (`6569e63`).
-- Yerel modeller saatler sürdüğü için sonuçlar iki aşamada yayımlanıyor: önce biten modeller
-  (`sonuclar/20261211-211005`), sonra hepsi. İkinci yayın aynı önbellekten, yeni yanıt
-  istenmeden üretilir; ilk yayındaki hiçbir sayı değişmez.
+- Yerel modeller saatler sürdüğü için sonuçlar iki aşamada yayımlandı: önce biten modeller
+  (`sonuclar/20261211-211005`, `1bcb88c`), sonra hepsi (`sonuclar/20261212-021951`). İkinci
+  yayın aynı önbellekten, yeni yanıt istenmeden üretildi; ilk yayındaki dört modelin bütün
+  madde skorları ve eşikleri birebir aynı. Ara yayın, aynı sayıları tekrarladığı için
+  depodan kaldırıldı; git geçmişinde duruyor.
+- Bölüm 5'teki analize iki keşfedici ek yapıldı. İkisi de ön kayıtlı skorların yerine geçmez
+  ve README'de keşfedici diye işaretlidir:
+  1. **Kesilmeyen yanıtlarda doğruluk** (`scripts/calisma2.py`, `3f4781d`): Gemma 4'ün
+     yanıtlarının %88–91'i token sınırında kesildi; bu, skorun modeli mi sınırı mı
+     ölçtüğü sorusunu doğurdu.
+  2. **Token bütçesi duyarlılığı** (`scripts/butce_duyarlilik.py`, `6e02e30`): Gemma 4 ve
+     Turkish-Gemma'nın kesilen yanıtlarından, her görevde en kolay seviyelerdeki ilk altısı
+     Claude'a verilen bütçeyle (16.000 token) yeniden soruldu. Seçim kuralı ve betik,
+     yanıtlar alınmadan önce commit'lendi. Bundan önce tek bir maddeyle (ekler-1, şehir)
+     yapılan ön deneme de aynı maddeyi kapsar.
 
-## 9. Sonuçlar ve hipotezlerin durumu (ara)
+## 9. Sonuçlar ve hipotezlerin durumu
 
-Üç Claude modeli ve Kumru-2B tamamlandı; Qwen 3.5, Gemma 4 ve Turkish-Gemma koşuyor.
-Sayıların ayrıntısı README'de ve `sonuclar/20261211-211005` klasöründe.
+Yedi modelin hepsi tamamlandı. Sayıların ayrıntısı README'de ve
+`sonuclar/20261212-021951` klasöründe (`analiz.md` bütün tabloları içerir).
 
 | Hipotez | Durum | Kanıt |
 |---|---|---|
-| H1: doygun olmayan her modelde eğim negatif | Claude'da **desteklenmedi** | Haiku ek çekiminde −0,01 (−0,18…0,16); Fable'ın tek hatası 1. seviyede. Hata kural türüne bağlı, zincir uzunluğuna değil. Açık modeller bekleniyor. |
+| H1: doygun olmayan her modelde eğim negatif | **Yazıldığı biçimiyle desteklenmedi**; açık modellerde destekleniyor | Qwen, Gemma 4 ve Turkish-Gemma'nın iki görevdeki 6 eğiminin hepsi negatif, GA'nın üst sınırı sıfırın altında. Haiku'nun ek çekimi eğimi −0,01 (−0,18…0,16); Fable'ın tek hatası 1. seviyede, eğimi bu yüzden pozitif. Claude'da hata zincir uzunluğuna değil kural türüne bağlı. Açık modellerde eğimin bir kısmı, uzun zincirlerde artan kesilmeden geliyor. |
 | H2: ek çekiminde en az bir Claude çifti farklı | **Desteklendi** | Haiku–Opus 0'a 20, Haiku–Fable 0'a 19 madde; Holm düzeltmeli kesin McNemar p < 0,001. Opus–Fable 1'e 0, p = 1,0. |
-| H3: açık modellerin eşiği her Claude modelininkinden düşük | Kumru için destekleniyor; öbürleri bekleniyor | Kumru iki görevde de 0; Claude akrabalıkta >12, ek çekiminde >11. |
-| AS3: hatalar nerede | Betimlendi | Haiku alıntı köklerin 11 maddesinden 10'unda, ikizleşen köklerin 5'inde yanıldı; ünlüyle biten ve ünlü düşmesi olan köklerde hiç yanılmadı. |
-| AS5: maliyet | Betimlendi | 1.000 doğru ek çekimi yanıtı liste fiyatıyla Haiku 0,84 $, Opus 13,93 $, Fable 13,80 $. |
+| H3: açık modellerin eşiği her Claude modelininkinden düşük | **Desteklendi** | Açık modellerin eşikleri ek çekiminde ≤1,0, akrabalıkta ≤2,3; Claude modellerininki >11 ve >12. İki görevde 24 açık–Claude çiftinin hepsinde p < 0,001. |
+| AS3: hatalar nerede | Betimlendi | Haiku alıntı köklerin 11 maddesinden 10'unda, ikizleşen köklerin 5'inde yanıldı; ünlüyle biten ve ünlü düşmesi olan köklerde hiç yanılmadı. Açık modellerde hata her kök türünde %70'in üstünde. |
+| AS4: Türkçeye özel eğitim | Fark görünmedi | Ek çekiminde Kumru ve Turkish-Gemma ile Qwen ve Gemma 4 arasındaki 4 çiftin hiçbiri anlamlı değil (Holm sonrası p ≥ 0,109). Dört model de tabana yakın; bu, görevin bu düzeyde ayırt edemediğini de gösterir. |
+| AS5: maliyet | Betimlendi | 1.000 doğru ek çekimi yanıtı liste fiyatıyla Haiku 0,84 $, Opus 13,93 $, Fable 13,80 $. Fable soru başına Opus'un yarısından az token harcıyor. |
 
+**Beklenmeyen bulgu.** Açık düşünen modellerin yanıtlarının çoğu cevap yazılmadan kesildi.
+Bitirdikleri yanıtlarda Gemma 4 akrabalıkta 8'de 8, ek çekiminde 6'da 4 doğru. Token
+bütçesi duyarlılığında (24 madde, 16.000 token) Gemma 4 12 maddenin hiçbirini bitiremedi;
+düşünme metinleri tekrar döngüsünde bitiyor. Turkish-Gemma 12 maddenin 10'unu bitirdi,
+2'sini doğru yanıtladı. Yani token sınırı açık modellerin düşük skorlarını açıklamıyor.
+Ayrıntı README'nin 3. bulgusunda, ham kayıtlar `butce-duyarlilik/` klasöründe.
+
+**Bir sonraki sürüm için.** (1) Akrabalık üretecinin daha büyük ağaçlarla 12'den uzun
+zincirler kurması. (2) Ek çekiminde 1. seviyenin altına inen bir başlangıç (yalnızca ünlü
+uyumu) ve açık modeller için üreticilerin önerdiği örnekleme ayarlarıyla ikinci bir kol.
+Bunlar yeni bir ön kayıtla yapılmalı.

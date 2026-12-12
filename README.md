@@ -31,20 +31,20 @@ hesaplanabilir.
 > study adds two procedurally generated tasks with a difficulty knob and code-computed gold
 > answers (multi-hop Turkish kinship reasoning, Turkish suffix-chain morphology) and reports
 > each model's 50% threshold level. Turkish morphology separates Claude models that the first
-> study could not (exact McNemar, Holm-corrected p < 0.001); errors follow loanword vowel
-> harmony, not chain length.
+> study could not (exact McNemar, Holm-corrected p < 0.001), and Haiku's errors follow loanword
+> vowel harmony rather than chain length. All four open models sit near the floor. Many of
+> their answers run out of a 4,096-token budget while still reasoning; with 16,000 tokens
+> Gemma 4 still loops and Turkish-Gemma finishes but is mostly wrong. Models trained for
+> Turkish show no advantage. Total Claude spend for the second study: $1.67.
 
 ## Çalışma 2: zorluk eğrileri (Aralık 2026)
-
-> **Ara sonuç (12 Aralık 2026).** Üç Claude modeli ile Kumru-2B tamamlandı ve aşağıdaki
-> sayılar doğrulanmış resmî koşudan gelir. Qwen 3.5, Gemma 4 ve Turkish-Gemma bu
-> bilgisayarda sırayla koşuyor; bitince tablo, grafikler ve hipotez sonuçları güncellenecek.
 
 **Soru değişti.** Çalışma 1 "model bunu biliyor mu?" diye soruyordu ve en iyi modeller her
 soruyu bildiği için aralarındaki fark görünmüyordu. Çalışma 2 "soru ne kadar zorlaşınca
 model bozuluyor?" diye soruyor. Bunun için iki görev, maddeleri elle yazılmak yerine koddan
-üretilecek biçimde tasarlandı. Her maddenin bir **zorluk seviyesi** var ve seviye
-istendiği kadar yükseltilebiliyor; yani görev tavana dayanamıyor.
+üretilecek biçimde tasarlandı. Her maddenin bir **zorluk seviyesi** var. Seviyeyi kod
+belirlediği için, bir model tavana dayandığında görev yeni maddelerle zorlaştırılabiliyor.
+Bu sürümde akrabalık 12, ek çekimi 11 seviyeye kadar çıkıyor.
 
 | Görev | Model ne yapıyor? | Zorluk seviyesi | Örnek |
 |---|---|---|---|
@@ -72,78 +72,163 @@ istendiği kadar yükseltilebiliyor; yani görev tavana dayanamıyor.
   tepki kuramındaki uyarlamalı testin ilkesi budur. Claude istekleri toplu işle (Message
   Batches API) yarı fiyatına gönderildi. Koşu 1,75 $'lık bir harcama sınırıyla çalıştı.
 
+### Kısaca
+
+- **Ek çekimi, Çalışma 1'in ayıramadığı Claude modellerini ayırıyor.** Haiku 5.5'in yanıldığı
+  20 maddenin 20'sini Opus 5.5, 19'unu Fable 5.2 doğru yanıtladı. Tersi, yani Haiku'nun
+  bildiği ama onların bilemediği madde hiç yok (Holm düzeltmeli kesin McNemar, p < 0,001).
+- **Açık modellerle Claude arasındaki fark iki görevde de büyük ve her model çiftinde anlamlı.**
+  Claude modelleri akrabalıkta 12 adımlık zincirlerde, ek çekiminde 11 ekli kelimelerde
+  hâlâ yarı yarıya başarının üstünde. Açık modeller en kolay seviyelerde bile en iyi
+  ihtimalle yarı yarıya başarılı.
+- **Açık modellerin düşük puanının iki ayrı nedeni var.** Gemma 4 düşünmeyi bitiremiyor:
+  yanıtlarının %88–91'i 4.096 tokenlık sınırda cevap vermeden kesildi. Bütçe 16.000 tokena
+  çıkarıldığında da 12 sorunun hiçbirini bitiremedi, çünkü düşünürken döngüye giriyor.
+  Turkish-Gemma ve Qwen ise yanıtlarını bitirdiklerinde de çoğunlukla yanılıyor.
+- **Türkçe için eğitilmiş modeller bu görevlerde genel modellerden iyi değil.**
+  Turkish-Gemma ek çekiminde cevaplarını bitiriyor ama Türkçe olmayan kelimeler yazıyor
+  (pencere + -lAr → *pencüler*).
+- **Claude'a harcanan toplam para 1,67 $.** Bu, belirlenen 2 $ sınırının altında.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/gorseller/esik-koyu.svg">
   <img alt="Her model ve görev için yüzde 50 eşiği ve güven aralığı" src="docs/gorseller/esik-acik.svg" width="100%">
 </picture>
 
-| Model | Ek çekimi: doğru | Ek çekimi: %50 eşiği | Akrabalık: doğru | Akrabalık: %50 eşiği |
-|---|---|---|---|---|
-| `claude-opus-5-5` | 66/66 · 100,0 <sub>94,5–100,0</sub> | >11 | 30/30 · 100,0 <sub>88,6–100,0</sub> ³ | >12 |
-| `claude-fable-5-2` | 65/66 · 98,5 <sub>91,9–99,7</sub> | >11 | 30/30 · 100,0 <sub>88,6–100,0</sub> ³ | >12 |
-| `claude-haiku-5-5` | 46/66 · 69,7 <sub>57,8–79,4</sub> | >11 <sub>10,1–>11</sub> | 66/66 · 100,0 <sub>94,5–100,0</sub> | >12 |
-| `kumru-2b` | 0/66 · 0,0 <sub>0,0–5,5</sub> | <1 | 0/66 · 0,0 <sub>0,0–5,5</sub> | <2 |
-| `qwen3.5-9b`, `gemma4-12b`, `turkish-gemma-9b-t1` | koşuyor | | | |
+| Model | Ek çekimi: doğru | Ek çekimi: %50 eşiği | Akrabalık: doğru | Akrabalık: %50 eşiği | Kesilen yanıt (ek / akr.) |
+|---|---|---|---|---|---|
+| `claude-opus-5-5` | 66/66 · 100,0 <sub>94,5–100,0</sub> | >11 | 30/30 · 100,0 <sub>88,6–100,0</sub> ¹ | >12 | %0 / %0 |
+| `claude-fable-5-2` | 65/66 · 98,5 <sub>91,9–99,7</sub> | >11 | 30/30 · 100,0 <sub>88,6–100,0</sub> ¹ | >12 | %0 / %0 |
+| `claude-haiku-5-5` | 46/66 · 69,7 <sub>57,8–79,4</sub> | >11 <sub>10,1–>11</sub> | 66/66 · 100,0 <sub>94,5–100,0</sub> | >12 | %0 / %0 |
+| `qwen3.5-9b` | 7/66 · 10,6 <sub>5,2–20,3</sub> | <1 <sub><1–1,1</sub> | 12/66 · 18,2 <sub>10,7–29,1</sub> | 2,0 <sub><2–3,7</sub> | %42 / %56 |
+| `gemma4-12b` | 4/66 · 6,1 <sub>2,4–14,6</sub> | 1,0 <sub><1–1,7</sub> | 8/66 · 12,1 <sub>6,3–22,1</sub> | 2,3 <sub><2–3,4</sub> | %91 / %88 |
+| `turkish-gemma-9b-t1` | 4/66 · 6,1 <sub>2,4–14,6</sub> | <1 | 4/66 · 6,1 <sub>2,4–14,6</sub> | <2 | %12 / %89 |
+| `kumru-2b` | 0/66 · 0,0 <sub>0,0–5,5</sub> | <1 | 0/66 · 0,0 <sub>0,0–5,5</sub> | <2 | %0 / %0 |
 
-³ Yalnızca 8–12. seviyeler soruldu. Küçük rakamlar %95 güven aralığıdır. Ayrıntılı tablo
-ve seviye seviye doğruluk: [20261211-211005/leaderboard.md](sonuclar/20261211-211005/leaderboard.md).
+Doğruluk yüzde olarak verilmiştir; küçük rakamlar %95 güven aralığıdır. %50 eşiği, modelin
+yarı yarıya başardığı zorluk seviyesidir: ek çekiminde ek sayısı, akrabalıkta birleştirilen
+olgu sayısı. ">11", modelin en zor seviyede bile %50'nin üstünde kaldığını; "<1", en kolay
+seviyede bile altında kaldığını gösterir. ¹ Opus ile Fable'a akrabalıkta yalnızca 8–12.
+seviyeler soruldu. Seviye seviye doğruluk:
+[leaderboard.md](sonuclar/20261212-021951/leaderboard.md). Bütün analiz tabloları:
+[analiz.md](sonuclar/20261212-021951/analiz.md).
 
-### Bulgular (ara)
+### Bulgular
 
-**Ek çekimi, Çalışma 1'in ayıramadığı Claude modellerini ayırıyor.** Opus 5.5, Haiku'nun
-yanıldığı 20 maddenin hepsini doğru yanıtladı; tersine hiçbir madde yok. Fable 5.2'de bu
-sayı 19'a 0. İki fark da kesin McNemar testinde, bütün çiftler için Holm düzeltmesinden
-sonra anlamlı (p < 0,001). Ön kayıttaki H2 hipotezi doğrulandı. Opus ile Fable ise yine
-ayrılamıyor: aralarındaki tek fark bir madde (p = 1,0).
+**1. Ek çekimi Claude modellerini ayırıyor; Haiku'yu zorlayan şey kelimenin uzunluğu değil,
+kuralın türü.** Haiku'nun doğruluğu 1 ekli kelimelerde de 11 ekli kelimelerde de %50–83
+arasında; seviyeyle düşmüyor (lojistik eğim −0,01; %95 GA −0,18…0,16). Hatalar belirli
+yerlerde toplanıyor: Arapçadan ve Batı dillerinden alınmış, kalın ünlülü olduğu hâlde ince
+ünlülü ek alan kelimelerde (saat → saati, hayal → hayalde, rol → rolü) 11 maddeden yalnızca
+1'ini doğru yazdı. Ünlüyle biten ve ünlü düşmesi olan köklerde hiç yanılmadı. Gerekçesi kuralı
+yanlış yerde uyguladığını gösteriyor: *"Ünlü uyumuna göre -DA eki kökteki 'a' ünlüsüne
+uyarak '-da' biçimini alır … Cevap: hayalda."* İkinci hata kümesi, -ki ekinden sonra gelen
+zamir n'si: *ekmeğinizdekinden* yerine *ekmeğinizdekiden*. Fable'ın tek hatası da aynı
+türden: "had" kelimesinin bulunma hâli için kendi gerekçesinde "haddini bilmek" örneğini
+verdiği hâlde *hadda* yazdı. Opus aynı soruda "son hadde kadar" diyerek doğru yanıtı buldu.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/gorseller/kok-turu-koyu.svg">
   <img alt="Ek çekiminde kök türüne göre doğruluk ve yüzde 95 güven aralıkları" src="docs/gorseller/kok-turu-acik.svg" width="100%">
 </picture>
 
-**Haiku'yu zincirin uzunluğu değil, kuralın türü zorluyor.** Haiku'nun doğruluğu 1 ekli
-kelimelerde de 11 ekli kelimelerde de %50–83 arasında; seviyeyle düşmüyor. Lojistik eğim
-sıfırdan ayırt edilemiyor (−0,01; %95 GA −0,18…0,16). Hataların yeri ise çok belirgin:
-Arapçadan ve Batı dillerinden alınmış, kalın ünlülü olduğu hâlde ince ünlülü ek alan kelimelerde
-(saat → saati, hayal → hayalde, rol → rolü) 11 maddeden yalnızca 1'ini doğru yazdı.
-Ünlüyle biten ve ünlü düşmesi olan köklerde ise hiç yanılmadı. Gerekçesi kuralı yanlış
-yerde uyguladığını gösteriyor: *"Ünlü uyumuna göre -DA eki kökteki 'a' ünlüsüne uyarak
-'-da' biçimini alır … Cevap: hayalda."* İkinci hata kümesi, -ki ekinden sonra gelen zamir
-n'si: *ekmeğinizdekinden* yerine *ekmeğinizdekiden*. Ön kayıttaki H1 ("seviye arttıkça
-doğruluk düşer") bu yüzden Claude modellerinde desteklenmiyor. Bu da bir bulgu: güçlü bir
-model için zorluk, işlemin uzunluğundan değil, ezberlenmesi gereken istisnalardan geliyor.
+**2. Zorluk düğmesi açık modellerde beklendiği gibi çalışıyor.** Qwen, Gemma 4 ve
+Turkish-Gemma'nın doğruluğu iki görevde de seviye arttıkça düşüyor. Altı eğimin hepsi
+negatif ve güven aralıklarının hepsi sıfırın altında. Örneğin Qwen akrabalıkta 2 olgulu
+sorularda %50, 8 olgu ve üstünde %0. Bu, düğmenin gerçekten zorluğu ölçtüğünü gösteriyor.
+Bir uyarı: açık modellerde zincir uzadıkça yanıt da uzuyor ve kesilme olasılığı artıyor;
+eğimin bir kısmı bu yüzden token sınırından geliyor.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/gorseller/egri-ekler-koyu.svg">
-  <img alt="Ek çekiminde seviye başına doğruluk ve uydurulan lojistik eğriler" src="docs/gorseller/egri-ekler-acik.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/gorseller/egri-akrabalik-koyu.svg">
+  <img alt="Akrabalıkta seviye başına doğruluk ve uydurulan lojistik eğriler" src="docs/gorseller/egri-akrabalik-acik.svg" width="100%">
 </picture>
 
-**Fable'ın tek hatası da aynı türden.** "had" kelimesinin bulunma hâlinde Fable, kendi
-gerekçesinde "haddini bilmek" örneğini verdiği hâlde *hadda* yazdı. Opus aynı soruda
-"son hadde kadar" örneğiyle doğru yanıtı (*hadde*) buldu. Hatalı yanıtlanan 21 maddenin
-altın cevapları tek tek elle denetlendi; hepsi doğru.
+**3. Açık modeller çoğu zaman cevaba ulaşamıyor.** Düşünen modeller cevabı yazmadan önce
+uzun bir iç akıl yürütme üretiyor ve bu, 4.096 tokenlık sınırı aşınca yanıt boş kalıyor.
+Gemma 4'te bu oran ek çekiminde %91, akrabalıkta %88. Bitirdiği yanıtlar ise çoğunlukla
+doğru: akrabalıkta 8'de 8, ek çekiminde 6'da 4. Qwen'de kesilen yanıtlar bir döngü
+gösteriyor: "ayak + -(I)mIz" sorusunda *"ayacımız? Hayır, bu yanlış … 'ayak' kelimesi özel
+bir durumdur"* gibi cümleleri bir yanıt içinde tekrar tekrar yazıyor ve cevaba hiç varmıyor.
 
-**Akrabalıkta Claude tavana yine dayandı, ama bu kez bir sınır olarak.** Haiku 2–12
-seviyelerinin 66 maddesinde, Opus ile Fable 8–12 seviyelerinin 30 maddesinde hiç
-yanılmadı. Yani bu modeller, 12 olgunun zincirlenmesini ve 3 çeldiriciyi ayıklamayı
-gerektiren sorularda hâlâ %50'nin çok üstünde. Bu görev, ölçüm tavanını "%100" yerine
-"en az 12 adım" olarak sayılaştırıyor. Daha uzun zincirler daha büyük aile ağaçları
-gerektiriyor; bu, bir sonraki sürümün işi.
+**Daha büyük bütçe sonucu değiştirmiyor (keşfedici, ön kayıtta yok).** Düşük puanın
+token sınırından gelip gelmediğini görmek için iki Gemma modelinin kesilen yanıtlarından,
+her görevde en kolay seviyelerdeki ilk altısını Claude'a verilen bütçeyle (16.000 token)
+yeniden sordum. Hangi maddelerin sorulacağını belirleyen kural ve betik, yanıtlar alınmadan
+önce commit'lendi.
 
-**Kumru görevi yapmıyor.** Akrabalıkta 66 yanıtın hepsi istemdeki biçim örneğinin kopyası
-("Cevap: <terim>"). Ek çekiminde ise ekleri eklemeden kökü geri yazıyor ("Cevap: sepet").
-Çalışma 1'deki gibi sorun bilgiden önce talimata uymak.
+- **Gemma 4, 12 sorunun hiçbirini bitiremedi.** Düşünme metinlerinin sonu aynı birkaç
+  satırın tekrarından oluşuyor: 12 yanıtın 11'inde son 3.000 karakterdeki satırların
+  %30'undan azı birbirinden farklı. Model bazen doğru cevabı buluyor ama düşünmeyi bitiremiyor.
+  "şehir + -(y)A" sorusunda düşünme metni şöyle bitiyor:
+  *Wait, "şehre" is "şehre". Wait, "şehre" is "şehre". …* Akrabalık sorusunda ise
+  *Therefore, Hakan is Buse's Dayı. Wait, let me just think if there's any other
+  possibility…* diye bitiyor. Yani sorun bütçe değil, sıcaklık 0'daki üretimin döngüye
+  girmesi.
+- **Turkish-Gemma 12 sorunun 10'unu bitirdi ama yalnızca 2'sini doğru yanıtladı.** İki
+  doğrunun ikisi de akrabalıkta. Ek çekiminde bitirdiği 5 yanıtın hepsi yanlış ve
+  çoğu Türkçe bir kelime değil (*alköllüklernizdan*, *okulcığdakıltan*). Kalan iki yanıt,
+  modelin 8.192 tokenlık bağlam sınırında durdu.
 
-**Ucuz model, doğru yanıt başına hâlâ ucuz.** Fable bir ek çekimi sorusunu ortalama 258
-çıktı tokenıyla, Opus 615, Haiku 1.087 tokenla çözüyor. Haiku'nun token kullanımı
-seviyeyle 456'dan 2.549'a çıkıyor, Fable'ınki 150'den 454'e. Liste fiyatıyla 1.000 doğru
-yanıtın maliyeti ek çekiminde Haiku için 0,84 $, Opus için 13,93 $, Fable için 13,80 $.
-Haiku 16 kat ucuz, ama yanıtlarının %30'u yanlış.
+Bütün yanıtlar, düşünme metinleriyle birlikte
+[butce-duyarlilik/](sonuclar/20261212-021951/butce-duyarlilik) klasöründe.
 
-**Harcama.** Ana koşu toplu işle 1,504 $ tuttu (Haiku 0,042 $, Opus 0,720 $, Fable
-0,743 $), pilotlar 0,165 $. Çalışma 2'nin Claude'a giden toplam harcaması **1,67 $** oldu;
-hedeflenen 2 $ sınırının altında. Ücretli koşunun kaydı:
-[ucretli-kosu-manifest.json](sonuclar/20261211-211005/ucretli-kosu-manifest.json).
+**4. Türkçe için eğitilmiş modeller avantaj sağlamıyor.** Turkish-Gemma ek çekiminde
+yanıtlarının %88'ini bitiriyor, ama bitirdiklerinin yalnızca %7'si doğru ve yazdığı
+kelimelerin çoğu Türkçe değil: pencere + -lAr → *pencüler*, sepet + -(I)nIz → *sepetin*,
+araba + 6 ek → *arabaılylnızınyıklar*. Kumru ek çekiminde kökü olduğu gibi geri yazıyor
+("Cevap: sepet"), akrabalıkta istemdeki biçim örneğini kopyalıyor ("Cevap: <terim>").
+Ek çekiminde Türkçe modellerle benzer boydaki genel modeller (Qwen 3.5, Gemma 4) arasındaki
+dört karşılaştırmanın hiçbiri anlamlı değil. Akrabalıkta tek anlamlı fark, genel model
+Qwen'in Kumru'dan iyi olması (12'ye 0, p = 0,004). Dört açık model de tabana yakın
+olduğu için bu görevler onları birbirinden ayıramıyor. Bu yüzden sonuç "Türkçe eğitimin
+etkisi yok" diye değil, "bu ölçümde fark görünmüyor" diye okunmalı.
+
+**5. Akrabalıkta Claude yine hatasız; bu kez tavan bir sayı.** Haiku 2–12 seviyelerinin 66
+maddesinde, Opus ile Fable 8–12 seviyelerinin 30 maddesinde hiç yanılmadı. Bu modeller 12
+olguyu zincirleyip 3 çeldiriciyi ayıklamayı gerektiren sorularda hâlâ %50'nin çok
+üstünde. Çalışma 1'deki "%100" yerine burada ölçülen şey "en az 12 adım". Daha uzun
+zincirler daha büyük aile ağaçları gerektiriyor; bu bir sonraki sürümün işi.
+
+**6. Doğru yanıtın maliyeti modelden modele 16 kat değişiyor.** Fable bir ek çekimi
+sorusunu ortalama 258 çıktı tokenıyla, Opus 615, Haiku 1.087 tokenla çözüyor. Liste
+fiyatıyla 1.000 doğru yanıt ek çekiminde Haiku için 0,84 $, Opus için 13,93 $, Fable için
+13,80 $ tutuyor. Haiku 16 kat ucuz, ama yanıtlarının %30'u yanlış.
+
+**Harcama.** Ana koşu toplu işle (Message Batches API, yarı fiyat) 1,504 $ tuttu: Haiku
+0,042 $, Opus 0,720 $, Fable 0,743 $. Pilotlar 0,165 $. Çalışma 2'nin Claude'a giden toplam
+harcaması **1,67 $** oldu. Ücretli koşunun kaydı:
+[ucretli-kosu-manifest.json](sonuclar/20261212-021951/ucretli-kosu-manifest.json).
+Yayımlanan koşu aynı önbellekten, hiçbir modeli yeniden çağırmadan üretildi.
+
+### Hipotezlerin durumu
+
+Hipotezler veriden önce [ön kayıtta](docs/CALISMA-2.md) yazıldı. Sonuçlar, beklentiyle
+uyuşsun uyuşmasın, olduğu gibi raporlanıyor.
+
+| Hipotez | Sonuç | Kanıt |
+|---|---|---|
+| **H1.** Her modelde zorluk arttıkça doğruluk düşer | **Kısmen.** Açık modellerde evet, Claude'da hayır | Qwen, Gemma 4 ve Turkish-Gemma'nın 6 eğiminin hepsi negatif ve anlamlı. Haiku'nun ek çekimi eğimi sıfır (−0,01; −0,18…0,16). Hipotez "her modelde" dediği için yazıldığı biçimiyle desteklenmedi. |
+| **H2.** Ek çekiminde en az bir Claude çifti ayrılır | **Desteklendi** | Haiku–Opus 0'a 20, Haiku–Fable 0'a 19 madde; p < 0,001. Opus–Fable ayrılmıyor (1'e 0, p = 1). |
+| **H3.** Her açık modelin eşiği her Claude modelininkinden düşüktür | **Desteklendi** | İki görevde 24 açık model–Claude çiftinin hepsinde p < 0,001. Bütçeyi 16.000 tokena çıkarmak farkı kapatmıyor (bulgu 3). |
+| AS3. Hatalar nerede? | Betimlendi | Haiku: alıntı köklerde %90,9, ikizleşenlerde %45,5 hata; ünlü düşmesi olan ve ünlüyle biten köklerde %0. |
+| AS4. Türkçeye özel eğitim fark yaratır mı? | Fark görünmedi | Türkçe ve genel açık modeller arasındaki 4 ek çekimi çiftinin hiçbiri anlamlı değil; hepsi tabana yakın. |
+| AS5. Maliyet | Betimlendi | Bulgu 6. |
+
+### Bu çalışmanın sınırları
+
+- **Ölçek iki uçta da dolu.** Claude modelleri akrabalıkta en zor seviyenin de üstünde,
+  açık modeller ek çekiminde en kolay seviyenin de altında. Eşikler bu uçlarda bir sayı
+  değil, bir sınır (">12", "<1").
+- **Yerel modeller sıcaklık 0 ile koşuldu.** Ön kayıt tekrarlanabilirlik için bunu sabitledi.
+  Ancak düşünen modellerin üreticileri açgözlü (sıcaklık 0) üretimi önermez, çünkü tekrar
+  döngülerini artırır. Gözlenen döngüler bunun bir sonucu olabilir. Claude modellerinde
+  sıcaklık verilmedi; API'nin varsayılan örneklemesiyle çalıştılar.
+- **Token bütçesi farklı.** Yerel modeller 4.096, Claude modelleri 16.000 tokenla çalıştı.
+  Etkisi bulgu 3'te 24 maddeyle ölçüldü. Bu küçük bir örneklem ve yalnızca en kolay
+  seviyeleri kapsıyor.
+- **Seviye başına 6 madde, her madde bir kez.** Seviye başına aralıklar geniş; eşik bütün
+  maddelerden kestirildiği için daha dar.
 
 ## Çalışma 1: dört görev, yedi model (Aralık 2026)
 
@@ -291,7 +376,7 @@ hiç düşünmeden doğrudan harfi verdi; maliyetlerinin çoğu girdi token'lar�
 
 ### Sonuçları doğrulamak
 
-Yayımlanan iki koşunun (Çalışma 1: `20261211-142214`, Çalışma 2: `20261211-211005`) bütün
+Yayımlanan iki koşunun (Çalışma 1: `20261211-142214`, Çalışma 2: `20261212-021951`) bütün
 ham kayıtları depodadır:
 
 ```
@@ -302,12 +387,17 @@ sonuclar/20261211-142214/
 └── responses/<model>/<görev>.jsonl   # her istem, ham yanıt, okunan seçenek, hakem oyları
 ```
 
+Çalışma 2'nin klasöründe ayrıca şunlar var: `analiz.md` (ön kayıtlı analizin bütün
+tabloları), `ucretli-kosu-manifest.json` (Claude'a para ödenen toplu iş koşusunun kaydı,
+harcamasıyla birlikte) ve `butce-duyarlilik/` (16.000 tokenla yeniden sorulan maddeler,
+düşünme metinleriyle).
+
 Bunları kendi bilgisayarınızda yeniden hesaplamak için bir API anahtarı gerekmez:
 
 ```bash
 turkeval verify sonuclar/20261211-142214
-turkeval verify sonuclar/20261211-211005
-python scripts/calisma2.py sonuclar/20261211-211005 /tmp/grafikler   # Çalışma 2 analizi
+turkeval verify sonuclar/20261212-021951
+python scripts/calisma2.py sonuclar/20261212-021951 /tmp/grafikler   # Çalışma 2 analizi
 ```
 
 Komut önce veri dosyalarının özetlerini manifest'teki özetlerle karşılaştırır. Sonra her
@@ -503,7 +593,8 @@ eşleştirmesinde kullanılır; verilmezse sağlayıcıdan ve model adından ç�
   örtüşen modeller arasında sıralama iddia edilmemeli.
 - **Tavan etkisi (Çalışma 1).** Öncü modeller dört görevde de tavanda; Çalışma 1 onları
   ayırt etmiyor. Çalışma 2 bunun için tasarlandı; onun kendi sınırları
-  [ön kayıtta](docs/CALISMA-2.md#7-geçerlik-tehditleri) ayrıca listelenir.
+  [Çalışma 2 bölümünde](#bu-çalışmanın-sınırları) ve
+  [ön kayıtta](docs/CALISMA-2.md#7-geçerlik-tehditleri) listelenir.
 - **Farklı çalışma koşulları.** Açık modeller 4 bit (Q4_K_M) nicemlemeyle koştu; Kumru Q8_0
   ile koştu. Tam duyarlıklı ağırlıklar farklı sonuç verebilir. Qwen 3.5 düşünme kapalı
   koştu: Ollama bu mimaride paralel istek işlemiyor ve düşünme açıkken tam koşu yaklaşık
