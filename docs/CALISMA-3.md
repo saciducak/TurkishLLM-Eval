@@ -259,4 +259,64 @@ Pilottan sonra yapılan değişiklikler:
 
 ## 8. Ön kayıttan sapmalar
 
-(Henüz yok.)
+- **Yerel koşu yeniden başlatıldı.** İlk yerel koşu, oturum kapandığı için yarıda kaldı
+  (Gemma 4'ün 108 maddesinden 32'si yanıtlanmıştı). Yarım klasör silindi ve koşu aynı
+  yapılandırmayla yeniden başlatıldı; önbellekteki 32 yanıt yeniden kullanıldı. Sıcaklık 0
+  olduğu için bu yanıtlar yeniden sorulsa da aynı olurdu. Madde kümesi ve ayarlar değişmedi.
+- **Keşfedici bir tablo eklendi** (`ed26ea6`): "istisna gibi çekme". Yerel modellerin
+  yanıtlarında -al ile biten gerçek ve uydurma kelimelere ince ek getirildiği görüldü
+  (*fadalde*, *çakalde*). Tablo bu yanıtlar görüldükten sonra eklendi, ön kayıtlı
+  hipotezlerin hiçbirinin yerine geçmez ve README'de keşfedici diye işaretlidir.
+- **Puanlamada bir gösterim hatası düzeltildi** (`4671412`). Hiç yanlışı olmayan bir modelde
+  (Opus, Fable) aşırı düzenleme oranının aralığı sayı yerine NaN yazılıyordu. NaN kendisine
+  eşit olmadığı için `turkeval verify` bu iki skoru eşleşmedi diye gösterdi. Aralık artık
+  boş (`null`) yazılıyor. Hiçbir skor değişmedi; ilk resmî koşu silinip aynı önbellekten
+  yeniden üretildi.
+- **Altın cevap denetimi.** Üç Claude modelinin de yanıldığı madde yok; Opus ve Fable 108
+  maddenin hepsini doğru yanıtladı. Denetlenecek madde çıkmadı.
+- **Maliyet.** Claude'a giden harcama 0,644 $ oldu (tahmin 0,85 $, sınır 1,25 $). Pilot
+  yalnızca yerel modellerle yapıldığı için başka ücret ödenmedi.
+
+## 9. Sonuçlar
+
+Yayımlanan koşu `sonuclar/20261213-193415`; bütün tablolar `analiz.md` dosyasında, ücretli
+toplu iş koşusunun kaydı `ucretli-kosu-manifest.json` dosyasında.
+
+| Model | Gerçek | Uydurma | İstisna | Ezber farkı | İstisna farkı | İstisna yanlışlarında kuralın biçimi |
+|---|---|---|---|---|---|---|
+| Claude Opus 5.5 | 36/36 | 36/36 | 36/36 | 0 | 0 | yanlış yok |
+| Claude Fable 5.2 | 36/36 | 36/36 | 36/36 | 0 | 0 | yanlış yok |
+| Claude Haiku 5.5 | 36/36 | 36/36 | 15/36 | 0 | +58 (+42…+75) | 21/21 |
+| Turkish-Gemma-9b-T1 | 33/36 | 24/36 | 25/36 | +25 (+8…+39) | +22 (+3…+42) | 5/11 |
+| Gemma 4 12B | 33/36 | 23/36 | 20/36 | +28 (+14…+42) | +36 (+17…+56) | 9/16 |
+| Qwen3.5-9B | 29/36 | 25/36 | 21/36 | +11 (0…+22) | +22 (+6…+42) | 0/15 |
+| Kumru-2B | 0/36 | 0/36 | 0/36 | görevi yapamadı | | |
+
+| Hipotez | Durum | Kanıt |
+|---|---|---|
+| H1: açık modellerde ezber farkı > 0 | **Kısmen** | Turkish-Gemma ve Gemma 4'te aralığın alt ucu 0'ın üstünde. Qwen'de fark +11 puan, ama aralığın alt ucu tam 0; ölçüt "0'ın üstünde" dediği için Qwen'de desteklenmedi. Kumru görevi yapamadı (gerçek kelimede %0) ve sınanmadı. |
+| H2: Claude kuralı biliyor | **Desteklendi** | Üç Claude modeli de uydurma ikizlerin 36'sını da doğru çekti; ezber farkı üçünde de 0 (0…0). |
+| H3: istisnalar zordur | **Kısmen** | Haiku ve üç açık modelde destekleniyor. Opus ve Fable istisnaların hepsini bildi; ön kayıtta beklendiği gibi bu ikisinde tutmadı. |
+| H4: istisna yanlışları kuralın biçimidir | **Desteklenmedi** | Görevi yapabilen modellerde birlikte 35/63, %55,6 (43,3–67,2); alt uç %50'nin altında. Modeller çok farklı: Haiku'da 21/21, Gemma 4'te 9/16, Turkish-Gemma'da 5/11, Qwen'de 0/15. Qwen istisnalarda başka bir ek yazıyor (*hayalin*, *festivalin*). |
+| AS3: Türkçe için eğitilmiş modeller | Betimlendi | Turkish-Gemma istisnalarda açık modellerin en iyisi (%69,4; Gemma 4 %55,6, Qwen %58,3), ama aralıklar örtüşüyor. Kumru üç çalışmada da görevi yapamadı. |
+| AS4: ek türü | Betimlendi | Haiku'nun istisna hataları çokluk (3/12 doğru) ve bulunma (4/12) eklerinde; belirtme hâlinde 8/12 doğru. Qwen'in zayıf yeri belirtme hâli (gerçek kelimede 7/12): ilgi hâli yazıyor. |
+
+**Keşfedici bulgu: benzeterek çekme.** Görevi yapabilen açık modeller, istisnalarla aynı
+biçimde biten -al'li gerçek ve uydurma kelimelerin %16,7'sine (9/54) istisna gibi ince ek
+getirdi (*fadalde*, *famsalde*, *çakalde*). Öbür kalın ünlülü kelimelerde bu oran %2,8
+(2/72). Claude modellerinde hiç görülmedi.
+
+**Haiku'nun bildiği biçimler.** Haiku'nun doğru yazdığı istisna biçimlerinin çoğu belirtme
+hâlinde: *rolü*, *golü*, *alkolü*, *kontrolü*, *kabulü*. Aynı kelimelerin çokluk ve bulunma
+hâllerini kurala göre yazdı (*rollar*, *rolda*). Belirtme hâlinin bu biçimleri iyelik ekli
+biçimle aynı yazılır ve metinlerde çok sık geçer ("önemli bir rolü var"). Bu, Haiku'nun
+kelimenin istisna olduğunu değil, sık gördüğü biçimi hatırladığını düşündürüyor. Kelime
+sıklıkları ölçülmediği için bu bir yorumdur.
+
+**Opus'un tek düzeltmesi.** Opus 108 yanıtın birinde (*hayal* + bulunma) önce "Cevap: hayalda"
+yazdı, aynı yanıtta "Düzeltme: … 'Hayal' kelimesindeki 'l' ince okunan bir 'l'dir" diyerek
+*hayalde*'ye geçti. Okuma kuralı son "Cevap:" satırını aldığı için doğru sayıldı.
+
+**Bir sonraki sürüm için.** (1) Kelime sıklığını ölçüp Haiku'nun doğru yazdığı biçimlerin
+sık biçimler olduğunu sınamak. (2) Benzeterek çekme bulgusunu ön kayıtlı bir hipotez olarak,
+istisnalara benzeyen ve benzemeyen uydurma kelimelerle yeniden sınamak.

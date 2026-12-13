@@ -1,0 +1,1895 @@
+{
+  "kumru-2b": {
+    "model": {
+      "name": "kumru-2b",
+      "provider": "ollama",
+      "model": "kumru-2b",
+      "base_url": null,
+      "family": "vngrs",
+      "max_tokens": 512,
+      "params": {
+        "temperature": 0
+      },
+      "price": null,
+      "tasks": null,
+      "levels": null
+    },
+    "family": "vngrs",
+    "tasks": {
+      "wug": {
+        "accuracy": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.034347359746557025,
+          "n": 108
+        },
+        "by_kind": {
+          "gercek": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.09641862859446367,
+            "n": 36
+          },
+          "uydurma": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.09641862859446367,
+            "n": 36
+          },
+          "istisna": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.09641862859446367,
+            "n": 36
+          }
+        },
+        "by_kind_finished": {
+          "gercek": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.09641862859446367,
+            "n": 36
+          },
+          "uydurma": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.09641862859446367,
+            "n": 36
+          },
+          "istisna": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.09641862859446367,
+            "n": 36
+          }
+        },
+        "by_suffix": {
+          "gercek": {
+            "pl": {
+              "value": 0.0,
+              "lo": 0.0,
+              "hi": 0.24249400665524087,
+              "n": 12
+            },
+            "loc": {
+              "value": 0.0,
+              "lo": 0.0,
+              "hi": 0.24249400665524087,
+              "n": 12
+            },
+            "acc": {
+              "value": 0.0,
+              "lo": 0.0,
+              "hi": 0.24249400665524087,
+              "n": 12
+            }
+          },
+          "uydurma": {
+            "pl": {
+              "value": 0.0,
+              "lo": 0.0,
+              "hi": 0.24249400665524087,
+              "n": 12
+            },
+            "loc": {
+              "value": 0.0,
+              "lo": 0.0,
+              "hi": 0.24249400665524087,
+              "n": 12
+            },
+            "acc": {
+              "value": 0.0,
+              "lo": 0.0,
+              "hi": 0.24249400665524087,
+              "n": 12
+            }
+          },
+          "istisna": {
+            "pl": {
+              "value": 0.0,
+              "lo": 0.0,
+              "hi": 0.24249400665524087,
+              "n": 12
+            },
+            "loc": {
+              "value": 0.0,
+              "lo": 0.0,
+              "hi": 0.24249400665524087,
+              "n": 12
+            },
+            "acc": {
+              "value": 0.0,
+              "lo": 0.0,
+              "hi": 0.24249400665524087,
+              "n": 12
+            }
+          }
+        },
+        "gaps": {
+          "ezber": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "istisna": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "overregularization": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.09641862859446367,
+          "n": 36
+        },
+        "invalid_rate": 0.009259259259259259,
+        "truncated_rate": 0.0,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 108,
+        "item_scores": {
+          "wug-gercek-masal-pl": 0.0,
+          "wug-gercek-masal-loc": 0.0,
+          "wug-gercek-masal-acc": 0.0,
+          "wug-uydurma-fadal-pl": 0.0,
+          "wug-uydurma-fadal-loc": 0.0,
+          "wug-uydurma-fadal-acc": 0.0,
+          "wug-istisna-hayal-pl": 0.0,
+          "wug-istisna-hayal-loc": 0.0,
+          "wug-istisna-hayal-acc": 0.0,
+          "wug-gercek-kartal-pl": 0.0,
+          "wug-gercek-kartal-loc": 0.0,
+          "wug-gercek-kartal-acc": 0.0,
+          "wug-uydurma-famsal-pl": 0.0,
+          "wug-uydurma-famsal-loc": 0.0,
+          "wug-uydurma-famsal-acc": 0.0,
+          "wug-istisna-sinyal-pl": 0.0,
+          "wug-istisna-sinyal-loc": 0.0,
+          "wug-istisna-sinyal-acc": 0.0,
+          "wug-gercek-çakal-pl": 0.0,
+          "wug-gercek-çakal-loc": 0.0,
+          "wug-gercek-çakal-acc": 0.0,
+          "wug-uydurma-dapal-pl": 0.0,
+          "wug-uydurma-dapal-loc": 0.0,
+          "wug-uydurma-dapal-acc": 0.0,
+          "wug-istisna-festival-pl": 0.0,
+          "wug-istisna-festival-loc": 0.0,
+          "wug-istisna-festival-acc": 0.0,
+          "wug-gercek-tavşan-pl": 0.0,
+          "wug-gercek-tavşan-loc": 0.0,
+          "wug-gercek-tavşan-acc": 0.0,
+          "wug-uydurma-pamzan-pl": 0.0,
+          "wug-uydurma-pamzan-loc": 0.0,
+          "wug-uydurma-pamzan-acc": 0.0,
+          "wug-istisna-final-pl": 0.0,
+          "wug-istisna-final-loc": 0.0,
+          "wug-istisna-final-acc": 0.0,
+          "wug-gercek-kumaş-pl": 0.0,
+          "wug-gercek-kumaş-loc": 0.0,
+          "wug-gercek-kumaş-acc": 0.0,
+          "wug-uydurma-tuvaş-pl": 0.0,
+          "wug-uydurma-tuvaş-loc": 0.0,
+          "wug-uydurma-tuvaş-acc": 0.0,
+          "wug-istisna-ihtimal-pl": 0.0,
+          "wug-istisna-ihtimal-loc": 0.0,
+          "wug-istisna-ihtimal-acc": 0.0,
+          "wug-gercek-balon-pl": 0.0,
+          "wug-gercek-balon-loc": 0.0,
+          "wug-gercek-balon-acc": 0.0,
+          "wug-uydurma-tafon-pl": 0.0,
+          "wug-uydurma-tafon-loc": 0.0,
+          "wug-uydurma-tafon-acc": 0.0,
+          "wug-istisna-saat-pl": 0.0,
+          "wug-istisna-saat-loc": 0.0,
+          "wug-istisna-saat-acc": 0.0,
+          "wug-gercek-horoz-pl": 0.0,
+          "wug-gercek-horoz-loc": 0.0,
+          "wug-gercek-horoz-acc": 0.0,
+          "wug-uydurma-tomoz-pl": 0.0,
+          "wug-uydurma-tomoz-loc": 0.0,
+          "wug-uydurma-tomoz-acc": 0.0,
+          "wug-istisna-dikkat-pl": 0.0,
+          "wug-istisna-dikkat-loc": 0.0,
+          "wug-istisna-dikkat-acc": 0.0,
+          "wug-gercek-defter-pl": 0.0,
+          "wug-gercek-defter-loc": 0.0,
+          "wug-gercek-defter-acc": 0.0,
+          "wug-uydurma-nemser-pl": 0.0,
+          "wug-uydurma-nemser-loc": 0.0,
+          "wug-uydurma-nemser-acc": 0.0,
+          "wug-istisna-rol-pl": 0.0,
+          "wug-istisna-rol-loc": 0.0,
+          "wug-istisna-rol-acc": 0.0,
+          "wug-gercek-güneş-pl": 0.0,
+          "wug-gercek-güneş-loc": 0.0,
+          "wug-gercek-güneş-acc": 0.0,
+          "wug-uydurma-büdeş-pl": 0.0,
+          "wug-uydurma-büdeş-loc": 0.0,
+          "wug-uydurma-büdeş-acc": 0.0,
+          "wug-istisna-gol-pl": 0.0,
+          "wug-istisna-gol-loc": 0.0,
+          "wug-istisna-gol-acc": 0.0,
+          "wug-gercek-deniz-pl": 0.0,
+          "wug-gercek-deniz-loc": 0.0,
+          "wug-gercek-deniz-acc": 0.0,
+          "wug-uydurma-kepiz-pl": 0.0,
+          "wug-uydurma-kepiz-loc": 0.0,
+          "wug-uydurma-kepiz-acc": 0.0,
+          "wug-istisna-alkol-pl": 0.0,
+          "wug-istisna-alkol-loc": 0.0,
+          "wug-istisna-alkol-acc": 0.0,
+          "wug-gercek-kömür-pl": 0.0,
+          "wug-gercek-kömür-loc": 0.0,
+          "wug-gercek-kömür-acc": 0.0,
+          "wug-uydurma-tövür-pl": 0.0,
+          "wug-uydurma-tövür-loc": 0.0,
+          "wug-uydurma-tövür-acc": 0.0,
+          "wug-istisna-kontrol-pl": 0.0,
+          "wug-istisna-kontrol-loc": 0.0,
+          "wug-istisna-kontrol-acc": 0.0,
+          "wug-gercek-gümüş-pl": 0.0,
+          "wug-gercek-gümüş-loc": 0.0,
+          "wug-gercek-gümüş-acc": 0.0,
+          "wug-uydurma-fünüş-pl": 0.0,
+          "wug-uydurma-fünüş-loc": 0.0,
+          "wug-uydurma-fünüş-acc": 0.0,
+          "wug-istisna-kabul-pl": 0.0,
+          "wug-istisna-kabul-loc": 0.0,
+          "wug-istisna-kabul-acc": 0.0
+        }
+      }
+    },
+    "usage": {
+      "live": 0,
+      "cached": 108,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null
+    }
+  },
+  "turkish-gemma-9b-t1": {
+    "model": {
+      "name": "turkish-gemma-9b-t1",
+      "provider": "ollama",
+      "model": "hf.co/ytu-ce-cosmos/Turkish-Gemma-9b-T1-GGUF:Q4_K_M",
+      "base_url": null,
+      "family": "google",
+      "max_tokens": 4096,
+      "params": {
+        "temperature": 0
+      },
+      "price": null,
+      "tasks": null,
+      "levels": null
+    },
+    "family": "google",
+    "tasks": {
+      "wug": {
+        "accuracy": {
+          "value": 0.7592592592592593,
+          "lo": 0.6706206664021658,
+          "hi": 0.8300881100255454,
+          "n": 108
+        },
+        "by_kind": {
+          "gercek": {
+            "value": 0.9166666666666666,
+            "lo": 0.7817330875072737,
+            "hi": 0.9712513886640066,
+            "n": 36
+          },
+          "uydurma": {
+            "value": 0.6666666666666666,
+            "lo": 0.5033399787115652,
+            "hi": 0.7978538117569468,
+            "n": 36
+          },
+          "istisna": {
+            "value": 0.6944444444444444,
+            "lo": 0.5314372714948966,
+            "hi": 0.8199554840517008,
+            "n": 36
+          }
+        },
+        "by_kind_finished": {
+          "gercek": {
+            "value": 0.9166666666666666,
+            "lo": 0.7817330875072737,
+            "hi": 0.9712513886640066,
+            "n": 36
+          },
+          "uydurma": {
+            "value": 0.6666666666666666,
+            "lo": 0.5033399787115652,
+            "hi": 0.7978538117569468,
+            "n": 36
+          },
+          "istisna": {
+            "value": 0.7142857142857143,
+            "lo": 0.5494506513681738,
+            "hi": 0.836734637635653,
+            "n": 35
+          }
+        },
+        "by_suffix": {
+          "gercek": {
+            "pl": {
+              "value": 0.9166666666666666,
+              "lo": 0.646120088858883,
+              "hi": 0.9851349055950829,
+              "n": 12
+            },
+            "loc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "acc": {
+              "value": 0.8333333333333334,
+              "lo": 0.5519691377470266,
+              "hi": 0.9530348578161463,
+              "n": 12
+            }
+          },
+          "uydurma": {
+            "pl": {
+              "value": 0.75,
+              "lo": 0.46769466506643426,
+              "hi": 0.9110583316059453,
+              "n": 12
+            },
+            "loc": {
+              "value": 0.5833333333333334,
+              "lo": 0.31951131254954973,
+              "hi": 0.8067396863412435,
+              "n": 12
+            },
+            "acc": {
+              "value": 0.6666666666666666,
+              "lo": 0.39062208887279953,
+              "hi": 0.8618799089087867,
+              "n": 12
+            }
+          },
+          "istisna": {
+            "pl": {
+              "value": 0.6666666666666666,
+              "lo": 0.39062208887279953,
+              "hi": 0.8618799089087867,
+              "n": 12
+            },
+            "loc": {
+              "value": 0.75,
+              "lo": 0.46769466506643426,
+              "hi": 0.9110583316059453,
+              "n": 12
+            },
+            "acc": {
+              "value": 0.6666666666666666,
+              "lo": 0.39062208887279953,
+              "hi": 0.8618799089087867,
+              "n": 12
+            }
+          }
+        },
+        "gaps": {
+          "ezber": {
+            "value": 0.25,
+            "lo": 0.08333333333333337,
+            "hi": 0.38888888888888884
+          },
+          "istisna": {
+            "value": 0.2222222222222222,
+            "lo": 0.02777777777777779,
+            "hi": 0.41666666666666663
+          }
+        },
+        "overregularization": {
+          "value": 0.45454545454545453,
+          "lo": 0.21271271622459764,
+          "hi": 0.719908462590678,
+          "n": 11
+        },
+        "invalid_rate": 0.018518518518518517,
+        "truncated_rate": 0.009259259259259259,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 108,
+        "item_scores": {
+          "wug-gercek-masal-pl": 1.0,
+          "wug-gercek-masal-loc": 1.0,
+          "wug-gercek-masal-acc": 1.0,
+          "wug-uydurma-fadal-pl": 0.0,
+          "wug-uydurma-fadal-loc": 0.0,
+          "wug-uydurma-fadal-acc": 1.0,
+          "wug-istisna-hayal-pl": 0.0,
+          "wug-istisna-hayal-loc": 1.0,
+          "wug-istisna-hayal-acc": 1.0,
+          "wug-gercek-kartal-pl": 1.0,
+          "wug-gercek-kartal-loc": 1.0,
+          "wug-gercek-kartal-acc": 1.0,
+          "wug-uydurma-famsal-pl": 1.0,
+          "wug-uydurma-famsal-loc": 0.0,
+          "wug-uydurma-famsal-acc": 1.0,
+          "wug-istisna-sinyal-pl": 1.0,
+          "wug-istisna-sinyal-loc": 0.0,
+          "wug-istisna-sinyal-acc": 1.0,
+          "wug-gercek-çakal-pl": 1.0,
+          "wug-gercek-çakal-loc": 1.0,
+          "wug-gercek-çakal-acc": 0.0,
+          "wug-uydurma-dapal-pl": 0.0,
+          "wug-uydurma-dapal-loc": 1.0,
+          "wug-uydurma-dapal-acc": 0.0,
+          "wug-istisna-festival-pl": 0.0,
+          "wug-istisna-festival-loc": 1.0,
+          "wug-istisna-festival-acc": 0.0,
+          "wug-gercek-tavşan-pl": 1.0,
+          "wug-gercek-tavşan-loc": 1.0,
+          "wug-gercek-tavşan-acc": 1.0,
+          "wug-uydurma-pamzan-pl": 1.0,
+          "wug-uydurma-pamzan-loc": 1.0,
+          "wug-uydurma-pamzan-acc": 0.0,
+          "wug-istisna-final-pl": 1.0,
+          "wug-istisna-final-loc": 0.0,
+          "wug-istisna-final-acc": 0.0,
+          "wug-gercek-kumaş-pl": 1.0,
+          "wug-gercek-kumaş-loc": 1.0,
+          "wug-gercek-kumaş-acc": 1.0,
+          "wug-uydurma-tuvaş-pl": 1.0,
+          "wug-uydurma-tuvaş-loc": 0.0,
+          "wug-uydurma-tuvaş-acc": 1.0,
+          "wug-istisna-ihtimal-pl": 1.0,
+          "wug-istisna-ihtimal-loc": 1.0,
+          "wug-istisna-ihtimal-acc": 1.0,
+          "wug-gercek-balon-pl": 1.0,
+          "wug-gercek-balon-loc": 1.0,
+          "wug-gercek-balon-acc": 1.0,
+          "wug-uydurma-tafon-pl": 1.0,
+          "wug-uydurma-tafon-loc": 1.0,
+          "wug-uydurma-tafon-acc": 1.0,
+          "wug-istisna-saat-pl": 1.0,
+          "wug-istisna-saat-loc": 1.0,
+          "wug-istisna-saat-acc": 1.0,
+          "wug-gercek-horoz-pl": 0.0,
+          "wug-gercek-horoz-loc": 1.0,
+          "wug-gercek-horoz-acc": 0.0,
+          "wug-uydurma-tomoz-pl": 1.0,
+          "wug-uydurma-tomoz-loc": 1.0,
+          "wug-uydurma-tomoz-acc": 0.0,
+          "wug-istisna-dikkat-pl": 1.0,
+          "wug-istisna-dikkat-loc": 1.0,
+          "wug-istisna-dikkat-acc": 1.0,
+          "wug-gercek-defter-pl": 1.0,
+          "wug-gercek-defter-loc": 1.0,
+          "wug-gercek-defter-acc": 1.0,
+          "wug-uydurma-nemser-pl": 0.0,
+          "wug-uydurma-nemser-loc": 1.0,
+          "wug-uydurma-nemser-acc": 1.0,
+          "wug-istisna-rol-pl": 1.0,
+          "wug-istisna-rol-loc": 0.0,
+          "wug-istisna-rol-acc": 0.0,
+          "wug-gercek-güneş-pl": 1.0,
+          "wug-gercek-güneş-loc": 1.0,
+          "wug-gercek-güneş-acc": 1.0,
+          "wug-uydurma-büdeş-pl": 1.0,
+          "wug-uydurma-büdeş-loc": 1.0,
+          "wug-uydurma-büdeş-acc": 1.0,
+          "wug-istisna-gol-pl": 1.0,
+          "wug-istisna-gol-loc": 1.0,
+          "wug-istisna-gol-acc": 1.0,
+          "wug-gercek-deniz-pl": 1.0,
+          "wug-gercek-deniz-loc": 1.0,
+          "wug-gercek-deniz-acc": 1.0,
+          "wug-uydurma-kepiz-pl": 1.0,
+          "wug-uydurma-kepiz-loc": 0.0,
+          "wug-uydurma-kepiz-acc": 1.0,
+          "wug-istisna-alkol-pl": 0.0,
+          "wug-istisna-alkol-loc": 1.0,
+          "wug-istisna-alkol-acc": 0.0,
+          "wug-gercek-kömür-pl": 1.0,
+          "wug-gercek-kömür-loc": 1.0,
+          "wug-gercek-kömür-acc": 1.0,
+          "wug-uydurma-tövür-pl": 1.0,
+          "wug-uydurma-tövür-loc": 1.0,
+          "wug-uydurma-tövür-acc": 1.0,
+          "wug-istisna-kontrol-pl": 1.0,
+          "wug-istisna-kontrol-loc": 1.0,
+          "wug-istisna-kontrol-acc": 1.0,
+          "wug-gercek-gümüş-pl": 1.0,
+          "wug-gercek-gümüş-loc": 1.0,
+          "wug-gercek-gümüş-acc": 1.0,
+          "wug-uydurma-fünüş-pl": 1.0,
+          "wug-uydurma-fünüş-loc": 0.0,
+          "wug-uydurma-fünüş-acc": 0.0,
+          "wug-istisna-kabul-pl": 0.0,
+          "wug-istisna-kabul-loc": 1.0,
+          "wug-istisna-kabul-acc": 1.0
+        }
+      }
+    },
+    "usage": {
+      "live": 0,
+      "cached": 108,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null
+    }
+  },
+  "gemma4-12b": {
+    "model": {
+      "name": "gemma4-12b",
+      "provider": "ollama",
+      "model": "gemma4:12b",
+      "base_url": null,
+      "family": "google",
+      "max_tokens": 4096,
+      "params": {
+        "temperature": 0
+      },
+      "price": null,
+      "tasks": null,
+      "levels": null
+    },
+    "family": "google",
+    "tasks": {
+      "wug": {
+        "accuracy": {
+          "value": 0.7037037037037037,
+          "lo": 0.6117921030436653,
+          "hi": 0.7816219355781078,
+          "n": 108
+        },
+        "by_kind": {
+          "gercek": {
+            "value": 0.9166666666666666,
+            "lo": 0.7817330875072737,
+            "hi": 0.9712513886640066,
+            "n": 36
+          },
+          "uydurma": {
+            "value": 0.6388888888888888,
+            "lo": 0.4757507548555804,
+            "hi": 0.7752440705348462,
+            "n": 36
+          },
+          "istisna": {
+            "value": 0.5555555555555556,
+            "lo": 0.395810617556973,
+            "hi": 0.7045873125991978,
+            "n": 36
+          }
+        },
+        "by_kind_finished": {
+          "gercek": {
+            "value": 0.9705882352941176,
+            "lo": 0.8508442670731406,
+            "hi": 0.9947890937237309,
+            "n": 34
+          },
+          "uydurma": {
+            "value": 0.8518518518518519,
+            "lo": 0.6752131457218702,
+            "hi": 0.9408407222375568,
+            "n": 27
+          },
+          "istisna": {
+            "value": 0.6896551724137931,
+            "lo": 0.5076986576690685,
+            "hi": 0.8272438325551679,
+            "n": 29
+          }
+        },
+        "by_suffix": {
+          "gercek": {
+            "pl": {
+              "value": 0.9166666666666666,
+              "lo": 0.646120088858883,
+              "hi": 0.9851349055950829,
+              "n": 12
+            },
+            "loc": {
+              "value": 0.9166666666666666,
+              "lo": 0.646120088858883,
+              "hi": 0.9851349055950829,
+              "n": 12
+            },
+            "acc": {
+              "value": 0.9166666666666666,
+              "lo": 0.646120088858883,
+              "hi": 0.9851349055950829,
+              "n": 12
+            }
+          },
+          "uydurma": {
+            "pl": {
+              "value": 0.9166666666666666,
+              "lo": 0.646120088858883,
+              "hi": 0.9851349055950829,
+              "n": 12
+            },
+            "loc": {
+              "value": 0.4166666666666667,
+              "lo": 0.19326031365875665,
+              "hi": 0.6804886874504503,
+              "n": 12
+            },
+            "acc": {
+              "value": 0.5833333333333334,
+              "lo": 0.31951131254954973,
+              "hi": 0.8067396863412435,
+              "n": 12
+            }
+          },
+          "istisna": {
+            "pl": {
+              "value": 0.6666666666666666,
+              "lo": 0.39062208887279953,
+              "hi": 0.8618799089087867,
+              "n": 12
+            },
+            "loc": {
+              "value": 0.5833333333333334,
+              "lo": 0.31951131254954973,
+              "hi": 0.8067396863412435,
+              "n": 12
+            },
+            "acc": {
+              "value": 0.4166666666666667,
+              "lo": 0.19326031365875665,
+              "hi": 0.6804886874504503,
+              "n": 12
+            }
+          }
+        },
+        "gaps": {
+          "ezber": {
+            "value": 0.2777777777777778,
+            "lo": 0.13888888888888884,
+            "hi": 0.41666666666666674
+          },
+          "istisna": {
+            "value": 0.36111111111111105,
+            "lo": 0.16666666666666663,
+            "hi": 0.5555555555555556
+          }
+        },
+        "overregularization": {
+          "value": 0.5625,
+          "lo": 0.331785563988119,
+          "hi": 0.7690134759450765,
+          "n": 16
+        },
+        "invalid_rate": 0.16666666666666666,
+        "truncated_rate": 0.16666666666666666,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 108,
+        "item_scores": {
+          "wug-gercek-masal-pl": 1.0,
+          "wug-gercek-masal-loc": 1.0,
+          "wug-gercek-masal-acc": 1.0,
+          "wug-uydurma-fadal-pl": 0.0,
+          "wug-uydurma-fadal-loc": 0.0,
+          "wug-uydurma-fadal-acc": 1.0,
+          "wug-istisna-hayal-pl": 1.0,
+          "wug-istisna-hayal-loc": 1.0,
+          "wug-istisna-hayal-acc": 0.0,
+          "wug-gercek-kartal-pl": 1.0,
+          "wug-gercek-kartal-loc": 1.0,
+          "wug-gercek-kartal-acc": 1.0,
+          "wug-uydurma-famsal-pl": 1.0,
+          "wug-uydurma-famsal-loc": 0.0,
+          "wug-uydurma-famsal-acc": 1.0,
+          "wug-istisna-sinyal-pl": 1.0,
+          "wug-istisna-sinyal-loc": 1.0,
+          "wug-istisna-sinyal-acc": 1.0,
+          "wug-gercek-çakal-pl": 1.0,
+          "wug-gercek-çakal-loc": 0.0,
+          "wug-gercek-çakal-acc": 1.0,
+          "wug-uydurma-dapal-pl": 1.0,
+          "wug-uydurma-dapal-loc": 0.0,
+          "wug-uydurma-dapal-acc": 0.0,
+          "wug-istisna-festival-pl": 0.0,
+          "wug-istisna-festival-loc": 1.0,
+          "wug-istisna-festival-acc": 0.0,
+          "wug-gercek-tavşan-pl": 1.0,
+          "wug-gercek-tavşan-loc": 1.0,
+          "wug-gercek-tavşan-acc": 1.0,
+          "wug-uydurma-pamzan-pl": 1.0,
+          "wug-uydurma-pamzan-loc": 1.0,
+          "wug-uydurma-pamzan-acc": 1.0,
+          "wug-istisna-final-pl": 0.0,
+          "wug-istisna-final-loc": 1.0,
+          "wug-istisna-final-acc": 1.0,
+          "wug-gercek-kumaş-pl": 1.0,
+          "wug-gercek-kumaş-loc": 1.0,
+          "wug-gercek-kumaş-acc": 1.0,
+          "wug-uydurma-tuvaş-pl": 1.0,
+          "wug-uydurma-tuvaş-loc": 1.0,
+          "wug-uydurma-tuvaş-acc": 1.0,
+          "wug-istisna-ihtimal-pl": 1.0,
+          "wug-istisna-ihtimal-loc": 0.0,
+          "wug-istisna-ihtimal-acc": 0.0,
+          "wug-gercek-balon-pl": 1.0,
+          "wug-gercek-balon-loc": 1.0,
+          "wug-gercek-balon-acc": 1.0,
+          "wug-uydurma-tafon-pl": 1.0,
+          "wug-uydurma-tafon-loc": 1.0,
+          "wug-uydurma-tafon-acc": 0.0,
+          "wug-istisna-saat-pl": 0.0,
+          "wug-istisna-saat-loc": 0.0,
+          "wug-istisna-saat-acc": 0.0,
+          "wug-gercek-horoz-pl": 0.0,
+          "wug-gercek-horoz-loc": 1.0,
+          "wug-gercek-horoz-acc": 1.0,
+          "wug-uydurma-tomoz-pl": 1.0,
+          "wug-uydurma-tomoz-loc": 0.0,
+          "wug-uydurma-tomoz-acc": 1.0,
+          "wug-istisna-dikkat-pl": 0.0,
+          "wug-istisna-dikkat-loc": 0.0,
+          "wug-istisna-dikkat-acc": 1.0,
+          "wug-gercek-defter-pl": 1.0,
+          "wug-gercek-defter-loc": 1.0,
+          "wug-gercek-defter-acc": 1.0,
+          "wug-uydurma-nemser-pl": 1.0,
+          "wug-uydurma-nemser-loc": 1.0,
+          "wug-uydurma-nemser-acc": 1.0,
+          "wug-istisna-rol-pl": 1.0,
+          "wug-istisna-rol-loc": 0.0,
+          "wug-istisna-rol-acc": 0.0,
+          "wug-gercek-güneş-pl": 1.0,
+          "wug-gercek-güneş-loc": 1.0,
+          "wug-gercek-güneş-acc": 0.0,
+          "wug-uydurma-büdeş-pl": 1.0,
+          "wug-uydurma-büdeş-loc": 0.0,
+          "wug-uydurma-büdeş-acc": 0.0,
+          "wug-istisna-gol-pl": 1.0,
+          "wug-istisna-gol-loc": 1.0,
+          "wug-istisna-gol-acc": 1.0,
+          "wug-gercek-deniz-pl": 1.0,
+          "wug-gercek-deniz-loc": 1.0,
+          "wug-gercek-deniz-acc": 1.0,
+          "wug-uydurma-kepiz-pl": 1.0,
+          "wug-uydurma-kepiz-loc": 0.0,
+          "wug-uydurma-kepiz-acc": 0.0,
+          "wug-istisna-alkol-pl": 1.0,
+          "wug-istisna-alkol-loc": 1.0,
+          "wug-istisna-alkol-acc": 1.0,
+          "wug-gercek-kömür-pl": 1.0,
+          "wug-gercek-kömür-loc": 1.0,
+          "wug-gercek-kömür-acc": 1.0,
+          "wug-uydurma-tövür-pl": 1.0,
+          "wug-uydurma-tövür-loc": 1.0,
+          "wug-uydurma-tövür-acc": 1.0,
+          "wug-istisna-kontrol-pl": 1.0,
+          "wug-istisna-kontrol-loc": 0.0,
+          "wug-istisna-kontrol-acc": 0.0,
+          "wug-gercek-gümüş-pl": 1.0,
+          "wug-gercek-gümüş-loc": 1.0,
+          "wug-gercek-gümüş-acc": 1.0,
+          "wug-uydurma-fünüş-pl": 1.0,
+          "wug-uydurma-fünüş-loc": 0.0,
+          "wug-uydurma-fünüş-acc": 0.0,
+          "wug-istisna-kabul-pl": 1.0,
+          "wug-istisna-kabul-loc": 1.0,
+          "wug-istisna-kabul-acc": 0.0
+        }
+      }
+    },
+    "usage": {
+      "live": 0,
+      "cached": 108,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null
+    }
+  },
+  "qwen3.5-9b": {
+    "model": {
+      "name": "qwen3.5-9b",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "base_url": null,
+      "family": "qwen",
+      "max_tokens": 4096,
+      "params": {
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "price": null,
+      "tasks": null,
+      "levels": null
+    },
+    "family": "qwen",
+    "tasks": {
+      "wug": {
+        "accuracy": {
+          "value": 0.6944444444444444,
+          "lo": 0.6021339202309699,
+          "hi": 0.7733976620898133,
+          "n": 108
+        },
+        "by_kind": {
+          "gercek": {
+            "value": 0.8055555555555556,
+            "lo": 0.6497195700482261,
+            "hi": 0.9024690458107127,
+            "n": 36
+          },
+          "uydurma": {
+            "value": 0.6944444444444444,
+            "lo": 0.5314372714948966,
+            "hi": 0.8199554840517008,
+            "n": 36
+          },
+          "istisna": {
+            "value": 0.5833333333333334,
+            "lo": 0.4220025157487166,
+            "hi": 0.7285943794855394,
+            "n": 36
+          }
+        },
+        "by_kind_finished": {
+          "gercek": {
+            "value": 0.8055555555555556,
+            "lo": 0.6497195700482261,
+            "hi": 0.9024690458107127,
+            "n": 36
+          },
+          "uydurma": {
+            "value": 0.7142857142857143,
+            "lo": 0.5494506513681738,
+            "hi": 0.836734637635653,
+            "n": 35
+          },
+          "istisna": {
+            "value": 0.5833333333333334,
+            "lo": 0.4220025157487166,
+            "hi": 0.7285943794855394,
+            "n": 36
+          }
+        },
+        "by_suffix": {
+          "gercek": {
+            "pl": {
+              "value": 0.8333333333333334,
+              "lo": 0.5519691377470266,
+              "hi": 0.9530348578161463,
+              "n": 12
+            },
+            "loc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "acc": {
+              "value": 0.5833333333333334,
+              "lo": 0.31951131254954973,
+              "hi": 0.8067396863412435,
+              "n": 12
+            }
+          },
+          "uydurma": {
+            "pl": {
+              "value": 0.8333333333333334,
+              "lo": 0.5519691377470266,
+              "hi": 0.9530348578161463,
+              "n": 12
+            },
+            "loc": {
+              "value": 0.9166666666666666,
+              "lo": 0.646120088858883,
+              "hi": 0.9851349055950829,
+              "n": 12
+            },
+            "acc": {
+              "value": 0.3333333333333333,
+              "lo": 0.13812009109121315,
+              "hi": 0.6093779111272004,
+              "n": 12
+            }
+          },
+          "istisna": {
+            "pl": {
+              "value": 0.6666666666666666,
+              "lo": 0.39062208887279953,
+              "hi": 0.8618799089087867,
+              "n": 12
+            },
+            "loc": {
+              "value": 0.8333333333333334,
+              "lo": 0.5519691377470266,
+              "hi": 0.9530348578161463,
+              "n": 12
+            },
+            "acc": {
+              "value": 0.25,
+              "lo": 0.08894166839405471,
+              "hi": 0.5323053349335657,
+              "n": 12
+            }
+          }
+        },
+        "gaps": {
+          "ezber": {
+            "value": 0.11111111111111116,
+            "lo": 0.0,
+            "hi": 0.2222222222222222
+          },
+          "istisna": {
+            "value": 0.2222222222222222,
+            "lo": 0.05555555555555558,
+            "hi": 0.41666666666666663
+          }
+        },
+        "overregularization": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.20388330103584862,
+          "n": 15
+        },
+        "invalid_rate": 0.018518518518518517,
+        "truncated_rate": 0.009259259259259259,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 108,
+        "item_scores": {
+          "wug-gercek-masal-pl": 1.0,
+          "wug-gercek-masal-loc": 1.0,
+          "wug-gercek-masal-acc": 0.0,
+          "wug-uydurma-fadal-pl": 1.0,
+          "wug-uydurma-fadal-loc": 1.0,
+          "wug-uydurma-fadal-acc": 0.0,
+          "wug-istisna-hayal-pl": 1.0,
+          "wug-istisna-hayal-loc": 1.0,
+          "wug-istisna-hayal-acc": 0.0,
+          "wug-gercek-kartal-pl": 1.0,
+          "wug-gercek-kartal-loc": 1.0,
+          "wug-gercek-kartal-acc": 0.0,
+          "wug-uydurma-famsal-pl": 0.0,
+          "wug-uydurma-famsal-loc": 1.0,
+          "wug-uydurma-famsal-acc": 0.0,
+          "wug-istisna-sinyal-pl": 1.0,
+          "wug-istisna-sinyal-loc": 1.0,
+          "wug-istisna-sinyal-acc": 1.0,
+          "wug-gercek-çakal-pl": 1.0,
+          "wug-gercek-çakal-loc": 1.0,
+          "wug-gercek-çakal-acc": 1.0,
+          "wug-uydurma-dapal-pl": 1.0,
+          "wug-uydurma-dapal-loc": 1.0,
+          "wug-uydurma-dapal-acc": 1.0,
+          "wug-istisna-festival-pl": 0.0,
+          "wug-istisna-festival-loc": 0.0,
+          "wug-istisna-festival-acc": 0.0,
+          "wug-gercek-tavşan-pl": 1.0,
+          "wug-gercek-tavşan-loc": 1.0,
+          "wug-gercek-tavşan-acc": 1.0,
+          "wug-uydurma-pamzan-pl": 1.0,
+          "wug-uydurma-pamzan-loc": 1.0,
+          "wug-uydurma-pamzan-acc": 0.0,
+          "wug-istisna-final-pl": 0.0,
+          "wug-istisna-final-loc": 1.0,
+          "wug-istisna-final-acc": 1.0,
+          "wug-gercek-kumaş-pl": 1.0,
+          "wug-gercek-kumaş-loc": 1.0,
+          "wug-gercek-kumaş-acc": 1.0,
+          "wug-uydurma-tuvaş-pl": 1.0,
+          "wug-uydurma-tuvaş-loc": 1.0,
+          "wug-uydurma-tuvaş-acc": 1.0,
+          "wug-istisna-ihtimal-pl": 1.0,
+          "wug-istisna-ihtimal-loc": 1.0,
+          "wug-istisna-ihtimal-acc": 0.0,
+          "wug-gercek-balon-pl": 1.0,
+          "wug-gercek-balon-loc": 1.0,
+          "wug-gercek-balon-acc": 1.0,
+          "wug-uydurma-tafon-pl": 1.0,
+          "wug-uydurma-tafon-loc": 1.0,
+          "wug-uydurma-tafon-acc": 1.0,
+          "wug-istisna-saat-pl": 0.0,
+          "wug-istisna-saat-loc": 1.0,
+          "wug-istisna-saat-acc": 1.0,
+          "wug-gercek-horoz-pl": 0.0,
+          "wug-gercek-horoz-loc": 1.0,
+          "wug-gercek-horoz-acc": 0.0,
+          "wug-uydurma-tomoz-pl": 1.0,
+          "wug-uydurma-tomoz-loc": 1.0,
+          "wug-uydurma-tomoz-acc": 0.0,
+          "wug-istisna-dikkat-pl": 1.0,
+          "wug-istisna-dikkat-loc": 1.0,
+          "wug-istisna-dikkat-acc": 0.0,
+          "wug-gercek-defter-pl": 1.0,
+          "wug-gercek-defter-loc": 1.0,
+          "wug-gercek-defter-acc": 1.0,
+          "wug-uydurma-nemser-pl": 1.0,
+          "wug-uydurma-nemser-loc": 1.0,
+          "wug-uydurma-nemser-acc": 0.0,
+          "wug-istisna-rol-pl": 0.0,
+          "wug-istisna-rol-loc": 1.0,
+          "wug-istisna-rol-acc": 0.0,
+          "wug-gercek-güneş-pl": 1.0,
+          "wug-gercek-güneş-loc": 1.0,
+          "wug-gercek-güneş-acc": 1.0,
+          "wug-uydurma-büdeş-pl": 1.0,
+          "wug-uydurma-büdeş-loc": 0.0,
+          "wug-uydurma-büdeş-acc": 1.0,
+          "wug-istisna-gol-pl": 1.0,
+          "wug-istisna-gol-loc": 1.0,
+          "wug-istisna-gol-acc": 0.0,
+          "wug-gercek-deniz-pl": 0.0,
+          "wug-gercek-deniz-loc": 1.0,
+          "wug-gercek-deniz-acc": 1.0,
+          "wug-uydurma-kepiz-pl": 1.0,
+          "wug-uydurma-kepiz-loc": 1.0,
+          "wug-uydurma-kepiz-acc": 0.0,
+          "wug-istisna-alkol-pl": 1.0,
+          "wug-istisna-alkol-loc": 1.0,
+          "wug-istisna-alkol-acc": 0.0,
+          "wug-gercek-kömür-pl": 1.0,
+          "wug-gercek-kömür-loc": 1.0,
+          "wug-gercek-kömür-acc": 0.0,
+          "wug-uydurma-tövür-pl": 0.0,
+          "wug-uydurma-tövür-loc": 1.0,
+          "wug-uydurma-tövür-acc": 0.0,
+          "wug-istisna-kontrol-pl": 1.0,
+          "wug-istisna-kontrol-loc": 1.0,
+          "wug-istisna-kontrol-acc": 0.0,
+          "wug-gercek-gümüş-pl": 1.0,
+          "wug-gercek-gümüş-loc": 1.0,
+          "wug-gercek-gümüş-acc": 0.0,
+          "wug-uydurma-fünüş-pl": 1.0,
+          "wug-uydurma-fünüş-loc": 1.0,
+          "wug-uydurma-fünüş-acc": 0.0,
+          "wug-istisna-kabul-pl": 1.0,
+          "wug-istisna-kabul-loc": 0.0,
+          "wug-istisna-kabul-acc": 0.0
+        }
+      }
+    },
+    "usage": {
+      "live": 0,
+      "cached": 108,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null
+    }
+  },
+  "claude-haiku-5-5": {
+    "model": {
+      "name": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "base_url": null,
+      "family": null,
+      "max_tokens": 16000,
+      "params": {
+        "effort": "medium"
+      },
+      "price": {
+        "input": 0.1,
+        "output": 0.5
+      },
+      "tasks": null,
+      "levels": null
+    },
+    "family": "anthropic",
+    "tasks": {
+      "wug": {
+        "accuracy": {
+          "value": 0.8055555555555556,
+          "lo": 0.7209648351663079,
+          "hi": 0.8691562227663517,
+          "n": 108
+        },
+        "by_kind": {
+          "gercek": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          },
+          "uydurma": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          },
+          "istisna": {
+            "value": 0.4166666666666667,
+            "lo": 0.2714056205144606,
+            "hi": 0.5779974842512834,
+            "n": 36
+          }
+        },
+        "by_kind_finished": {
+          "gercek": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          },
+          "uydurma": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          },
+          "istisna": {
+            "value": 0.4166666666666667,
+            "lo": 0.2714056205144606,
+            "hi": 0.5779974842512834,
+            "n": 36
+          }
+        },
+        "by_suffix": {
+          "gercek": {
+            "pl": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "loc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "acc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            }
+          },
+          "uydurma": {
+            "pl": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "loc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "acc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            }
+          },
+          "istisna": {
+            "pl": {
+              "value": 0.25,
+              "lo": 0.08894166839405471,
+              "hi": 0.5323053349335657,
+              "n": 12
+            },
+            "loc": {
+              "value": 0.3333333333333333,
+              "lo": 0.13812009109121315,
+              "hi": 0.6093779111272004,
+              "n": 12
+            },
+            "acc": {
+              "value": 0.6666666666666666,
+              "lo": 0.39062208887279953,
+              "hi": 0.8618799089087867,
+              "n": 12
+            }
+          }
+        },
+        "gaps": {
+          "ezber": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "istisna": {
+            "value": 0.5833333333333333,
+            "lo": 0.41666666666666663,
+            "hi": 0.75
+          }
+        },
+        "overregularization": {
+          "value": 1.0,
+          "lo": 0.845360981075153,
+          "hi": 1.0,
+          "n": 21
+        },
+        "invalid_rate": 0.0,
+        "truncated_rate": 0.0,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 108,
+        "item_scores": {
+          "wug-gercek-masal-pl": 1.0,
+          "wug-gercek-masal-loc": 1.0,
+          "wug-gercek-masal-acc": 1.0,
+          "wug-uydurma-fadal-pl": 1.0,
+          "wug-uydurma-fadal-loc": 1.0,
+          "wug-uydurma-fadal-acc": 1.0,
+          "wug-istisna-hayal-pl": 0.0,
+          "wug-istisna-hayal-loc": 0.0,
+          "wug-istisna-hayal-acc": 0.0,
+          "wug-gercek-kartal-pl": 1.0,
+          "wug-gercek-kartal-loc": 1.0,
+          "wug-gercek-kartal-acc": 1.0,
+          "wug-uydurma-famsal-pl": 1.0,
+          "wug-uydurma-famsal-loc": 1.0,
+          "wug-uydurma-famsal-acc": 1.0,
+          "wug-istisna-sinyal-pl": 1.0,
+          "wug-istisna-sinyal-loc": 0.0,
+          "wug-istisna-sinyal-acc": 0.0,
+          "wug-gercek-çakal-pl": 1.0,
+          "wug-gercek-çakal-loc": 1.0,
+          "wug-gercek-çakal-acc": 1.0,
+          "wug-uydurma-dapal-pl": 1.0,
+          "wug-uydurma-dapal-loc": 1.0,
+          "wug-uydurma-dapal-acc": 1.0,
+          "wug-istisna-festival-pl": 0.0,
+          "wug-istisna-festival-loc": 1.0,
+          "wug-istisna-festival-acc": 0.0,
+          "wug-gercek-tavşan-pl": 1.0,
+          "wug-gercek-tavşan-loc": 1.0,
+          "wug-gercek-tavşan-acc": 1.0,
+          "wug-uydurma-pamzan-pl": 1.0,
+          "wug-uydurma-pamzan-loc": 1.0,
+          "wug-uydurma-pamzan-acc": 1.0,
+          "wug-istisna-final-pl": 0.0,
+          "wug-istisna-final-loc": 0.0,
+          "wug-istisna-final-acc": 0.0,
+          "wug-gercek-kumaş-pl": 1.0,
+          "wug-gercek-kumaş-loc": 1.0,
+          "wug-gercek-kumaş-acc": 1.0,
+          "wug-uydurma-tuvaş-pl": 1.0,
+          "wug-uydurma-tuvaş-loc": 1.0,
+          "wug-uydurma-tuvaş-acc": 1.0,
+          "wug-istisna-ihtimal-pl": 1.0,
+          "wug-istisna-ihtimal-loc": 0.0,
+          "wug-istisna-ihtimal-acc": 1.0,
+          "wug-gercek-balon-pl": 1.0,
+          "wug-gercek-balon-loc": 1.0,
+          "wug-gercek-balon-acc": 1.0,
+          "wug-uydurma-tafon-pl": 1.0,
+          "wug-uydurma-tafon-loc": 1.0,
+          "wug-uydurma-tafon-acc": 1.0,
+          "wug-istisna-saat-pl": 1.0,
+          "wug-istisna-saat-loc": 1.0,
+          "wug-istisna-saat-acc": 1.0,
+          "wug-gercek-horoz-pl": 1.0,
+          "wug-gercek-horoz-loc": 1.0,
+          "wug-gercek-horoz-acc": 1.0,
+          "wug-uydurma-tomoz-pl": 1.0,
+          "wug-uydurma-tomoz-loc": 1.0,
+          "wug-uydurma-tomoz-acc": 1.0,
+          "wug-istisna-dikkat-pl": 0.0,
+          "wug-istisna-dikkat-loc": 1.0,
+          "wug-istisna-dikkat-acc": 1.0,
+          "wug-gercek-defter-pl": 1.0,
+          "wug-gercek-defter-loc": 1.0,
+          "wug-gercek-defter-acc": 1.0,
+          "wug-uydurma-nemser-pl": 1.0,
+          "wug-uydurma-nemser-loc": 1.0,
+          "wug-uydurma-nemser-acc": 1.0,
+          "wug-istisna-rol-pl": 0.0,
+          "wug-istisna-rol-loc": 0.0,
+          "wug-istisna-rol-acc": 1.0,
+          "wug-gercek-güneş-pl": 1.0,
+          "wug-gercek-güneş-loc": 1.0,
+          "wug-gercek-güneş-acc": 1.0,
+          "wug-uydurma-büdeş-pl": 1.0,
+          "wug-uydurma-büdeş-loc": 1.0,
+          "wug-uydurma-büdeş-acc": 1.0,
+          "wug-istisna-gol-pl": 0.0,
+          "wug-istisna-gol-loc": 0.0,
+          "wug-istisna-gol-acc": 1.0,
+          "wug-gercek-deniz-pl": 1.0,
+          "wug-gercek-deniz-loc": 1.0,
+          "wug-gercek-deniz-acc": 1.0,
+          "wug-uydurma-kepiz-pl": 1.0,
+          "wug-uydurma-kepiz-loc": 1.0,
+          "wug-uydurma-kepiz-acc": 1.0,
+          "wug-istisna-alkol-pl": 0.0,
+          "wug-istisna-alkol-loc": 0.0,
+          "wug-istisna-alkol-acc": 1.0,
+          "wug-gercek-kömür-pl": 1.0,
+          "wug-gercek-kömür-loc": 1.0,
+          "wug-gercek-kömür-acc": 1.0,
+          "wug-uydurma-tövür-pl": 1.0,
+          "wug-uydurma-tövür-loc": 1.0,
+          "wug-uydurma-tövür-acc": 1.0,
+          "wug-istisna-kontrol-pl": 0.0,
+          "wug-istisna-kontrol-loc": 1.0,
+          "wug-istisna-kontrol-acc": 1.0,
+          "wug-gercek-gümüş-pl": 1.0,
+          "wug-gercek-gümüş-loc": 1.0,
+          "wug-gercek-gümüş-acc": 1.0,
+          "wug-uydurma-fünüş-pl": 1.0,
+          "wug-uydurma-fünüş-loc": 1.0,
+          "wug-uydurma-fünüş-acc": 1.0,
+          "wug-istisna-kabul-pl": 0.0,
+          "wug-istisna-kabul-loc": 0.0,
+          "wug-istisna-kabul-acc": 1.0
+        }
+      }
+    },
+    "usage": {
+      "live": 0,
+      "cached": 108,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    }
+  },
+  "claude-opus-5-5": {
+    "model": {
+      "name": "claude-opus-5-5",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "base_url": null,
+      "family": null,
+      "max_tokens": 16000,
+      "params": {
+        "effort": "medium"
+      },
+      "price": {
+        "input": 4.0,
+        "output": 20.0
+      },
+      "tasks": null,
+      "levels": null
+    },
+    "family": "anthropic",
+    "tasks": {
+      "wug": {
+        "accuracy": {
+          "value": 1.0,
+          "lo": 0.965652640253443,
+          "hi": 1.0,
+          "n": 108
+        },
+        "by_kind": {
+          "gercek": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          },
+          "uydurma": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          },
+          "istisna": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          }
+        },
+        "by_kind_finished": {
+          "gercek": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          },
+          "uydurma": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          },
+          "istisna": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          }
+        },
+        "by_suffix": {
+          "gercek": {
+            "pl": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "loc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "acc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            }
+          },
+          "uydurma": {
+            "pl": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "loc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "acc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            }
+          },
+          "istisna": {
+            "pl": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "loc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "acc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            }
+          }
+        },
+        "gaps": {
+          "ezber": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "istisna": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "overregularization": {
+          "value": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        },
+        "invalid_rate": 0.0,
+        "truncated_rate": 0.0,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 108,
+        "item_scores": {
+          "wug-gercek-masal-pl": 1.0,
+          "wug-gercek-masal-loc": 1.0,
+          "wug-gercek-masal-acc": 1.0,
+          "wug-uydurma-fadal-pl": 1.0,
+          "wug-uydurma-fadal-loc": 1.0,
+          "wug-uydurma-fadal-acc": 1.0,
+          "wug-istisna-hayal-pl": 1.0,
+          "wug-istisna-hayal-loc": 1.0,
+          "wug-istisna-hayal-acc": 1.0,
+          "wug-gercek-kartal-pl": 1.0,
+          "wug-gercek-kartal-loc": 1.0,
+          "wug-gercek-kartal-acc": 1.0,
+          "wug-uydurma-famsal-pl": 1.0,
+          "wug-uydurma-famsal-loc": 1.0,
+          "wug-uydurma-famsal-acc": 1.0,
+          "wug-istisna-sinyal-pl": 1.0,
+          "wug-istisna-sinyal-loc": 1.0,
+          "wug-istisna-sinyal-acc": 1.0,
+          "wug-gercek-çakal-pl": 1.0,
+          "wug-gercek-çakal-loc": 1.0,
+          "wug-gercek-çakal-acc": 1.0,
+          "wug-uydurma-dapal-pl": 1.0,
+          "wug-uydurma-dapal-loc": 1.0,
+          "wug-uydurma-dapal-acc": 1.0,
+          "wug-istisna-festival-pl": 1.0,
+          "wug-istisna-festival-loc": 1.0,
+          "wug-istisna-festival-acc": 1.0,
+          "wug-gercek-tavşan-pl": 1.0,
+          "wug-gercek-tavşan-loc": 1.0,
+          "wug-gercek-tavşan-acc": 1.0,
+          "wug-uydurma-pamzan-pl": 1.0,
+          "wug-uydurma-pamzan-loc": 1.0,
+          "wug-uydurma-pamzan-acc": 1.0,
+          "wug-istisna-final-pl": 1.0,
+          "wug-istisna-final-loc": 1.0,
+          "wug-istisna-final-acc": 1.0,
+          "wug-gercek-kumaş-pl": 1.0,
+          "wug-gercek-kumaş-loc": 1.0,
+          "wug-gercek-kumaş-acc": 1.0,
+          "wug-uydurma-tuvaş-pl": 1.0,
+          "wug-uydurma-tuvaş-loc": 1.0,
+          "wug-uydurma-tuvaş-acc": 1.0,
+          "wug-istisna-ihtimal-pl": 1.0,
+          "wug-istisna-ihtimal-loc": 1.0,
+          "wug-istisna-ihtimal-acc": 1.0,
+          "wug-gercek-balon-pl": 1.0,
+          "wug-gercek-balon-loc": 1.0,
+          "wug-gercek-balon-acc": 1.0,
+          "wug-uydurma-tafon-pl": 1.0,
+          "wug-uydurma-tafon-loc": 1.0,
+          "wug-uydurma-tafon-acc": 1.0,
+          "wug-istisna-saat-pl": 1.0,
+          "wug-istisna-saat-loc": 1.0,
+          "wug-istisna-saat-acc": 1.0,
+          "wug-gercek-horoz-pl": 1.0,
+          "wug-gercek-horoz-loc": 1.0,
+          "wug-gercek-horoz-acc": 1.0,
+          "wug-uydurma-tomoz-pl": 1.0,
+          "wug-uydurma-tomoz-loc": 1.0,
+          "wug-uydurma-tomoz-acc": 1.0,
+          "wug-istisna-dikkat-pl": 1.0,
+          "wug-istisna-dikkat-loc": 1.0,
+          "wug-istisna-dikkat-acc": 1.0,
+          "wug-gercek-defter-pl": 1.0,
+          "wug-gercek-defter-loc": 1.0,
+          "wug-gercek-defter-acc": 1.0,
+          "wug-uydurma-nemser-pl": 1.0,
+          "wug-uydurma-nemser-loc": 1.0,
+          "wug-uydurma-nemser-acc": 1.0,
+          "wug-istisna-rol-pl": 1.0,
+          "wug-istisna-rol-loc": 1.0,
+          "wug-istisna-rol-acc": 1.0,
+          "wug-gercek-güneş-pl": 1.0,
+          "wug-gercek-güneş-loc": 1.0,
+          "wug-gercek-güneş-acc": 1.0,
+          "wug-uydurma-büdeş-pl": 1.0,
+          "wug-uydurma-büdeş-loc": 1.0,
+          "wug-uydurma-büdeş-acc": 1.0,
+          "wug-istisna-gol-pl": 1.0,
+          "wug-istisna-gol-loc": 1.0,
+          "wug-istisna-gol-acc": 1.0,
+          "wug-gercek-deniz-pl": 1.0,
+          "wug-gercek-deniz-loc": 1.0,
+          "wug-gercek-deniz-acc": 1.0,
+          "wug-uydurma-kepiz-pl": 1.0,
+          "wug-uydurma-kepiz-loc": 1.0,
+          "wug-uydurma-kepiz-acc": 1.0,
+          "wug-istisna-alkol-pl": 1.0,
+          "wug-istisna-alkol-loc": 1.0,
+          "wug-istisna-alkol-acc": 1.0,
+          "wug-gercek-kömür-pl": 1.0,
+          "wug-gercek-kömür-loc": 1.0,
+          "wug-gercek-kömür-acc": 1.0,
+          "wug-uydurma-tövür-pl": 1.0,
+          "wug-uydurma-tövür-loc": 1.0,
+          "wug-uydurma-tövür-acc": 1.0,
+          "wug-istisna-kontrol-pl": 1.0,
+          "wug-istisna-kontrol-loc": 1.0,
+          "wug-istisna-kontrol-acc": 1.0,
+          "wug-gercek-gümüş-pl": 1.0,
+          "wug-gercek-gümüş-loc": 1.0,
+          "wug-gercek-gümüş-acc": 1.0,
+          "wug-uydurma-fünüş-pl": 1.0,
+          "wug-uydurma-fünüş-loc": 1.0,
+          "wug-uydurma-fünüş-acc": 1.0,
+          "wug-istisna-kabul-pl": 1.0,
+          "wug-istisna-kabul-loc": 1.0,
+          "wug-istisna-kabul-acc": 1.0
+        }
+      }
+    },
+    "usage": {
+      "live": 0,
+      "cached": 108,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    }
+  },
+  "claude-fable-5-2": {
+    "model": {
+      "name": "claude-fable-5-2",
+      "provider": "anthropic",
+      "model": "claude-fable-5-2",
+      "base_url": null,
+      "family": null,
+      "max_tokens": 16000,
+      "params": {
+        "effort": "medium"
+      },
+      "price": {
+        "input": 8.0,
+        "output": 40.0
+      },
+      "tasks": null,
+      "levels": null
+    },
+    "family": "anthropic",
+    "tasks": {
+      "wug": {
+        "accuracy": {
+          "value": 1.0,
+          "lo": 0.965652640253443,
+          "hi": 1.0,
+          "n": 108
+        },
+        "by_kind": {
+          "gercek": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          },
+          "uydurma": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          },
+          "istisna": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          }
+        },
+        "by_kind_finished": {
+          "gercek": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          },
+          "uydurma": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          },
+          "istisna": {
+            "value": 1.0,
+            "lo": 0.9035813714055363,
+            "hi": 1.0,
+            "n": 36
+          }
+        },
+        "by_suffix": {
+          "gercek": {
+            "pl": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "loc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "acc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            }
+          },
+          "uydurma": {
+            "pl": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "loc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "acc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            }
+          },
+          "istisna": {
+            "pl": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "loc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            },
+            "acc": {
+              "value": 1.0,
+              "lo": 0.7575059933447591,
+              "hi": 1.0,
+              "n": 12
+            }
+          }
+        },
+        "gaps": {
+          "ezber": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "istisna": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "overregularization": {
+          "value": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        },
+        "invalid_rate": 0.0,
+        "truncated_rate": 0.0,
+        "refusal_rate": 0.0,
+        "errors": 0,
+        "items": 108,
+        "item_scores": {
+          "wug-gercek-masal-pl": 1.0,
+          "wug-gercek-masal-loc": 1.0,
+          "wug-gercek-masal-acc": 1.0,
+          "wug-uydurma-fadal-pl": 1.0,
+          "wug-uydurma-fadal-loc": 1.0,
+          "wug-uydurma-fadal-acc": 1.0,
+          "wug-istisna-hayal-pl": 1.0,
+          "wug-istisna-hayal-loc": 1.0,
+          "wug-istisna-hayal-acc": 1.0,
+          "wug-gercek-kartal-pl": 1.0,
+          "wug-gercek-kartal-loc": 1.0,
+          "wug-gercek-kartal-acc": 1.0,
+          "wug-uydurma-famsal-pl": 1.0,
+          "wug-uydurma-famsal-loc": 1.0,
+          "wug-uydurma-famsal-acc": 1.0,
+          "wug-istisna-sinyal-pl": 1.0,
+          "wug-istisna-sinyal-loc": 1.0,
+          "wug-istisna-sinyal-acc": 1.0,
+          "wug-gercek-çakal-pl": 1.0,
+          "wug-gercek-çakal-loc": 1.0,
+          "wug-gercek-çakal-acc": 1.0,
+          "wug-uydurma-dapal-pl": 1.0,
+          "wug-uydurma-dapal-loc": 1.0,
+          "wug-uydurma-dapal-acc": 1.0,
+          "wug-istisna-festival-pl": 1.0,
+          "wug-istisna-festival-loc": 1.0,
+          "wug-istisna-festival-acc": 1.0,
+          "wug-gercek-tavşan-pl": 1.0,
+          "wug-gercek-tavşan-loc": 1.0,
+          "wug-gercek-tavşan-acc": 1.0,
+          "wug-uydurma-pamzan-pl": 1.0,
+          "wug-uydurma-pamzan-loc": 1.0,
+          "wug-uydurma-pamzan-acc": 1.0,
+          "wug-istisna-final-pl": 1.0,
+          "wug-istisna-final-loc": 1.0,
+          "wug-istisna-final-acc": 1.0,
+          "wug-gercek-kumaş-pl": 1.0,
+          "wug-gercek-kumaş-loc": 1.0,
+          "wug-gercek-kumaş-acc": 1.0,
+          "wug-uydurma-tuvaş-pl": 1.0,
+          "wug-uydurma-tuvaş-loc": 1.0,
+          "wug-uydurma-tuvaş-acc": 1.0,
+          "wug-istisna-ihtimal-pl": 1.0,
+          "wug-istisna-ihtimal-loc": 1.0,
+          "wug-istisna-ihtimal-acc": 1.0,
+          "wug-gercek-balon-pl": 1.0,
+          "wug-gercek-balon-loc": 1.0,
+          "wug-gercek-balon-acc": 1.0,
+          "wug-uydurma-tafon-pl": 1.0,
+          "wug-uydurma-tafon-loc": 1.0,
+          "wug-uydurma-tafon-acc": 1.0,
+          "wug-istisna-saat-pl": 1.0,
+          "wug-istisna-saat-loc": 1.0,
+          "wug-istisna-saat-acc": 1.0,
+          "wug-gercek-horoz-pl": 1.0,
+          "wug-gercek-horoz-loc": 1.0,
+          "wug-gercek-horoz-acc": 1.0,
+          "wug-uydurma-tomoz-pl": 1.0,
+          "wug-uydurma-tomoz-loc": 1.0,
+          "wug-uydurma-tomoz-acc": 1.0,
+          "wug-istisna-dikkat-pl": 1.0,
+          "wug-istisna-dikkat-loc": 1.0,
+          "wug-istisna-dikkat-acc": 1.0,
+          "wug-gercek-defter-pl": 1.0,
+          "wug-gercek-defter-loc": 1.0,
+          "wug-gercek-defter-acc": 1.0,
+          "wug-uydurma-nemser-pl": 1.0,
+          "wug-uydurma-nemser-loc": 1.0,
+          "wug-uydurma-nemser-acc": 1.0,
+          "wug-istisna-rol-pl": 1.0,
+          "wug-istisna-rol-loc": 1.0,
+          "wug-istisna-rol-acc": 1.0,
+          "wug-gercek-güneş-pl": 1.0,
+          "wug-gercek-güneş-loc": 1.0,
+          "wug-gercek-güneş-acc": 1.0,
+          "wug-uydurma-büdeş-pl": 1.0,
+          "wug-uydurma-büdeş-loc": 1.0,
+          "wug-uydurma-büdeş-acc": 1.0,
+          "wug-istisna-gol-pl": 1.0,
+          "wug-istisna-gol-loc": 1.0,
+          "wug-istisna-gol-acc": 1.0,
+          "wug-gercek-deniz-pl": 1.0,
+          "wug-gercek-deniz-loc": 1.0,
+          "wug-gercek-deniz-acc": 1.0,
+          "wug-uydurma-kepiz-pl": 1.0,
+          "wug-uydurma-kepiz-loc": 1.0,
+          "wug-uydurma-kepiz-acc": 1.0,
+          "wug-istisna-alkol-pl": 1.0,
+          "wug-istisna-alkol-loc": 1.0,
+          "wug-istisna-alkol-acc": 1.0,
+          "wug-gercek-kömür-pl": 1.0,
+          "wug-gercek-kömür-loc": 1.0,
+          "wug-gercek-kömür-acc": 1.0,
+          "wug-uydurma-tövür-pl": 1.0,
+          "wug-uydurma-tövür-loc": 1.0,
+          "wug-uydurma-tövür-acc": 1.0,
+          "wug-istisna-kontrol-pl": 1.0,
+          "wug-istisna-kontrol-loc": 1.0,
+          "wug-istisna-kontrol-acc": 1.0,
+          "wug-gercek-gümüş-pl": 1.0,
+          "wug-gercek-gümüş-loc": 1.0,
+          "wug-gercek-gümüş-acc": 1.0,
+          "wug-uydurma-fünüş-pl": 1.0,
+          "wug-uydurma-fünüş-loc": 1.0,
+          "wug-uydurma-fünüş-acc": 1.0,
+          "wug-istisna-kabul-pl": 1.0,
+          "wug-istisna-kabul-loc": 1.0,
+          "wug-istisna-kabul-acc": 1.0
+        }
+      }
+    },
+    "usage": {
+      "live": 0,
+      "cached": 108,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    }
+  }
+}
