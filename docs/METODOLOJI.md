@@ -291,3 +291,23 @@ Message Batches API ile yarı fiyatına gönderilir ve yanıtlar önbelleğe yaz
 oradan okur. İlk parça küçük tutulur ve madde başına gerçek maliyeti ölçer; sonraki her
 parça, bu maliyetin 1,5 katıyla kalan bütçeye sığacak kadar büyüktür. Sığmayan istek hiç
 gönderilmez, tam fiyatla canlı da sorulmaz.
+
+## 11. Wug testi (`wug.py`)
+
+**Küme.** On iki satırın her birinde bir gerçek kelime, onun uydurma ikizi ve bir istisna
+vardır; her birine üç ek (çokluk, bulunma, belirtme) getirilir: 108 madde. İkiz, gerçek
+kelimenin ünlülerini ve son ünsüzünü korur, öbür ünsüzlerin hepsini değiştirir. Altın cevap
+Çalışma 2'nin kural motoruyla hesaplanır; istisnalarda ayrıca "kuralın verdiği biçim"
+(istisna işareti olmadan çekilmiş hâl) saklanır. Kümede rastgelelik yoktur.
+
+**Farklar.** Ezber farkı gerçek − uydurma, istisna farkı gerçek − istisna doğruluğudur.
+Bir kelimenin üç eki bağımsız olmadığı için aralıklar maddeleri değil kelimeleri yeniden
+örnekler (2000 tekrar). Ezber farkında gerçek kelime ile ikizi birlikte çekilir (eşli
+bootstrap); istisna farkında iki grup ayrı ayrı çekilir.
+
+**Aşırı düzenleme.** İstisnalardaki yanlış yanıtlardan kuralın verdiği biçimle birebir aynı
+olanların payı (*hayallar*, *saatı*), Wilson aralığıyla.
+
+**İkincil ölçüler.** Bitmiş (token sınırında kesilmemiş) yanıtlardaki doğruluk ve ek türüne
+göre doğruluk ayrıca raporlanır. Bütün sayılar `turkeval verify` ile ham yanıtlardan yeniden
+hesaplanır.
