@@ -17,7 +17,7 @@ from pathlib import Path
 
 from grafikler import CHAR, KINDS, LOCAL, WIDTH, Svg, Theme
 
-from turkishllm_eval.morphology import Root, inflect
+from turkishllm_eval.morphology import BACK, VOWELS, Root, inflect
 from turkishllm_eval.stats import wilson
 
 DATA = Path(__file__).resolve().parent.parent / "turkishllm_eval" / "data" / "wug.jsonl"
@@ -279,13 +279,6 @@ def errors_table(models: list[Model]) -> list[str]:
     return [*lines, ""]
 
 
-BACK = set("aıou")
-
-
-def last_vowel(word: str) -> str:
-    return next(ch for ch in reversed(word) if ch in "aeıioöuü")
-
-
 def analogy_table(models: list[Model]) -> list[str]:
     """Keşfedici: kalın ünlülü gerçek ve uydurma kelimeleri istisna gibi (ince ekle) çekmek.
 
@@ -311,7 +304,8 @@ def analogy_table(models: list[Model]) -> list[str]:
         shown = []
         for r in m.records:
             item = by_id[r["item_id"]]
-            if r["kind"] == "istisna" or last_vowel(item["root"]) not in BACK:
+            last = next(ch for ch in reversed(item["root"]) if ch in VOWELS)
+            if r["kind"] == "istisna" or last not in BACK:
                 continue
             group = "al" if item["root"].endswith("al") else "other"
             front = inflect(Root(item["root"], harmony="e"), [item["suffix"]])
@@ -321,7 +315,7 @@ def analogy_table(models: list[Model]) -> list[str]:
             if hit:
                 shown.append(f"*{front}*")
         for g in groups:
-            if m.eligible:
+            if m.local and m.eligible:
                 pooled[g][0] += counts[g][0]
                 pooled[g][1] += counts[g][1]
         cells = " | ".join(f"{k}/{n}" for k, n in counts.values())
@@ -332,7 +326,7 @@ def analogy_table(models: list[Model]) -> list[str]:
         summary.append(
             f"{groups[g].split(' (')[0]}: {k}/{n} · %{pct(k / n)} <sub>{pct(lo)}–{pct(hi)}</sub>"
         )
-    lines += ["", "Görevi yapabilen modeller birlikte: " + "; ".join(summary) + ".", ""]
+    lines += ["", "Görevi yapabilen açık modeller birlikte: " + "; ".join(summary) + ".", ""]
     return lines
 
 

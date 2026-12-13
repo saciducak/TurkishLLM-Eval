@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from turkishllm_eval.datasets import load_task
@@ -122,3 +124,9 @@ def test_gap_interval_covers_its_value_and_is_reproducible():
     assert gap["lo"] <= gap["value"] <= gap["hi"]
     assert gap["value"] == pytest.approx(4 / 12)
     assert first == second
+
+
+def test_a_perfect_model_has_no_overregularisation_interval_and_scores_are_strict_json():
+    score = score_wug(ITEMS, _records(lambda item: item.answer), seed=1, resamples=200)
+    assert score["overregularization"] == {"value": None, "lo": None, "hi": None, "n": 0}
+    json.dumps(score, allow_nan=False)  # NaN would not survive verify (NaN != NaN)

@@ -130,7 +130,8 @@ def build() -> list[dict[str, Any]]:
 
 def _rate(k: int, n: int) -> dict[str, Any]:
     lo, hi = wilson(k, n)
-    return {"value": k / n if n else None, "lo": lo, "hi": hi, "n": n}
+    # No observations: no interval either (NaN is not valid JSON and never equals itself).
+    return {"value": k / n if n else None, "lo": lo if n else None, "hi": hi if n else None, "n": n}
 
 
 def _share(clusters: list[list[int]]) -> float:

@@ -110,7 +110,8 @@ def read_answer(task: str, response: str) -> str | None:
 
 def _rate(k: int, n: int) -> dict[str, Any]:
     lo, hi = wilson(k, n)
-    return {"value": k / n if n else None, "lo": lo, "hi": hi, "n": n}
+    # No observations: no interval either (NaN is not valid JSON and never equals itself).
+    return {"value": k / n if n else None, "lo": lo if n else None, "hi": hi if n else None, "n": n}
 
 
 def _fit_logistic(points: list[tuple[int, int]], ridge: float = 1e-3) -> tuple[float, float]:
